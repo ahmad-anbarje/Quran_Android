@@ -4,6 +4,7 @@ import android.graphics.Paint
 import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
+import android.content.res.Resources
 import androidx.annotation.DimenRes
 
 /** Fill a part_surah_title with [surah]'s title at [sizeSp], drawn from the names font like the surah list. */
@@ -13,7 +14,7 @@ fun fillSurahTitle(title: View, surah: Int, @DimenRes size: Int) {
     val face = Mushaf.nameTypeface(title.context)
     for (t in listOf(word, name)) {
         t.typeface = face
-        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, title.resources.getDimension(size))
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, title.resources.fullSp(size))
         // No hinting: same treatment as the page glyphs
         t.paint.hinting = Paint.HINTING_OFF
         t.paint.isLinearText = true
@@ -24,4 +25,15 @@ fun fillSurahTitle(title: View, surah: Int, @DimenRes size: Int) {
     Surahs.of(surah)?.let {
         name.contentDescription = title.resources.getString(R.string.surah_named, it.name)
     }
+}
+
+/**
+ * A size in sp grown by the phone's whole font setting. Android grows large text less than small text, so a surah's
+ * calligraphy, the largest text in its row, would barely grow beside the rest; this grows it alike.
+ */
+fun Resources.fullSp(@DimenRes size: Int): Float {
+    val value = TypedValue()
+    getValue(size, value, true)
+    if (value.type != TypedValue.TYPE_DIMENSION || value.data and TypedValue.COMPLEX_UNIT_MASK != TypedValue.COMPLEX_UNIT_SP) return getDimension(size)
+    return TypedValue.complexToFloat(value.data) * displayMetrics.density * configuration.fontScale
 }

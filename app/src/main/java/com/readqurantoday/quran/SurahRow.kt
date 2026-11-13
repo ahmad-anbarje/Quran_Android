@@ -2,6 +2,7 @@ package com.readqurantoday.quran
 
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -51,6 +52,7 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
     init {
         for (t in listOf(word, name)) {
             t.typeface = names
+            t.setTextSize(TypedValue.COMPLEX_UNIT_PX, v.resources.fullSp(R.dimen.surah_title))
             /* No hinting: same treatment as the page glyphs. */
             t.paint.hinting = Paint.HINTING_OFF
             t.paint.isLinearText = true

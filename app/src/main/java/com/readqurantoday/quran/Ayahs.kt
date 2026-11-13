@@ -61,6 +61,9 @@ object Ayahs {
         ready = true
     }
 
+    /** Ayah [ayah] of [surah], once the text has loaded. */
+    fun of(surah: Int, ayah: Int): Ayah? = if (ready) all.firstOrNull { it.surah == surah && it.ayah == ayah } else null
+
     /** An ayah that matched, and where in its folded text the match begins. */
     data class Found(val ayah: Ayah, val at: Int)
 

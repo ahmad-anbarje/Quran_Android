@@ -76,6 +76,13 @@ object Search {
 
         val folded = fold(q)
 
+        // A reference first: «البقرة 255», «سورة البقرة آية 43», "baqarah 255", "2:255"
+        reference(folded, all)?.let { (surah, ayah) ->
+            hits.add(Hit.Head(R.string.search_jump))
+            if (ayah == null) hits.add(Hit.Name(surah))
+            else Ayahs.of(surah.id, ayah)?.let { hits.add(Hit.Verse(it, -1, 0)) }
+        }
+
         // Surah names before ayahs that merely contain the word
         val found = surahsNamed(q, all)
         if (found.isNotEmpty()) {
@@ -90,6 +97,24 @@ object Search {
         }
 
         return hits.ifEmpty { listOf(Hit.None) }
+    }
+
+    // --- references ---
+
+    // A surah, by name or number, then an ayah's number, the word "ayah" between them or not, in either script
+    private val referenceRule = Regex("""^(.*?)[\s:،,.\-]*(?:(?:ال)?ايه|ayah|aya|ayat|verse)?[\s:،,.\-]*(\d{1,3})$""")
+
+    /** The surah and ayah [folded] points to, its digits already Latin; a null ayah when only «سورة» and a number were given. */
+    private fun reference(folded: String, all: List<Surahs.Surah>): Pair<Surahs.Surah, Int?>? {
+        val (named, number) = referenceRule.matchEntire(folded.lowercase())?.destructured ?: return null
+        val n = number.toInt()
+        val bare = surahWordAr.replace(surahWordEn.replace(named.trim(), ""), "").trim()
+        // «سورة 2»: the surah of that number
+        if (bare.isEmpty()) return if (named.isNotBlank()) all.firstOrNull { it.id == n }?.let { it to null } else null
+        val surah = bare.toIntOrNull()?.let { id -> all.firstOrNull { it.id == id } }
+            ?: surahsNamed(bare, all).firstOrNull().takeIf { notArabic.replace(bare, "").removePrefix("ال").isNotEmpty() || latinKey(bare).isNotEmpty() }
+            ?: return null
+        return if (n in 1..surah.ayahs) surah to n else null
     }
 
     // --- surah names ---

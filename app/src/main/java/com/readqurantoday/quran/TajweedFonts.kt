@@ -17,7 +17,7 @@ object TajweedFonts : FontSource {
 
     private const val FOLDER = "tajweed"
     // Bumped when the fonts are made differently, so copies made before are made again
-    private const val MADE = 2
+    private const val MADE = 3
     // The palette slots of the plain letters, which then follow the paint
     private val LETTERS = setOf(0, 13, 14)
     private const val FOREGROUND = 0xFFFF
@@ -153,15 +153,8 @@ object TajweedFonts : FontSource {
         val b = ByteBuffer.wrap(bytes)
         val colr = table(bytes, "COLR")
         if (colr >= 0) {
-            val bases = colr + b.getInt(colr + 4)
             val layers = colr + b.getInt(colr + 8)
-            val medals = HashSet<Int>()
-            for (i in 0 until (b.getShort(colr + 2).toInt() and 0xFFFF)) {
-                val first = b.getShort(bases + i * 6 + 2).toInt() and 0xFFFF
-                val count = b.getShort(bases + i * 6 + 4).toInt() and 0xFFFF
-                val own = (first until first + count)
-                if (own.any { (b.getShort(layers + it * 4 + 2).toInt() and 0xFFFF) in MEDAL_ONLY }) medals.addAll(own)
-            }
+            val medals = medalLayers(bytes, colr)
             for (i in 0 until (b.getShort(colr + 12).toInt() and 0xFFFF)) {
                 val slot = layers + i * 4 + 2
                 if (i !in medals && (b.getShort(slot).toInt() and 0xFFFF) in LETTERS) b.putShort(slot, FOREGROUND.toShort())
@@ -175,9 +168,32 @@ object TajweedFonts : FontSource {
         return bytes
     }
 
-    // The first palette's [slots] painted [colours]
+    // The layers of the font's ayah medallions, by their index in its COLR layer list
+    private fun medalLayers(bytes: ByteArray, colr: Int): Set<Int> {
+        val b = ByteBuffer.wrap(bytes)
+        val bases = colr + b.getInt(colr + 4)
+        val layers = colr + b.getInt(colr + 8)
+        val medals = HashSet<Int>()
+        for (i in 0 until (b.getShort(colr + 2).toInt() and 0xFFFF)) {
+            val first = b.getShort(bases + i * 6 + 2).toInt() and 0xFFFF
+            val count = b.getShort(bases + i * 6 + 4).toInt() and 0xFFFF
+            val own = (first until first + count)
+            if (own.any { (b.getShort(layers + it * 4 + 2).toInt() and 0xFFFF) in MEDAL_ONLY }) medals.addAll(own)
+        }
+        return medals
+    }
+
+    // The first palette's [slots] painted [colours]; a medallion whose numerals are on another slot, as a few are, moved onto theirs
     private fun painted(bytes: ByteArray, slots: IntArray, colours: IntArray): ByteArray {
         val b = ByteBuffer.wrap(bytes)
+        val colr = table(bytes, "COLR")
+        if (colr >= 0) {
+            val layers = colr + b.getInt(colr + 8)
+            for (i in medalLayers(bytes, colr)) {
+                val slot = layers + i * 4 + 2
+                if ((b.getShort(slot).toInt() and 0xFFFF) !in MEDAL_ONLY) b.putShort(slot, slots.last().toShort())
+            }
+        }
         val cpal = table(bytes, "CPAL")
         if (cpal < 0) return bytes
         val records = cpal + b.getInt(cpal + 8)

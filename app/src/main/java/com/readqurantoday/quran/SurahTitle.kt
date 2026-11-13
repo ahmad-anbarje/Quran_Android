@@ -13,7 +13,7 @@ fun fillSurahTitle(title: View, surah: Int, @DimenRes size: Int) {
     val face = Mushaf.nameTypeface(title.context)
     for (t in listOf(word, name)) {
         t.typeface = face
-        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, title.resources.getDimension(size))
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, title.resources.rowText(title.resources.getDimension(size)))
         // No hinting: same treatment as the page glyphs
         t.paint.hinting = Paint.HINTING_OFF
         t.paint.isLinearText = true

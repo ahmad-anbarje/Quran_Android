@@ -105,22 +105,29 @@ object Search {
 
     /** The surahs [typed] names, best first: by the Arabic name with or without «سورة» and «ال», or by a Latin spelling of it. */
     fun surahsNamed(typed: String, all: List<Surahs.Surah>): List<Surahs.Surah> {
-        val arabic = arabicKey(surahWordAr.replace(fold(typed), ""))
+        val folded = fold(typed)
+        val afterWord = surahWordAr.replace(folded, "")
+        val letters = notArabic.replace(afterWord, "")
+        val arabic = letters.removePrefix("ال")
         val lower = surahWordEn.replace(typed.trim().lowercase(), "")
         val latin = latinKey(lower)
+        // Only «سورة», "surah" or the article typed so far: every name it begins, so the list answers from the first letters
+        val saidWord = afterWord.length < folded.length || lower.length < typed.trim().length
+        val opening = letters.takeIf { arabic.isEmpty() && latin.isEmpty() && (it.isNotEmpty() || saidWord) }
         // "albakara" is "al" and the name; the article is only dropped where enough is left to be a name
         val bare = latinKey(articleEn.replace(lower, "")).takeIf { it.length >= MIN_BARE }
             ?: latinKey(lower.removePrefix("al")).takeIf { lower.startsWith("al") && it.length >= MIN_BARE }
-        if (arabic.isEmpty() && latin.isEmpty()) return emptyList()
-        return all.mapNotNull { s -> rank(s, arabic, listOfNotNull(latin.ifEmpty { null }, bare))?.let { s to it } }
+        if (arabic.isEmpty() && latin.isEmpty() && opening == null) return emptyList()
+        return all.mapNotNull { s -> rank(s, arabic, opening, listOfNotNull(latin.ifEmpty { null }, bare))?.let { s to it } }
             .sortedWith(compareBy({ it.second }, { it.first.id }))
             .map { it.first }
     }
 
     // How well a surah answers: 0 its very name, 1 a name begun, 2 a name contained, 3 the same consonants; null none
-    private fun rank(s: Surahs.Surah, arabic: String, latin: List<String>): Int? {
+    private fun rank(s: Surahs.Surah, arabic: String, opening: String?, latin: List<String>): Int? {
         var best: Int? = null
         fun take(r: Int) { best = minOf(best ?: r, r) }
+        if (opening != null && notArabic.replace(fold(s.name), "").startsWith(opening)) take(1)
         if (arabic.isNotEmpty()) {
             val name = arabicKey(s.name)
             when {

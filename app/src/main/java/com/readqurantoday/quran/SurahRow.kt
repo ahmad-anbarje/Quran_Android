@@ -54,5 +54,6 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
         }
         /* One title to a screen reader, not two glyph runs. */
         word.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        keepTitleWithin(v.findViewById(R.id.name_area), word, name, R.dimen.surah_title)
     }
 }

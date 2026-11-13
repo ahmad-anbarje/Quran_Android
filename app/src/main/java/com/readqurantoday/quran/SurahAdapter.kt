@@ -64,7 +64,7 @@ class SurahAdapter(
             T_NONE  -> None(blow.inflate(R.layout.item_search_none, parent, false))
             T_VERSE -> Verse(blow.inflate(R.layout.item_search_ayah, parent, false))
             else    -> SurahRow(blow.inflate(R.layout.item_surah, parent, false), names)
-        }.also { it.itemView.holdRowText() }
+        }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {

@@ -44,6 +44,7 @@
 
             <!-- Baseline-aligned, so the two glyphs sit on one line of writing; always read right to left. -->
             <LinearLayout
+                android:id="@+id/title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -81,8 +82,9 @@
                 android:ellipsize="end" />
         </LinearLayout>
 
-        <!-- Where it lies: its juz over the pages it spans, lined up down the list beside the buttons -->
+        <!-- Where it lies: its juz over the pages it spans, lined up down the list beside the buttons; under the name at large font sizes -->
         <LinearLayout
+            android:id="@+id/meta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"

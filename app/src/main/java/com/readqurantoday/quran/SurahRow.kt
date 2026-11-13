@@ -2,7 +2,10 @@ package com.readqurantoday.quran
 
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -54,6 +57,41 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
         }
         /* One title to a screen reader, not two glyph runs. */
         word.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        keepTitleWithin(v.findViewById(R.id.name_area), word, name, R.dimen.surah_title)
+        roomForLargeText(v)
+    }
+
+    // Text keeps the size the phone's font gives it; the row makes room for it instead of cutting it off
+    private fun roomForLargeText(v: View) {
+        // The number's disc grows round a number grown past it
+        val disc = (num.textSize * DISC_PER_TEXT).toInt()
+        if (disc > num.layoutParams.width) num.layoutParams = num.layoutParams.apply { width = disc; height = disc }
+
+        val nameArea = v.findViewById<LinearLayout>(R.id.name_area)
+        // Past this the juz and pages leave no room beside the name, so they go under it and the English name may take two lines
+        if (v.resources.configuration.fontScale > STACK_FROM) {
+            val meta = v.findViewById<LinearLayout>(R.id.meta)
+            (meta.parent as ViewGroup).removeView(meta)
+            meta.gravity = Gravity.START
+            nameArea.addView(meta, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                topMargin = english.layoutParams.let { (it as ViewGroup.MarginLayoutParams).topMargin }
+            })
+            english.maxLines = 2
+        }
+
+        // A name still wider than its room puts سورة above it rather than lose its end
+        val title = v.findViewById<LinearLayout>(R.id.title)
+        nameArea.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val wide = word.paint.measureText(word.text, 0, word.text.length) + name.paint.measureText(name.text, 0, name.text.length) +
+                (name.layoutParams as ViewGroup.MarginLayoutParams).marginStart
+            val stacked = wide > nameArea.width && nameArea.width > 0
+            val want = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+            if (title.orientation != want) title.post { title.orientation = want }
+        }
+    }
+
+    private companion object {
+        // The disc's size over its number's type size, as the layout sets them; and the font scale past which the row stacks
+        const val DISC_PER_TEXT = 2.2f
+        const val STACK_FROM = 1.1f
     }
 }

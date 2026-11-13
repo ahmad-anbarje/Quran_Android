@@ -42,7 +42,7 @@ class PlacesList : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
             ACTION -> R.layout.part_quiet_button
             else -> R.layout.row_place
         }
-        return object : RecyclerView.ViewHolder(LayoutInflater.from(parent.context).inflate(layout, parent, false).apply { holdRowText() }) {}
+        return object : RecyclerView.ViewHolder(LayoutInflater.from(parent.context).inflate(layout, parent, false)) {}
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {

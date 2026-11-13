@@ -42,7 +42,7 @@ class DivisionAdapter(
     override fun getItemCount() = starts.size
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Row {
-        val row = Row(LayoutInflater.from(parent.context).inflate(R.layout.row_division, parent, false).apply { holdRowText() })
+        val row = Row(LayoutInflater.from(parent.context).inflate(R.layout.row_division, parent, false))
         // The pies are the same on every row, so they are set once, not on each bind
         if (quarters != null) {
             val size = parent.resources.getDimensionPixelSize(R.dimen.quarter_icon)

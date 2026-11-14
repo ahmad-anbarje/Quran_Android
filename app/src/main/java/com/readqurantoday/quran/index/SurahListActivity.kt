@@ -30,6 +30,7 @@ import com.readqurantoday.quran.settings.DownloadsActivity
 import com.readqurantoday.quran.settings.ReadingStyleActivity
 import com.readqurantoday.quran.settings.Settings
 import com.readqurantoday.quran.settings.SettingsPane
+import com.readqurantoday.quran.settings.pickLanguage
 import com.readqurantoday.quran.stats.StatsPane
 import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.LanguageActivity
@@ -120,6 +121,10 @@ class SurahListActivity : LanguageActivity() {
         // The app opens on its first screen at once, without an entrance
         choose(savedInstanceState?.getInt(TAB) ?: 0, enter = false)
         wireResume()
+        // A first start asks which language to read in; translations and word meanings follow the answer
+        if (Settings.readerLanguage(this) == null) window.decorView.post {
+            if (!isFinishing) pickLanguage { fillPane(entering = false) }
+        }
     }
 
     // Hides nav and resume strip while typing; before Android 11 insets read zero with adjustResize, so the window frame is measured

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The emerald look by night. Every colour values-desk names is named here too, or its day value would win over the night one -->
+<resources>
+    <color name="paper">#141917</color>
+    <color name="ink">#E2E5E0</color>
+    <color name="accent">#2C9E88</color>
+    <color name="accent_soft">#4D2C9E88</color>
+    <color name="surface">#1B2320</color>
+    <color name="reader_chrome">#232C28</color>
+    <color name="surface_2">#0F1513</color>
+    <color name="scroll_thumb">#B3B3BBB5</color>
+    <color name="line">#2F3A35</color>
+    <color name="text">#E2E5E0</color>
+    <color name="text_mute">#B3BBB5</color>
+    <color name="chrome_ink">#E9ECE8</color>
+    <color name="chrome_pill">#2B3530</color>
+    <color name="ayah_mark">#8FD6C4</color>
+    <color name="tip_ground">#17382F</color>
+    <color name="tip_mute">#A9C2B8</color>
+    <color name="medal_outline">#5FCDB4</color>
+    <color name="medal_ornament">#C9A24A</color>
+    <color name="medal_disc">#17302A</color>
+    <color name="gold">#B8954A</color>
+    <color name="num_ground">#1F7A69</color>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The emerald look's shapes: rounder corners, and room for the star a row's number sits in -->
+<resources>
+    <dimen name="card_radius">22dp</dimen>
+    <dimen name="search_radius">26dp</dimen>
+    <dimen name="sheet_radius">28dp</dimen>
+    <dimen name="seg_radius">14dp</dimen>
+    <dimen name="nav_pill_radius">18dp</dimen>
+    <dimen name="choice_radius">14dp</dimen>
+    <dimen name="pill_radius">14dp</dimen>
+    <!-- The figure small enough to sit inside the star's points -->
+    <dimen name="num_disc">38dp</dimen>
+    <dimen name="num_disc_text">@dimen/text_meta</dimen>
+</resources>

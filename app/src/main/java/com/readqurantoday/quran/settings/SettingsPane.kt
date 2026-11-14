@@ -24,6 +24,7 @@ import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.markSegment
 import com.readqurantoday.quran.ui.openLink
 import com.readqurantoday.quran.ui.sheet
+import com.readqurantoday.quran.ui.switchRow
 import com.readqurantoday.quran.video.VideoActivity
 
 // Settings screens built as titled cards: general, and reading style with a live page preview
@@ -49,10 +50,11 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
             }) {
                 Settings.setTheme(host, (Settings.theme(host) + 1) % 3)
             })
-            rows.add(valueRow(R.string.set_language, {
-                if (Settings.language(host) == "en") R.string.lang_en else R.string.lang_ar
-            }) {
-                Settings.setLanguage(host, if (Settings.language(host) == "en") "ar" else "en")
+            // Fourteen to read in; the app's own words are Arabic or English
+            rows.add(blow.inflate(R.layout.row_setting, into, false).apply {
+                findViewById<TextView>(R.id.set_label).setText(R.string.set_language)
+                findViewById<TextView>(R.id.set_value).text = languageName(host)
+                setOnClickListener { host.pickLanguage { general(openStyle, openDownloads) } }
             })
             rows.add(valueRow(R.string.set_calendar, {
                 if (Stats.hijri(host)) R.string.cal_hijri else R.string.cal_greg
@@ -92,7 +94,11 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
         into.removeAllViews()
         look = inTheme(night)
 
-        // Each theme keeps its own look; everything below edits the one picked here
+        group(R.string.set_look) { rows ->
+            rows.add(lookSwitch())
+        }
+
+        // Day and night keep their own colours; everything below edits the one picked here
         group(0) { rows ->
             rows.add(themeSwitch(night))
         }
@@ -100,6 +106,15 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
         group(R.string.set_preview) { rows ->
             rows.add(previewLine())
         }
+
+        group(0) { rows ->
+            rows.add(blow.switchRow(into, host.getString(R.string.set_advanced), Settings.styleAdvanced(host)) {
+                Settings.setStyleAdvanced(host, it)
+                readingStyle(night)
+            })
+        }
+        // Each colour and weight by hand is for a reader who asks for them
+        if (!Settings.styleAdvanced(host)) return
 
         // Page and ink first: they decide contrast for everything else
         group(R.string.set_group_page) { rows ->
@@ -245,6 +260,25 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
                 preview?.invalidate()
             }
         }
+        return row
+    }
+
+    // The app's whole look, its colours and shapes; picking the other remakes the screen in it
+    private fun lookSwitch(): View {
+        val row = blow.inflate(R.layout.row_setting_segment, into, false)
+        val classic = row.findViewById<TextView>(R.id.seg_first).apply { setText(R.string.look_classic) }
+        val emerald = row.findViewById<TextView>(R.id.seg_second).apply { setText(R.string.look_emerald) }
+        val face = classic.typeface
+        val now = Settings.look(host)
+        classic.markSegment(now == Settings.LOOK_CLASSIC, face)
+        emerald.markSegment(now == Settings.LOOK_EMERALD, face)
+        fun choose(which: Int) {
+            if (which == now) return
+            Settings.setLook(host, which)
+            host.recreate()
+        }
+        classic.setOnClickListener { choose(Settings.LOOK_CLASSIC) }
+        emerald.setOnClickListener { choose(Settings.LOOK_EMERALD) }
         return row
     }
 

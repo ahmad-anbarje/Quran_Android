@@ -42,8 +42,10 @@
 ## Design
 
 ### Palette
-- Emerald (`accent`) on warm ivory (`surface_2`), cards a warm white (`surface`); `gold` is for ornament only (the star behind a row's number, the ayah medallion's ornament), never for text or controls.
-- Night keeps the same greens on a warm near-black. Every colour is a token in `colors.xml` with its night twin; the app icon keeps its own blue until the store art changes with it.
+- Two looks, chosen in reading style: the classic blue (the default, in `values/` and `values-night/`) and emerald on warm ivory with gold for ornament (in `values-desk/`, `values-desk-night/` and `drawable-desk/`).
+- The emerald look is filed under the desk UI mode, which no phone is in: `Settings.inLook` puts a screen's context in that mode so it draws from those folders. A colour or shape that differs between the looks is a token overridden there, never a second drawable or a check in code.
+- `values-desk-night` must name every colour `values-desk` names, or the day value wins over the night one.
+- `gold` is for ornament only (the star behind a row's number, the ayah medallion's ornament), never for text or controls.
 
 ### Icons
 - Follow the icon style shape of icons; keep it consistent — use premade outlined-stroke icons where possible.

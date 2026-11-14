@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The emerald look by day: emerald on warm ivory, gold for ornament. Filed under the desk UI mode, which no phone is in; Settings.inLook puts a screen in it -->
+<resources>
+    <color name="accent">#0F6B5C</color>
+    <color name="accent_soft">#330F6B5C</color>
+    <color name="surface">#FFFDF8</color>
+    <color name="reader_chrome">#FFFDF8</color>
+    <color name="surface_2">#F5F0E6</color>
+    <color name="scroll_thumb">#B35E6A62</color>
+    <color name="line">#E5DDCC</color>
+    <color name="text">#1E2925</color>
+    <color name="text_mute">#5E6A62</color>
+    <color name="chrome_ink">#1E2421</color>
+    <color name="chrome_pill">#EAE3D3</color>
+    <color name="ayah_mark">#0C5A4D</color>
+    <color name="tip_ground">#1E2925</color>
+    <color name="tip_mute">#B6C1BA</color>
+    <color name="medal_outline">#0C5A4D</color>
+    <color name="medal_ornament">#C9A24A</color>
+    <color name="medal_disc">#EDF5F0</color>
+    <color name="gold">#C9A24A</color>
+</resources>

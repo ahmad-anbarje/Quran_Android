@@ -66,8 +66,8 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
 
     // Text keeps the size the phone's font gives it; the row makes room for it instead of cutting it off
     private fun roomForLargeText(v: View) {
-        // The number's star grows round a number grown past it
-        val disc = (num.textSize * DISC_PER_TEXT).toInt()
+        // The number's mark grows with the text inside it
+        val disc = (v.resources.getDimension(R.dimen.num_disc) * v.resources.configuration.fontScale).toInt()
         if (disc > num.layoutParams.width) num.layoutParams = num.layoutParams.apply { width = disc; height = disc }
 
         val nameArea = v.findViewById<LinearLayout>(R.id.name_area)
@@ -94,8 +94,7 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
     }
 
     private companion object {
-        // The star's size over its number's type size, as the layout sets them, the figure inside its points; and the font scale past which the row stacks
-        const val DISC_PER_TEXT = 3.1f
+        // The font scale past which the row stacks
         const val STACK_FROM = 1.1f
     }
 }

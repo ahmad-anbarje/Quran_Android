@@ -131,7 +131,6 @@ class ShareActivity : CardsActivity(R.string.share_title) {
                 else -> {
                     val uri = FileProvider.getUriForFile(this, "$packageName.share", file)
                     val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
-                        .putExtra(Intent.EXTRA_TEXT, "${asked.reference(this)}\n${asked.link}")
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     startActivity(Intent.createChooser(send, getString(R.string.share_title)))
                 }

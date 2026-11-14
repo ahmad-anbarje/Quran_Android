@@ -59,6 +59,32 @@ object Settings {
         )
     }
 
+    // --- look ---
+
+    private const val LOOK = "look"
+    const val LOOK_CLASSIC = 0
+    const val LOOK_EMERALD = 1
+
+    /** The app's whole look, its colours and shapes: the classic blue, or emerald and gold. */
+    fun look(context: Context) = store(context).getInt(LOOK, LOOK_CLASSIC)
+
+    fun setLook(context: Context, look: Int) = store(context).edit { putInt(LOOK, look) }
+
+    /** [base] in the look chosen. The emerald look's resources are filed under the desk UI mode, which no phone is in, so a screen put in that mode draws from them. */
+    fun inLook(base: Context): Context {
+        if (look(base) != LOOK_EMERALD) return base
+        val config = Configuration(base.resources.configuration)
+        config.uiMode = (config.uiMode and Configuration.UI_MODE_TYPE_MASK.inv()) or Configuration.UI_MODE_TYPE_DESK
+        return base.createConfigurationContext(config)
+    }
+
+    private const val STYLE_ADVANCED = "style-advanced"
+
+    /** Whether reading style shows each colour and weight to set by hand. */
+    fun styleAdvanced(context: Context) = store(context).getBoolean(STYLE_ADVANCED, false)
+
+    fun setStyleAdvanced(context: Context, on: Boolean) = store(context).edit { putBoolean(STYLE_ADVANCED, on) }
+
     // --- saved pages ---
 
     fun marks(context: Context): List<Int> =
@@ -98,6 +124,21 @@ object Settings {
         // Views set to follow the locale take their direction from the default, not the context
         Locale.setDefault(want)
         return base.createConfigurationContext(Configuration(config).apply { setLocale(want) })
+    }
+
+    private const val READER_LANG = "reader-language"
+
+    /** The language chosen to read in, which translations and word meanings follow; null until one is chosen. */
+    fun readerLanguage(context: Context): String? = store(context).getString(READER_LANG, null)
+
+    /** Takes [tag] as the reader's language: the app speaks it where it can, Arabic or else English, and the translation follows it afresh. */
+    fun setReaderLanguage(context: Context, tag: String) {
+        store(context).edit {
+            putString(READER_LANG, tag)
+            remove(TRANSLATION)
+            remove(MEANING_TAFSIR)
+        }
+        setLanguage(context, if (tag == "ar") "ar" else "en")
     }
 
     private fun speak(tag: String) {

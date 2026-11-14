@@ -207,4 +207,52 @@
             android:id="@+id/p_speed_label"
             android:text="@string/speed_normal" />
     </LinearLayout>
+
+    <!-- The ayah of the word marked, to copy or share -->
+    <LinearLayout
+        android:id="@+id/p_share"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/bar_press"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="@dimen/icon_nav"
+            android:layout_height="@dimen/icon_nav"
+            android:tint="@color/chrome_ink"
+            android:src="@drawable/ic_share"
+            android:contentDescription="@null" />
+
+        <TextView
+            style="@style/IconLabel"
+            android:text="@string/dl_share" />
+    </LinearLayout>
+
+    <!-- Lets the marked word go and puts the player away -->
+    <LinearLayout
+        android:id="@+id/p_close"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/bar_press"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="@dimen/icon_nav"
+            android:layout_height="@dimen/icon_nav"
+            android:tint="@color/chrome_ink"
+            android:src="@drawable/ic_close"
+            android:contentDescription="@null" />
+
+        <TextView
+            style="@style/IconLabel"
+            android:text="@string/close" />
+    </LinearLayout>
 </LinearLayout>

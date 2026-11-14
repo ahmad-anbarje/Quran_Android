@@ -10,18 +10,15 @@ import android.text.SpannableStringBuilder
 import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
-import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
-import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Ayat
 import com.readqurantoday.quran.data.EndPages
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.page.appendQuranWord
 import com.readqurantoday.quran.settings.Settings
-import com.readqurantoday.quran.ui.uiFont
 
-/** A run of ayahs as the mushaf prints them, on a picture to share: the surah's name, the words, and where they are from. */
+/** A run of ayahs as the mushaf prints them, on a picture to share: the surah's name and the words, nothing else. */
 class AyahPicture(private val context: Context) {
 
     /** Why no picture was made. */
@@ -53,11 +50,10 @@ class AyahPicture(private val context: Context) {
         canvas.drawColor(Settings.paperColor(context) or OPAQUE)
         frame(canvas, tall)
         title(canvas, range, ink)
-        // The words stand in the middle of the room between the title and the foot
+        // The words stand in the middle of the room under the title
         canvas.withTranslation((EDGE + SIDE).toFloat(), HEAD + EDGE + (tall - HEAD - FOOT - 2 * EDGE - lines.height) / 2f) {
             lines.draw(this)
         }
-        foot(canvas, range, tall, ink)
         return Result(bitmap, null)
     }
 
@@ -118,21 +114,6 @@ class AyahPicture(private val context: Context) {
         canvas.drawText(name, right - wide, baseline, paint)
     }
 
-    // Where the ayahs are from, then the app's name and its website, quieter
-    private fun foot(canvas: Canvas, range: AyahRange, tall: Int, ink: Int) {
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = ink
-            typeface = uiFont(context)
-            textAlign = Paint.Align.CENTER
-            textSize = REF_TYPE
-        }
-        val bottom = tall - EDGE
-        canvas.drawText(range.reference(context), WIDE / 2f, bottom - FOOT * REF_UP, paint)
-        paint.textSize = BRAND_TYPE
-        paint.color = ColorUtils.setAlphaComponent(ink, BRAND_ALPHA)
-        canvas.drawText(context.getString(R.string.share_brand, context.getString(R.string.app_name)), WIDE / 2f, bottom - FOOT * BRAND_UP, paint)
-    }
-
     private companion object {
         // In pixels of the picture itself, which is made the same on every phone
         const val WIDE = 1080
@@ -140,7 +121,8 @@ class AyahPicture(private val context: Context) {
         const val EDGE = 56
         const val SIDE = 40
         const val HEAD = 190
-        const val FOOT = 170
+        // Under the last line, as much again as the frame stands in
+        const val FOOT = 40
 
         const val TYPE_MOST = 68f
         const val TYPE_LEAST = 34f
@@ -149,11 +131,6 @@ class AyahPicture(private val context: Context) {
         const val TITLE_TYPE = 84f
         const val TITLE_GAP = 18f
         const val TITLE_DOWN = 0.68f
-        const val REF_TYPE = 36f
-        const val REF_UP = 0.56f
-        const val BRAND_TYPE = 28f
-        const val BRAND_UP = 0.2f
-        const val BRAND_ALPHA = 0x99
 
         const val FRAME_FIRM = 5f
         const val FRAME_FINE = 1.5f

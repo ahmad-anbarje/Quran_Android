@@ -170,15 +170,15 @@ object Meanings {
 
     /** The translation chosen, as [offered] has it now; one gone from the list falls back to the first. */
     fun chosen(context: Context, offered: List<Translation>): Translation {
-        val id = Settings.translation(context) ?: firstChoice(offered)
+        val id = Settings.translation(context) ?: firstChoice(context, offered)
         return offered.firstOrNull { it.id == id } ?: offered.firstOrNull { it.id == first.id } ?: first
     }
 
-    /** The translation a reader starts with: their phone's language where one is offered, beyond Arabic; else, and for English, Saheeh International. */
-    private fun firstChoice(offered: List<Translation>): String {
+    /** The translation a reader starts with: the language chosen in the app, then the phone's, where one is offered, beyond Arabic; else, and for English, Saheeh International. */
+    private fun firstChoice(context: Context, offered: List<Translation>): String {
         val locales = Resources.getSystem().configuration.locales
-        for (i in 0 until locales.size()) {
-            val lang = locales[i].language
+        val wanted = listOfNotNull(Settings.readerLanguage(context)) + List(locales.size()) { locales[it].language }
+        for (lang in wanted) {
             if (lang == "ar") continue
             if (lang == first.lang) return first.id
             offered.firstOrNull { it.lang == lang }?.let { return it.id }

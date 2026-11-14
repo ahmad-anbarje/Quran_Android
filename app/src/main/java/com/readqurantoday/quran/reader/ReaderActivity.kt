@@ -32,14 +32,20 @@ import com.readqurantoday.quran.page.EndPageView
 import com.readqurantoday.quran.page.MushafPageView
 import com.readqurantoday.quran.page.PageShots
 import com.readqurantoday.quran.page.PageTurns
+import com.readqurantoday.quran.settings.ReadingStyleActivity
 import com.readqurantoday.quran.settings.Settings
+import com.readqurantoday.quran.settings.languageName
+import com.readqurantoday.quran.settings.pickLanguage
+import com.readqurantoday.quran.share.ShareActivity
 import com.readqurantoday.quran.stats.PageClock
+import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.LanguageActivity
 import com.readqurantoday.quran.ui.groundOf
 import com.readqurantoday.quran.ui.juzNamed
 import com.readqurantoday.quran.ui.notice
 import com.readqurantoday.quran.ui.pageNamed
 import com.readqurantoday.quran.ui.paintBars
+import com.readqurantoday.quran.ui.sheet
 import kotlin.math.abs
 
 /** Full-screen mushaf reader: 604 pages, edge-to-edge, chrome hidden while reading. */
@@ -73,6 +79,8 @@ class ReaderActivity : LanguageActivity() {
         override fun showPlayer() = this@ReaderActivity.showPlayer()
         override fun closeSoon() = this@ReaderActivity.closeSoon()
         override fun armClose() = this@ReaderActivity.armClose()
+        override fun shareAyah() = this@ReaderActivity.shareAyah()
+        override fun closeMark() = this@ReaderActivity.closeMark()
     }
 
     /* Finished images of the page in view and its neighbours; see PageShots. */
@@ -192,6 +200,7 @@ class ReaderActivity : LanguageActivity() {
             sayMotion()
         }
         findViewById<View>(R.id.btn_back).setOnClickListener { toMenu() }
+        findViewById<View>(R.id.btn_settings_wrap).setOnClickListener { showSettings() }
         findViewById<View>(R.id.btn_mark).setOnClickListener {
             if (page() > pages) return@setOnClickListener
             Settings.toggleMark(this, page())
@@ -576,15 +585,45 @@ class ReaderActivity : LanguageActivity() {
     /* The translation and tafsir open over the page, if any. */
     private var meaning: MeaningSheet? = null
 
-    // The ayah marked, else the one recited, else the first on the page in view
-    private fun showMeaning() {
+    // The ayah marked, else the one recited, else the first on the page in view; null on a closing page
+    private fun ayahInHand(): Pair<Int, Int>? {
         val at = page()
         val (surah, ayah) = shownWord?.let { it[0] to it[1] }
             ?: if (Recite.playing != 0 && rc.readingSurah > 0) rc.readingSurah to rc.litAyah.coerceAtLeast(1)
             else if (at in 1..pages) Ayat.surahAt(at) to Ayat.ayahAt(at).coerceAtLeast(1)
-            else return
-        if (surah <= 0) return
+            else return null
+        return if (surah > 0) surah to ayah else null
+    }
+
+    private fun showMeaning() {
+        val (surah, ayah) = ayahInHand() ?: return
         (meaning ?: MeaningSheet(this) { meaning = null }.also { meaning = it }).show(surah, ayah)
+    }
+
+    private fun shareAyah() {
+        val (surah, ayah) = ayahInHand() ?: return
+        startActivity(ShareActivity.intent(this, surah, ayah))
+    }
+
+    // The marked word let go: a recitation, sounding or paused, ends with it, and the controls leave
+    private fun closeMark() {
+        WordVoice.stop()
+        if (Recite.playing != 0) {
+            Recite.stop()
+            rc.stop()
+        }
+        controls.clearPending()
+        lit(-1, -1, -1)
+        player.visibility = View.GONE
+        showChrome(false)
+    }
+
+    // The two settings a reader reaches for mid-page: the language read in, and how the page looks
+    private fun showSettings() {
+        val choices = listOf(Choice(getString(R.string.set_language), languageName(this)), Choice(getString(R.string.set_group_reading)))
+        sheet(getString(R.string.tab_settings), choices) { i ->
+            if (i == 0) pickLanguage() else startActivity(Intent(this, ReadingStyleActivity::class.java))
+        }
     }
 
     /* The Tajweed card open over the page, if any. */

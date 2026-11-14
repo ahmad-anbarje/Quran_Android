@@ -2,6 +2,7 @@ package com.readqurantoday.quran.data
 
 import android.content.Context
 import android.os.SystemClock
+import com.readqurantoday.quran.settings.Settings
 import org.json.JSONArray
 import java.util.concurrent.ConcurrentHashMap
 
@@ -28,7 +29,9 @@ object WordMeaning {
 
     /** The meaning of [word] of [surah]:[ayah], counted from 0; English until the chosen language's arrives. */
     fun of(context: Context, surah: Int, ayah: Int, word: Int): String? {
-        val lang = Meanings.chosen(context, Meanings.list).lang
+        // Before the list of translations has come, the language chosen in the app stands for the translation's
+        val lang = if (Meanings.list.isEmpty()) Settings.readerLanguage(context) ?: Meanings.first.lang
+            else Meanings.chosen(context, Meanings.list).lang
         if (lang in LANGS) {
             val name = "meaning/$lang/$surah.json"
             val words = other[name]

@@ -51,10 +51,16 @@ class SurahListActivity : LanguageActivity() {
     private val follow = object : Runnable {
         override fun run() {
             if (Recite.playing == 0) return
-            index.refresh()
+            // Every row is told by its page, so nothing changes until the page does
+            val page = Recite.playingPage(this@SurahListActivity)
+            if (page != followedPage) {
+                followedPage = page
+                index.refresh()
+            }
             window.decorView.postDelayed(this, FOLLOW_MS)
         }
     }
+    private var followedPage = 0
 
     // Read before restyling so weight changes keep the theme's font family
     private val labelFace by lazy { navLabels[0].typeface }
@@ -169,9 +175,8 @@ class SurahListActivity : LanguageActivity() {
     override fun onResume() {
         super.onResume()
         Recite.onChange = heard
+        // Also refreshes the resume card, in case the last page changed while in the reader
         refreshLists()
-        /* Refresh resume card in case the last page changed while in the reader. */
-        wireResume()
         /* Built on every return, so the reading style row shows colours just changed. */
         settings()
         marks()
@@ -232,6 +237,7 @@ class SurahListActivity : LanguageActivity() {
     )
 
     private fun refreshLists() {
+        followedPage = Recite.playingPage(this)
         index.refresh()
         found.notifyDataSetChanged()
         wireResume()
@@ -247,11 +253,10 @@ class SurahListActivity : LanguageActivity() {
         WindowInsetsControllerCompat(window, box).hide(WindowInsetsCompat.Type.ime())
     }
 
-
     // Exact once Ayat has walked the pages; until then the surah's first page
     private fun pageOfAyah(surah: Int, ayah: Int): Int {
         val exact = if (Ayat.ready) Ayat.pageOf(surah, ayah) else 0
-        if (exact in 1..604) return exact
+        if (exact in 1..Mushaf.PAGES) return exact
         return Surahs.of(surah)?.from ?: 1
     }
 
@@ -277,7 +282,7 @@ class SurahListActivity : LanguageActivity() {
         val card = findViewById<View>(R.id.card_resume)
         val reciting = Recite.wantsToPlay()
         val page = if (reciting) Recite.playingPage(this) else Settings.lastPage(this)
-        canResume = page in 1..604
+        canResume = page in 1..Mushaf.PAGES
         sayFooters()
         if (!canResume) return
 
@@ -314,7 +319,6 @@ class SurahListActivity : LanguageActivity() {
             openDownloads = { startActivity(Intent(this, DownloadsActivity::class.java)) }
         )
     }
-
 
     // Rebuilt on every return: reading changes the history and saved pages
     private fun marks() = placesPane.build()

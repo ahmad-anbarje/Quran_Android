@@ -66,7 +66,7 @@ class PlacesPane(
         if (kept.isNotEmpty()) return kept
         val last = Settings.lastPage(host)
         val surah = Surahs.ofPage(last) ?: return emptyList()
-        return if (last in 1..604) listOf(Settings.Read(surah.id, last, 0L)) else emptyList()
+        return if (last in 1..Mushaf.PAGES) listOf(Settings.Read(surah.id, last, 0L)) else emptyList()
     }
 
     // Every page today counted as read, as the achievements count them; newest first where the time is known

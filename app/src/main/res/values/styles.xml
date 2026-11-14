@@ -18,6 +18,14 @@
     </style>
 
 
+    <!-- What a sheet asks or says, at its head: one look on every sheet -->
+    <style name="SheetTitle">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
     <!-- A toggle with its word on it: half a row wide, filled once chosen -->
     <style name="MarkButton">
         <item name="android:layout_width">0dp</item>

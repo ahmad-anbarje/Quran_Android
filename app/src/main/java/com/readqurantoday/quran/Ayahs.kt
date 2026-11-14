@@ -24,13 +24,15 @@ object Ayahs {
         val folded: String
     )
 
-    private val all = ArrayList<Ayah>(6240)
+    @Volatile
+    private var all: List<Ayah> = emptyList()
 
     @Volatile
     var ready = false
         private set
 
     /** Reads the asset if it is there. Run off the main thread. */
+    @Synchronized
     fun load(context: Context) {
         if (ready) return
         val found = try {
@@ -43,6 +45,7 @@ object Ayahs {
             return
         }
 
+        val read = ArrayList<Ayah>(6240)
         for (line in found) {
             /* Tanzil's files carry their licence as # comments. */
             if (line.isBlank() || line.startsWith("#")) continue
@@ -56,8 +59,9 @@ object Ayahs {
             val text = line.substring(b + 1).trim()
             if (text.isEmpty()) continue
 
-            all.add(Ayah(surah, ayah, text, Search.fold(text)))
+            read.add(Ayah(surah, ayah, text, Search.fold(text)))
         }
+        all = read
         ready = true
     }
 

@@ -10,9 +10,9 @@
     android:background="@drawable/row_flat"
     android:clickable="true"
     android:focusable="true"
-    android:minHeight="52dp"
-    android:paddingStart="14dp"
-    android:paddingEnd="14dp"
+    android:minHeight="@dimen/setting_row_height"
+    android:paddingStart="@dimen/row_pad_h"
+    android:paddingEnd="@dimen/row_pad_h"
     android:paddingTop="@dimen/row_pad_v"
     android:paddingBottom="@dimen/row_pad_v">
 

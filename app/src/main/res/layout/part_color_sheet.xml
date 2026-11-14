@@ -17,14 +17,13 @@
         android:background="@drawable/grip" />
 
     <TextView
+        style="@style/SheetTitle"
         android:id="@+id/color_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:textColor="@color/text_mute"
-        android:textSize="@dimen/text_body" />
+        android:paddingStart="@dimen/sheet_margin"
+        android:paddingEnd="@dimen/sheet_margin" />
 
     <!-- The line itself, restyled as the colour moves. -->
     <FrameLayout
@@ -71,8 +70,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
+        android:paddingStart="@dimen/sheet_margin"
+        android:paddingEnd="@dimen/sheet_margin"
         android:text="@string/color_in_use"
         android:textColor="@color/text_mute"
         android:textSize="@dimen/text_small"

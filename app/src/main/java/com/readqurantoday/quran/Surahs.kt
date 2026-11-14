@@ -2,7 +2,6 @@ package com.readqurantoday.quran
 
 import android.content.Context
 import org.json.JSONArray
-import org.json.JSONObject
 
 object Surahs {
 
@@ -15,13 +14,14 @@ object Surahs {
         val to: Int            // last page
     )
 
-    private val all = ArrayList<Surah>(114)
+    private val all = ArrayList<Surah>(Mushaf.SURAHS)
 
     private var juz = IntArray(0)
     // The 240 quarters of the 60 hizb: every fourth begins a hizb
     private var rub = IntArray(0)
     private var hizb = IntArray(0)
 
+    @Synchronized
     fun load(context: Context) {
         if (all.isNotEmpty()) return
 
@@ -42,16 +42,11 @@ object Surahs {
             )
         }
 
-        val mushaf = context.assets.open("data/mushaf.json").use { it.readBytes() }
-        val root = JSONObject(String(mushaf, Charsets.UTF_8))
-        juz = starts(root, "juzPages")
-        rub = starts(root, "rubPages")
+        // The plain edition's file lists them, and is read once for its pages anyway
+        Mushaf.plain.load(context)
+        juz = Mushaf.plain.juzPages
+        rub = Mushaf.plain.rubPages
         hizb = IntArray(rub.size / 4) { rub[it * 4] }
-    }
-
-    private fun starts(root: JSONObject, key: String): IntArray {
-        val pages = root.optJSONArray(key) ?: return IntArray(0)
-        return IntArray(pages.length()) { pages.getInt(it) }
     }
 
     fun list(): List<Surah> = all

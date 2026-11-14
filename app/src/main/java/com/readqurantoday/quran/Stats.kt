@@ -21,8 +21,6 @@ object Stats {
     /** One stay on a page counts for at most this long; a page left open is not being read. */
     const val STAY_CAP_SEC = 300
 
-    /** Days of history the statistics screen draws. */
-
     // Pace looks back two weeks: long enough to steady, short enough to follow a change of habit
     private const val PACE_DAYS = 14
 
@@ -91,7 +89,7 @@ object Stats {
     }
 
     fun addHeard(ctx: Context, surah: Int, sec: Int) {
-        if (surah !in 1..114 || sec <= 0) return
+        if (surah !in 1..Mushaf.SURAHS || sec <= 0) return
         val day = day(ctx, today())
         save(ctx, today(), day.copy(surahSec = day.surahSec + (surah to (day.surahSec[surah] ?: 0) + sec)))
         val total = heardInAll(ctx)

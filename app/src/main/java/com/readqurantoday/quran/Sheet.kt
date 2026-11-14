@@ -2,6 +2,7 @@ package com.readqurantoday.quran
 
 import android.app.Activity
 import android.app.Dialog
+import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -30,15 +31,23 @@ fun Activity.sheet(title: String, choices: List<Choice>, pick: (Int) -> Unit) {
         val note = row.findViewById<TextView>(R.id.sheet_note)
         if (choice.note.isEmpty()) note.visibility = View.GONE else note.text = choice.note
 
-        /* Invisible rather than gone: the labels stay on one column down the sheet. */
-        row.findViewById<View>(R.id.sheet_tick).visibility =
-            if (choice.on) View.VISIBLE else View.INVISIBLE
-
+        markChoice(row, choice.on)
         row.setOnClickListener { dialog.dismiss(); pick(i) }
         rows.addView(row)
     }
 
     raise(dialog, view)
+}
+
+/** Shows an item_sheet_row as the choice in force, or not: its tick, the soft pill behind it, its name in bold. */
+fun markChoice(row: View, on: Boolean) {
+    row.isSelected = on
+    // Invisible rather than gone: the labels stay on one column down the sheet
+    row.findViewById<View>(R.id.sheet_tick).visibility = if (on) View.VISIBLE else View.INVISIBLE
+    // From the plain face each time: a reused row would otherwise keep its bold
+    row.findViewById<TextView>(R.id.sheet_label).apply {
+        setTypeface(Typeface.create(typeface, Typeface.NORMAL), if (on) Typeface.BOLD else Typeface.NORMAL)
+    }
 }
 
 /** A sheet that asks for a whole number in [range], prefilled with [current]; [keep] is the action's label. */

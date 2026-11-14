@@ -3,12 +3,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="54dp"
+    android:minHeight="@dimen/sheet_row_height"
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:layoutDirection="locale"
-    android:paddingStart="20dp"
-    android:paddingEnd="20dp"
+    android:paddingStart="@dimen/sheet_margin"
+    android:paddingEnd="@dimen/sheet_margin"
     android:paddingTop="8dp"
     android:paddingBottom="8dp">
 

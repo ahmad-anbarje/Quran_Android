@@ -86,8 +86,8 @@ class DownloadsPane(
 
     /* Everything that can have changed: what is kept, what is on its way, the sizes. */
     private fun refresh() {
-        val kept = Downloads.kept(host, reciter.id)
         val flying = Downloads.inFlight(host, reciter.id)
+        val kept = Downloads.kept(host, reciter.id, flying.keys)
 
         reciterValue.text = reciter.nameAr
 

@@ -31,6 +31,16 @@
     <!-- Tall enough to hold the head and folio figures either side of the line -->
     <dimen name="preview_line">84dp</dimen>
 
+    <!-- A settings or statistics row: the least it stands, and the room at its sides -->
+    <dimen name="setting_row_height">52dp</dimen>
+    <dimen name="row_pad_h">14dp</dimen>
+
+    <!-- A sheet: the room at its sides, the least a choice stands, and the pill behind the choice in force -->
+    <dimen name="sheet_margin">20dp</dimen>
+    <dimen name="sheet_row_height">54dp</dimen>
+    <dimen name="sheet_pill_inset">8dp</dimen>
+    <dimen name="sheet_pill_gap">2dp</dimen>
+
     <!-- The space above a settings card that has no title of its own. -->
     <dimen name="group_gap">12dp</dimen>
 

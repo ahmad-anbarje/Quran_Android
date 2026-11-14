@@ -39,6 +39,12 @@ class Book(private val asset: String, private val key: String, private val table
     var basmalahPage = 1
         private set
 
+    /** The first page of each juz, and of each quarter of a hizb; empty where the edition's file does not list them. */
+    var juzPages = IntArray(0)
+        private set
+    var rubPages = IntArray(0)
+        private set
+
     private var pages: JSONObject? = null
     private var marks: JSONObject? = null
     // Which font each page is drawn from, by page - 1
@@ -64,7 +70,14 @@ class Book(private val asset: String, private val key: String, private val table
             fit.optJSONObject("body")?.let { emWidth = it.optDouble(key, emWidth) }
             fit.optJSONObject("centreBelow")?.let { centreBelow = it.optDouble(key, centreBelow) }
         }
+        juzPages = starts(root, "juzPages")
+        rubPages = starts(root, "rubPages")
         pages = root.getJSONObject("pages")
+    }
+
+    private fun starts(root: JSONObject, key: String): IntArray {
+        val list = root.optJSONArray(key) ?: return IntArray(0)
+        return IntArray(list.length()) { list.getInt(it) }
     }
 
     @Synchronized

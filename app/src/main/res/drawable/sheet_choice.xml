@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sheet's choice: the touch shown as a rounded pill, and the choice in force resting on a soft one, as the bottom bar's tab does -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/accent_soft">
+    <item
+        android:id="@android:id/mask"
+        android:left="@dimen/sheet_pill_inset"
+        android:right="@dimen/sheet_pill_inset"
+        android:top="@dimen/sheet_pill_gap"
+        android:bottom="@dimen/sheet_pill_gap">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/choice_radius" />
+            <solid android:color="#FFFFFFFF" />
+        </shape>
+    </item>
+    <item
+        android:left="@dimen/sheet_pill_inset"
+        android:right="@dimen/sheet_pill_inset"
+        android:top="@dimen/sheet_pill_gap"
+        android:bottom="@dimen/sheet_pill_gap">
+        <selector>
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/choice_radius" />
+                    <solid android:color="@color/chrome_pill" />
+                </shape>
+            </item>
+            <item>
+                <color android:color="@android:color/transparent" />
+            </item>
+        </selector>
+    </item>
+</ripple>

@@ -21,7 +21,7 @@
         android:layout_marginTop="6dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="20dp"
+        android:paddingStart="@dimen/sheet_margin"
         android:paddingEnd="8dp">
 
         <TextView
@@ -118,8 +118,8 @@
                 android:id="@+id/meaning_ayah"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                android:paddingStart="@dimen/sheet_margin"
+                android:paddingEnd="@dimen/sheet_margin"
                 android:gravity="center"
                 android:textDirection="rtl"
                 android:textColor="@color/text"
@@ -128,8 +128,8 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="@dimen/sheet_margin"
+                android:layout_marginEnd="@dimen/sheet_margin"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="12dp"
                 android:background="@color/line" />
@@ -138,8 +138,8 @@
                 android:id="@+id/meaning_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                android:paddingStart="@dimen/sheet_margin"
+                android:paddingEnd="@dimen/sheet_margin"
                 android:lineSpacingMultiplier="1.45"
                 android:textIsSelectable="true"
                 android:textColor="@color/text"
@@ -151,8 +151,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                android:paddingStart="@dimen/sheet_margin"
+                android:paddingEnd="@dimen/sheet_margin"
                 android:paddingTop="6dp"
                 android:paddingBottom="10dp"
                 android:background="@drawable/row_flat"

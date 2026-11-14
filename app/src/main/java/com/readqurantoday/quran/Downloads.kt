@@ -76,18 +76,19 @@ object Downloads {
     }
 
     /** The surahs of [reciter] fully downloaded, worked out once rather than surah by surah. */
-    fun kept(context: Context, reciter: String): Set<Int> {
-        val flying = inFlight(context, reciter).keys
+    fun kept(context: Context, reciter: String, flying: Set<Int> = inFlight(context, reciter).keys): Set<Int> {
         tidy(context, reciter, flying)
         return (1..Mushaf.SURAHS).filterTo(HashSet()) { s ->
             s !in flying && file(context, s, reciter).let { it.exists() && it.length() > 0 }
         }
     }
 
+    private val renamed = Regex("""\d{3}-\d+\.mp3""")
+
     /* Finished copies DownloadManager renamed because the name was taken: kept as the surah's file if it has none, else deleted. */
     private fun tidy(context: Context, reciter: String, flying: Set<Int>) {
         val dir = File(context.getExternalFilesDir("audio"), reciter)
-        val extras = dir.listFiles { f -> f.name.matches(Regex("""\d{3}-\d+\.mp3""")) } ?: return
+        val extras = dir.listFiles { f -> renamed.matches(f.name) } ?: return
         for (extra in extras) {
             val surah = extra.name.substringBefore('-').toIntOrNull() ?: continue
             if (surah in flying) continue
@@ -102,7 +103,11 @@ object Downloads {
 
     fun start(context: Context, surah: Int, reciter: String) {
         if (has(context, surah, reciter) || fetching(context, surah, reciter)) return
+        enqueue(context, surah, reciter)
+    }
 
+    // Unchecked: the caller knows the surah is neither kept nor on its way
+    private fun enqueue(context: Context, surah: Int, reciter: String) {
         val target = file(context, surah, reciter)
         target.parentFile?.mkdirs()
         // An empty leftover would make DownloadManager save under another name
@@ -124,12 +129,12 @@ object Downloads {
 
     /** Queue every surah of [reciter] not already kept or on its way. Returns how many were queued. */
     fun startAll(context: Context, reciter: String): Int {
-        val kept = kept(context, reciter)
         val flying = inFlight(context, reciter).keys
+        val kept = kept(context, reciter, flying)
         var queued = 0
         for (s in 1..Mushaf.SURAHS) {
             if (s in kept || s in flying) continue
-            start(context, s, reciter)
+            enqueue(context, s, reciter)
             queued++
         }
         return queued

@@ -5,9 +5,13 @@ import android.app.Activity
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.RectF
+import android.os.Build
 import android.os.Bundle
+import android.util.DisplayMetrics
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -26,7 +30,7 @@ import kotlin.math.abs
 /** Full-screen mushaf reader: 604 pages, edge-to-edge, chrome hidden while reading. */
 class ReaderActivity : LanguageActivity() {
 
-    private val pages = 604
+    private val pages = Mushaf.PAGES
 
     private lateinit var pager: RecyclerView
     private lateinit var lanes: LinearLayoutManager
@@ -228,15 +232,15 @@ class ReaderActivity : LanguageActivity() {
         // Runs before the pager's own intercept, so the drag direction is known when it asks
         pager.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
             private var downX = 0f
-            override fun onInterceptTouchEvent(rv: RecyclerView, e: android.view.MotionEvent): Boolean {
+            override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
                 when (e.actionMasked) {
-                    android.view.MotionEvent.ACTION_DOWN -> {
+                    MotionEvent.ACTION_DOWN -> {
                         downX = e.x
                         dragNext = null
                         // A new touch lands the turn still settling, so the next swipe starts from its page
                         curl.finish()
                     }
-                    android.view.MotionEvent.ACTION_MOVE ->
+                    MotionEvent.ACTION_MOVE ->
                         if (dragNext == null && e.x != downX) dragNext = e.x > downX
                 }
                 return false
@@ -282,13 +286,13 @@ class ReaderActivity : LanguageActivity() {
         override fun createScroller(manager: RecyclerView.LayoutManager) =
             object : LinearSmoothScroller(this@ReaderActivity) {
                 /* 25ms/inch ≈ 4× the default — pages arrive rather than drift. */
-                override fun calculateSpeedPerPixel(metrics: android.util.DisplayMetrics) =
+                override fun calculateSpeedPerPixel(metrics: DisplayMetrics) =
                     25f / metrics.densityDpi
 
                 override fun onTargetFound(target: View, state: RecyclerView.State, action: Action) {
                     val move = calculateDxToMakeVisible(target, SNAP_TO_START)
-                    val time = calculateTimeForDeceleration(Math.abs(move))
-                    if (time > 0) action.update(-move, 0, time.coerceAtMost(220), mDecelerateInterpolator)
+                    val time = calculateTimeForDeceleration(abs(move))
+                    if (time > 0) action.update(-move, 0, time.coerceAtMost(SNAP_MAX_MS), mDecelerateInterpolator)
                 }
             }
     }
@@ -405,8 +409,8 @@ class ReaderActivity : LanguageActivity() {
 
     // Turning needs hardware shots, which arrived in Android 9
     private fun sayMotion() {
-        turnPages = Settings.pageTurn(this) && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P
         val on = Settings.pageTurn(this)
+        turnPages = on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
         // The button names the motion in use; tapping switches to the other
         btnTurn.setImageResource(if (on) R.drawable.ic_motion_turn else R.drawable.ic_motion_slide)
         btnTurn.imageTintList = ColorStateList.valueOf(getColor(R.color.chrome_ink))
@@ -446,7 +450,7 @@ class ReaderActivity : LanguageActivity() {
             val over = shots.now(from, w, h) ?: return false
             val under = shots.now(to, w, h) ?: return false
             target = to
-            val at = android.graphics.RectF(
+            val at = RectF(
                 pager.left + pager.paddingLeft.toFloat(), pager.top + pager.paddingTop.toFloat(),
                 pager.left + pager.paddingLeft.toFloat() + w, pager.top + pager.paddingTop.toFloat() + h
             )
@@ -715,10 +719,13 @@ class ReaderActivity : LanguageActivity() {
     private var shownWord: IntArray? = null
 
     private fun lit(surah: Int, ayah: Int, word: Int) {
-        shownWord = if (word >= 0) intArrayOf(surah, ayah, word) else null
+        // Each page ignores a mark it already shows
         for (i in 0 until pager.childCount) {
             (pager.getChildAt(i) as? MushafPageView)?.light(surah, ayah, word)
         }
+        // The follower lights the word it is on many times a second; only a new one is looked up again
+        if (word >= 0 && shownWord?.let { it[0] == surah && it[1] == ayah && it[2] == word } == true) return
+        shownWord = if (word >= 0) intArrayOf(surah, ayah, word) else null
         // An open Tajweed card shows the word now lit, as the recitation moves on
         if (word >= 0 && card?.open == true) Ayat.pageOf(surah, ayah).takeIf { it > 0 }?.let { at ->
             card?.show(pageWith(surah, ayah, word, at), surah, ayah, word)
@@ -854,7 +861,7 @@ class ReaderActivity : LanguageActivity() {
             MotionEvent.ACTION_UP -> {
                 armIdle()
                 if (fromBarEdge) {
-                    val slop = android.view.ViewConfiguration.get(this).scaledTouchSlop
+                    val slop = ViewConfiguration.get(this).scaledTouchSlop
                     val still = abs(ev.rawX - edgeDownX) < slop && abs(ev.rawY - edgeDownY) < slop
                     if (still) showChrome(true)
                 }
@@ -881,6 +888,8 @@ class ReaderActivity : LanguageActivity() {
         private const val LIT_WORD = "lit-word"
         private const val SHOWN_WORD = "shown-word"
         private const val TURN_FLING_DP = 400f
+        // The longest a released page takes to settle
+        private const val SNAP_MAX_MS = 220
         private const val AUTO_CLOSE_MS = 1500L
         private const val IDLE_CLOSE_MS = 6000L
     }

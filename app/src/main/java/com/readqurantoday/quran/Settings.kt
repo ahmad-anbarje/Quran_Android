@@ -188,7 +188,7 @@ object Settings {
     private const val RECENT_PAGES = "recent_pages"
 
     // Every surah and every page read, once each, with when it was last read
-    private const val SURAHS_KEPT = 114
+    private const val SURAHS_KEPT = Mushaf.SURAHS
     private const val PAGES_KEPT = Mushaf.PAGES
 
     /** Surahs read lately, newest first, each at the page it was left on. */

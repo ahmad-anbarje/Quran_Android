@@ -84,7 +84,7 @@ class GoalActivity : CardsActivity(R.string.goal_title) {
     private fun readyRow(goal: Goal, note: String): View = layoutInflater.inflate(R.layout.item_sheet_row, cards, false).apply {
         findViewById<TextView>(R.id.sheet_label).text = goal.said(this@GoalActivity)
         findViewById<TextView>(R.id.sheet_note).apply { text = note; visibility = if (note.isEmpty()) View.GONE else View.VISIBLE }
-        findViewById<View>(R.id.sheet_tick).visibility = if (goal == draft) View.VISIBLE else View.INVISIBLE
+        markChoice(this, goal == draft)
         setOnClickListener {
             draft = goal
             build()

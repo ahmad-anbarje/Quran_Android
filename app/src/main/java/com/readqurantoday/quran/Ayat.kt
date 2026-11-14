@@ -5,9 +5,9 @@ import android.content.Context
 /** Opening ayah/word state for each page, built by walking all 604 pages once. */
 object Ayat {
 
-    private val atSurah = IntArray(606)
-    private val atAyah = IntArray(606)
-    private val atWord = IntArray(606)
+    private val atSurah = IntArray(Mushaf.PAGES + 2)
+    private val atAyah = IntArray(Mushaf.PAGES + 2)
+    private val atWord = IntArray(Mushaf.PAGES + 2)
 
     private val opensOn = HashMap<Int, Int>(6300)
 
@@ -16,19 +16,20 @@ object Ayat {
         private set
 
     /** Walk all 604 pages once (~78 000 words). Run off the main thread. */
+    @Synchronized
     fun build(context: Context) {
         if (ready) return
-        val ctx = context.applicationContext
+        Mushaf.load(context.applicationContext)
 
         var s = 0
         var v = 0
         var w = 0
 
-        for (p in 1..604) {
+        for (p in 1..Mushaf.PAGES) {
             // A page that opens with a surah's title starts at that surah, not one past the last ayah of the one before
             val opening = Mushaf.lines(p).firstOrNull { it.kind == "surah" || it.kind == "ayah" }
-            val opensSurah = opening?.kind == "surah" && opening.surah > 0
-            atSurah[p] = if (opensSurah) opening!!.surah else s
+            val opensSurah = opening != null && opening.kind == "surah" && opening.surah > 0
+            atSurah[p] = if (opening != null && opensSurah) opening.surah else s
             atAyah[p] = if (opensSurah) 1 else v
             atWord[p] = if (opensSurah) 0 else w
 

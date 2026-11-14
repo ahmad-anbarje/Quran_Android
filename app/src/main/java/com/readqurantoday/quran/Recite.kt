@@ -9,6 +9,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import org.json.JSONObject
+import java.util.concurrent.ConcurrentHashMap
 
 /** One ExoPlayer for the whole app; outlives any individual screen. */
 object Recite {
@@ -147,17 +148,24 @@ object Recite {
     /* Returns true while buffering too, unlike isPlaying() which is false until audio flows. */
     fun wantsToPlay() = playing != 0 && (player?.playWhenReady == true)
 
+    // Asked for every surah at once by the downloads screen, so each is worked out once
+    private val urls = ConcurrentHashMap<String, String>()
+
+    // The timing files name their audio in their first fields, well inside this much
+    private const val HEAD_BYTES = 1024
+    private val audioPath = Regex(""""audioPath"\s*:\s*"([^"]*)"""")
+
     /** Resolve the audio URL from the timing file, falling back to a default path. */
-    fun urlFor(context: Context, surah: Int, reciter: String): String {
+    fun urlFor(context: Context, surah: Int, reciter: String): String = urls.getOrPut("$reciter/$surah") {
         val padded = surah.toString().padStart(3, '0')
         val path = try {
-            val asset = "surah/$surah/$padded.$reciter.timing.json"
-            val text = context.assets.open(asset).use { it.readBytes() }
-            JSONObject(String(text, Charsets.UTF_8)).optString("audioPath")
+            val head = ByteArray(HEAD_BYTES)
+            val read = context.assets.open("surah/$surah/$padded.$reciter.timing.json").use { it.read(head) }
+            audioPath.find(String(head, 0, read.coerceAtLeast(0), Charsets.UTF_8))?.groupValues?.get(1).orEmpty()
         } catch (_: Exception) {
             ""
         }
-        return "$BUCKET/${path.ifEmpty { "$reciter/$padded.mp3" }}"
+        "$BUCKET/${path.ifEmpty { "$reciter/$padded.mp3" }}"
     }
 
     /** The last recitation stopped because its audio could not be played; cleared by the next start. */

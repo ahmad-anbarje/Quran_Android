@@ -1,6 +1,7 @@
 package com.readqurantoday.quran
 
 import android.content.Context
+import android.os.SystemClock
 import org.json.JSONArray
 import java.util.concurrent.ConcurrentHashMap
 
@@ -18,7 +19,9 @@ object WordMeaning {
     private val PAIRS = mapOf(ayahKey(2, 181) to 2, ayahKey(8, 6) to 3, ayahKey(13, 37) to 7)
 
     private val other = ConcurrentHashMap<String, List<List<String>>>()
-    private val asked = ConcurrentHashMap.newKeySet<String>()
+    // When each surah's words were last asked for, so a page redrawn offline is not a request each time
+    private val asked = ConcurrentHashMap<String, Long>()
+    private const val RETRY_MS = 30_000L
 
     /** Heard when a surah's words arrive in another language, so the word marked can show them. */
     var arrived: (() -> Unit)? = null
@@ -30,14 +33,23 @@ object WordMeaning {
             val name = "meaning/$lang/$surah.json"
             val words = other[name]
             if (words != null) words.getOrNull(ayah - 1)?.getOrNull(word)?.let { return it }
-            else if (asked.add(name)) Meanings.kept(context, name, { read(surah, it) }) { got ->
+            else if (due(name)) Meanings.kept(context, name, { read(surah, it) }) { got ->
                 if (got != null) {
                     other[name] = got
                     arrived?.invoke()
-                } else asked.remove(name)
+                }
             }
         }
         return english.of(surah, ayah, word)
+    }
+
+    // Not asked for yet, or long enough ago that a lost connection may be back
+    private fun due(name: String): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        val last = asked[name]
+        if (last != null && now - last < RETRY_MS) return false
+        asked[name] = now
+        return true
     }
 
     // A surah's words by ayah, each split slot's meaning on both its words

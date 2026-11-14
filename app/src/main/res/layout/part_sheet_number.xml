@@ -5,8 +5,8 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:layoutDirection="locale"
-    android:paddingStart="20dp"
-    android:paddingEnd="20dp"
+    android:paddingStart="@dimen/sheet_margin"
+    android:paddingEnd="@dimen/sheet_margin"
     android:paddingTop="8dp">
 
     <!-- Built like the search pill -->

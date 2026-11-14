@@ -23,8 +23,6 @@ object Search {
         data object None : Hit
     }
 
-    private const val LAST_PAGE = 604
-
     // Some keyboards type hamza as a separate mark, so marks are stripped before matching
     private val marks = Regex("[\u064B-\u0655\u0670\u0640]")
 
@@ -68,7 +66,7 @@ object Search {
         // Page first: it is the finer place and the one a copied reference uses
         val n = q.toIntOrNull()
         if (n != null) {
-            if (n in 1..LAST_PAGE) hits.add(Hit.Page(n))
+            if (n in 1..Mushaf.PAGES) hits.add(Hit.Page(n))
             all.firstOrNull { it.id == n }?.let { hits.add(Hit.Name(it)) }
             if (hits.isNotEmpty()) hits.add(0, Hit.Head(R.string.search_jump))
             return hits.ifEmpty { listOf(Hit.None) }

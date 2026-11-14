@@ -51,20 +51,29 @@ Play takes a YouTube link, not a file: **Grow users → Store presence → Main 
 
 ## Store listing
 
-**App name:** The Great Quran — القرآن العظيم
+Play search reads the name, the short description and the full description, in that order of weight. The name alone ("The Great Quran") is words thousands of apps share, so each field also carries what people type: «القرآن الكريم», Holy Quran, mushaf, Tajweed, tafsir, translation, word by word. Said once each, in sentences; repeated keywords are against Play's policy.
+
+**App name (≤ 30 chars)**
+
+- en: The Great Quran: Word by Word
+- ar: القرآن العظيم: مصحف المدينة
 
 **Short description (≤ 80 chars)**
 
-- en: The Madinah Mushaf as printed, with each word lit as it is recited.
-- ar: مصحف المدينة كما هو مطبوع، وتُضاء كل كلمة لحظة تلاوتها.
+- en: Madinah Mushaf with word-by-word recitation, Tajweed, tafsir and translations.
+- ar: القرآن الكريم بمصحف المدينة: تلاوة تُضيء كل كلمة، مع التجويد والتفسير والترجمات
 
 **Full description**
 
 en:
 
-> The Great Quran shows the Madinah Mushaf exactly as printed, page by page, in clear sharp type on any screen.
+> The Great Quran is the Holy Quran (Al-Quran Al-Kareem) in the Madinah Mushaf, exactly as printed, page by page, in clear sharp type on any screen.
 >
 > - Pinch to zoom up to three times, and the text stays sharp at every size
+> - Tajweed mushaf: every rule in its colour, and a card naming the rules of any word
+> - Tafsir al-Muyassar and 120+ translations of the Quran, following the recitation ayah by ayah
+> - Word by word: each word's meaning under its pronunciation
+> - A daily reading goal, khatma progress and reading statistics, and the surahs memorised (hifz)
 > - Each word lights up as it is recited, with its pronunciation in Latin letters above it
 > - Hear any word on its own to learn how it is said
 > - Hold any word to start the recitation from it
@@ -80,9 +89,13 @@ en:
 
 ar:
 
-> يعرض «القرآن العظيم» مصحف المدينة كما هو مطبوع، صفحةً صفحة، بخط واضح على كل الشاشات.
+> «القرآن العظيم» هو القرآن الكريم بمصحف المدينة المنورة كما هو مطبوع، صفحةً صفحة، بخط واضح على كل الشاشات.
 >
 > - كبّر الصفحة بإصبعين حتى ثلاثة أضعاف، ويبقى الخط واضحًا حادًّا في كل حجم
+> - مصحف التجويد الملوّن: كل حكم بلونه، وبطاقة تسمّي أحكام أي كلمة
+> - التفسير الميسّر وأكثر من ١٢٠ ترجمة لمعاني القرآن، تتبع التلاوة آيةً آية
+> - كلمة بكلمة: معنى كل كلمة تحت نطقها
+> - ورد يومي للقراءة، ومتابعة الختمة وإحصاءات القراءة، والسور المحفوظة
 > - تُضاء كل كلمة لحظة تلاوتها، ويظهر نطقها بالحروف اللاتينية فوقها
 > - استمع إلى أي كلمة وحدها لتتعلّم نطقها
 > - اضغط مطوّلًا على أي كلمة لتبدأ التلاوة منها

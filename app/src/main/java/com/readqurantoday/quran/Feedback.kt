@@ -84,7 +84,7 @@ object Feedback {
                 .put("motion", d.motion)
                 .put("screen", d.screen)
                 .apply {
-                    if (d.page in 1..604) put("page", d.page)
+                    if (d.page in 1..Mushaf.PAGES) put("page", d.page)
                     d.reciter?.let { put("reciter", it.take(80)) }
                 })
             .toString()

@@ -55,7 +55,6 @@ private class TranslationChoices(
     class Row(v: View) : RecyclerView.ViewHolder(v) {
         val label: TextView = v.findViewById(R.id.sheet_label)
         val note: TextView = v.findViewById(R.id.sheet_note)
-        val tick: View = v.findViewById(R.id.sheet_tick)
     }
 
     class Head(v: View) : RecyclerView.ViewHolder(v)
@@ -118,7 +117,7 @@ private class TranslationChoices(
                 val complex = row.itemView.context.getString(R.string.meaning_complex)
                 row.note.text = complex
                 row.note.visibility = if (t.complex && row.label.text != complex) View.VISIBLE else View.GONE
-                row.tick.visibility = if (t.id == current) View.VISIBLE else View.INVISIBLE
+                markChoice(row.itemView, t.id == current)
                 row.itemView.setOnClickListener { picked(t.id) }
             }
         }

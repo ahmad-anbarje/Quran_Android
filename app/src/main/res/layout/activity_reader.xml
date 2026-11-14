@@ -14,7 +14,7 @@
         android:layoutDirection="rtl" />
 
     <!-- A page being turned is drawn here, over the pager; see PageCurlView. -->
-    <com.readqurantoday.quran.PageCurlView
+    <com.readqurantoday.quran.page.PageCurlView
         android:id="@+id/curl"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />

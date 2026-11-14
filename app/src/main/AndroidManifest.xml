@@ -24,68 +24,74 @@
         android:theme="@style/Theme.Quran">
 
         <activity
-            android:name=".ReaderActivity"
+            android:name=".reader.ReaderActivity"
             android:exported="true"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+
+        <!-- The launcher's entry keeps the name it has always had, so an icon already on a home screen stays there -->
+        <activity-alias
+            android:name=".ReaderActivity"
+            android:targetActivity=".reader.ReaderActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <!-- adjustResize so the keyboard is an inset and the list keeps the space the footers give up -->
         <activity
-            android:name=".SurahListActivity"
+            android:name=".index.SurahListActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.Quran.Index" />
 
         <!-- Downloads: a step further into settings, like reading style. -->
         <activity
-            android:name=".DownloadsActivity"
+            android:name=".settings.DownloadsActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
 
         <!-- Report an issue or suggest something: a step further into settings. -->
         <activity
-            android:name=".FeedbackActivity"
+            android:name=".settings.FeedbackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.Quran.Index" />
 
         <!-- About the app: a step further into settings. -->
         <activity
-            android:name=".AboutActivity"
+            android:name=".settings.AboutActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
 
         <!-- Every page read today and its time: a step further into achievements. -->
         <activity
-            android:name=".PageTimesActivity"
+            android:name=".stats.PageTimesActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
         <activity
-            android:name=".GoalActivity"
+            android:name=".stats.GoalActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
         <activity
-            android:name=".MemorizedActivity"
+            android:name=".stats.MemorizedActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
         <activity
-            android:name=".VideoActivity"
+            android:name=".video.VideoActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
 
         <!-- Reading style: a step further into settings, so it wears the index's theme. -->
         <activity
-            android:name=".ReadingStyleActivity"
+            android:name=".settings.ReadingStyleActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
 
         <!-- Downloaded recitations handed to other apps from the app's own storage -->
         <provider
-            android:name=".AudioShare"
+            android:name=".audio.AudioShare"
             android:authorities="${applicationId}.share"
             android:exported="false"
             android:grantUriPermissions="true">
@@ -95,7 +101,7 @@
         </provider>
 
         <service
-            android:name=".PlayerService"
+            android:name=".audio.PlayerService"
             android:foregroundServiceType="mediaPlayback"
             android:exported="false" />
 

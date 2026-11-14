@@ -7,6 +7,20 @@
 - A file growing long is a signal to split; keep files focused
 - Match surrounding code style; don't introduce a new pattern just because it's newer
 
+## Code layout
+- Kotlin lives under `com.readqurantoday.quran`, one package a concern; a new file goes in the package whose job it shares:
+  - `data` — the mushaf's content: pages, fonts, surahs, ayah text, search, meanings
+  - `page` — drawing a page: `MushafPageView`, its frame and labels, page shots and the page turn
+  - `reader` — the reading screen and what opens over it: player bar, window fit, Tajweed card, meanings
+  - `audio` — recitation: `Recite`, `PlayerService`, timings, downloads, word audio, saving and sharing files
+  - `index` — the menu screen: its lists, rows and search results
+  - `stats` — reading statistics, goals, khatma and memorisation, and their screens
+  - `settings` — preferences and the settings, downloads, about and feedback screens
+  - `video` — the recitation video maker
+  - `ui` — parts every screen shares: sheets, cards, bars, formatting, motion
+- `ReaderActivity` is launched through the `.ReaderActivity` alias in the manifest: the alias keeps the launcher entry's old name, so do not rename or remove it.
+- Work off the main thread with a result for the screen goes through `offMain` (`Background.kt`), not a bare `Thread`.
+
 ## Kotlin
 - Prefer top-level functions over utility/helper classes
 - Use `data class` for plain data holders

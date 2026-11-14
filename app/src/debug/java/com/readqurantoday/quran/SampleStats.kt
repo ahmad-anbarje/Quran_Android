@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import com.readqurantoday.quran.stats.Goal
+import com.readqurantoday.quran.stats.Stats
 import kotlin.random.Random
 
 /**

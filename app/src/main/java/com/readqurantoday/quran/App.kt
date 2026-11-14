@@ -1,6 +1,11 @@
 package com.readqurantoday.quran
 
 import android.app.Application
+import com.readqurantoday.quran.data.Ayahs
+import com.readqurantoday.quran.data.Ayat
+import com.readqurantoday.quran.data.Mushaf
+import com.readqurantoday.quran.data.loadWordTips
+import com.readqurantoday.quran.settings.Settings
 
 // Theme and language are applied here so the first screen does not flash the defaults
 class App : Application() {

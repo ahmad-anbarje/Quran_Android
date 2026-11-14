@@ -14,7 +14,7 @@
         android:layout_width="@dimen/ring_size"
         android:layout_height="@dimen/ring_size">
 
-        <com.readqurantoday.quran.RingView
+        <com.readqurantoday.quran.stats.RingView
             android:id="@+id/hero_ring"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />

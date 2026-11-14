@@ -17,6 +17,7 @@
   - `stats` — reading statistics, goals, khatma and memorisation, and their screens
   - `settings` — preferences and the settings, downloads, about and feedback screens
   - `video` — the recitation video maker
+  - `share` — ayahs copied or shared as text or a picture
   - `ui` — parts every screen shares: sheets, cards, bars, formatting, motion
 - `ReaderActivity` is launched through the `.ReaderActivity` alias in the manifest: the alias keeps the launcher entry's old name, so do not rename or remove it.
 - Work off the main thread with a result for the screen goes through `offMain` (`Background.kt`), not a bare `Thread`.
@@ -39,6 +40,10 @@
 - Use `_` for unused catch parameters: `catch (_: Exception)`
 
 ## Design
+
+### Palette
+- Emerald (`accent`) on warm ivory (`surface_2`), cards a warm white (`surface`); `gold` is for ornament only (the star behind a row's number, the ayah medallion's ornament), never for text or controls.
+- Night keeps the same greens on a warm near-black. Every colour is a token in `colors.xml` with its night twin; the app icon keeps its own blue until the store art changes with it.
 
 ### Icons
 - Follow the icon style shape of icons; keep it consistent — use premade outlined-stroke icons where possible.

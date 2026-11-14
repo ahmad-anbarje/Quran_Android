@@ -1,38 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Night palette: a dark page in the app's blue-grey family, with near-white type -->
+<!-- Night palette: a dark page in the app's green-grey family, with near-white type -->
 <resources>
-    <color name="paper">#151A1E</color>
+    <color name="paper">#141917</color>
     <!-- Near-white, short of white, which glares and blooms on a dark screen -->
-    <color name="ink">#DDE2E7</color>
+    <color name="ink">#E2E5E0</color>
     <!-- Night grounds step up as things rise: screen, page, card and sheet, reader bars -->
 
-    <color name="accent">#3F9BD1</color>
+    <color name="accent">#2C9E88</color>
     <!-- Soft fills need more alpha on a dark ground to stay visible -->
-    <color name="accent_soft">#4D3F9BD1</color>
+    <color name="accent_soft">#4D2C9E88</color>
     <!-- Cards and sheets: clearly above both the lists and the page -->
-    <color name="surface">#1D242B</color>
+    <color name="surface">#1B2320</color>
     <!-- Lighter than the page at night, as raised things look on a dark screen. -->
-    <color name="reader_chrome">#242C35</color>
+    <color name="reader_chrome">#232C28</color>
     <!-- Every screen's ground, lists included, so the tabs read as one app -->
-    <color name="surface_2">#11161A</color>
-    <color name="scroll_thumb">#B3B2B9C0</color>
-    <color name="line">#323C47</color>
-    <color name="text">#DDE2E7</color>
-    <color name="text_mute">#B2B9C0</color>
-    <color name="chrome_ink">#E8EBEE</color>
-    <color name="chrome_pill">#2C343C</color>
+    <color name="surface_2">#0F1513</color>
+    <color name="scroll_thumb">#B3B3BBB5</color>
+    <color name="gold">#B8954A</color>
+    <color name="line">#2F3A35</color>
+    <color name="text">#E2E5E0</color>
+    <color name="text_mute">#B3BBB5</color>
+    <color name="chrome_ink">#E9ECE8</color>
+    <color name="chrome_pill">#2B3530</color>
     <!-- On the accent: light, as by day, so knobs, play marks and chosen buttons read the same; a soft white, since pure white glares at night -->
     <color name="on_dark">#F4F7FA</color>
     <!-- Lit word at night: amber, the one hue that reads as coloured beside near-white type, at its brightness -->
     <color name="ink_lit">#FFD479</color>
-    <!-- Quieter than the lit word, so the markers never read as the recited one; a soft, light blue, as saturated blue strains on a dark page -->
-    <color name="ayah_mark">#8CC8EE</color>
-    <!-- The week chart's floating day card: a deep blue by night, never a white glare, apart from the grey cards -->
-    <color name="tip_ground">#1C3A52</color>
+    <!-- Quieter than the lit word, so the markers never read as the recited one; a soft, light green, as a saturated one strains on a dark page -->
+    <color name="ayah_mark">#8FD6C4</color>
+    <!-- The week chart's floating day card: a deep green by night, never a white glare, apart from the grey cards -->
+    <color name="tip_ground">#17382F</color>
     <color name="tip_ink">#F4F7FA</color>
-    <color name="tip_mute">#A7BACB</color>
+    <color name="tip_mute">#A9C2B8</color>
     <!-- The disc a list row's number sits in: deep enough that its light figure reads plainly -->
-    <color name="num_ground">#2B78AB</color>
+    <color name="num_ground">#1F7A69</color>
     <!-- The Tajweed font's night palette, as its pages are painted by night, for its legend -->
     <color name="tajweed_necessary">#E30000</color>
     <color name="tajweed_obligatory">#FF5E8E</color>
@@ -42,9 +43,9 @@
     <color name="tajweed_qalqalah">#00DEFF</color>
     <color name="tajweed_heavy">#3C84D5</color>
     <color name="tajweed_silent">#9D9999</color>
-    <!-- The medallion as the website's dark pages turn its blues -->
-    <color name="medal_outline">#5AAEDD</color>
-    <color name="medal_ornament">#3F9BD1</color>
-    <color name="medal_disc">#1C2E3D</color>
+    <!-- The medallion its greens lightened for the dark page -->
+    <color name="medal_outline">#5FCDB4</color>
+    <color name="medal_ornament">#C9A24A</color>
+    <color name="medal_disc">#17302A</color>
     <color name="medal_numerals">#FFFFFF</color>
 </resources>

@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The disc a row's number sits in: the accent, deepened by night so the figure reads plainly -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="@color/num_ground" />
-</shape>
+<!-- The mark a row's number sits in: an eight-pointed star in the accent, edged in gold, its points rounded -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/num_disc"
+    android:height="@dimen/num_disc"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="@color/gold"
+        android:strokeColor="@color/gold"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M20,2 L38,20 L20,38 L2,20 Z M7.3,7.3 H32.7 V32.7 H7.3 Z" />
+    <path
+        android:fillColor="@color/num_ground"
+        android:strokeColor="@color/num_ground"
+        android:strokeWidth="1"
+        android:strokeLineJoin="round"
+        android:pathData="M20,3.6 L36.4,20 L20,36.4 L3.6,20 Z M8.4,8.4 H31.6 V31.6 H8.4 Z" />
+</vector>

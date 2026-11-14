@@ -4,38 +4,40 @@
     <color name="paper">#FFFDF7</color>
     <color name="ink">#1A1A1A</color>
 
-    <!-- Same palette as the website -->
-    <color name="accent">#1A6FA3</color>
+    <!-- The app's own palette: emerald on warm ivory, with gold kept for ornament -->
+    <color name="accent">#0F6B5C</color>
     <!-- App icon: cream calligraphy on the app's blue; the same by day and night. -->
     <color name="icon_ground">#1A6FA3</color>
     <color name="icon_ink">#FFFDF7</color>
-    <color name="accent_soft">#4D1A6FA3</color>
-    <color name="surface">#FFFFFF</color>
-    <!-- Reader bars over the page: white, apart from both the cream page and its blue frame -->
-    <color name="reader_chrome">#FFFFFF</color>
+    <color name="accent_soft">#330F6B5C</color>
+    <color name="surface">#FFFDF8</color>
+    <!-- Reader bars over the page: a warm white, apart from the cream page -->
+    <color name="reader_chrome">#FFFDF8</color>
     <!-- Every screen's ground, lists included, so the tabs read as one app -->
-    <color name="surface_2">#F5F9FD</color>
+    <color name="surface_2">#F5F0E6</color>
     <!-- Scrollbar at rest: visible on any ground, never louder than the text -->
-    <color name="scroll_thumb">#B3577284</color>
+    <color name="scroll_thumb">#B35E6A62</color>
     <!-- Gold among the confetti when the day's goal is reached -->
     <color name="confetti_gold">#E0B341</color>
-    <color name="line">#DCE8F2</color>
-    <color name="text">#16283A</color>
+    <!-- Ornament only: the star behind a row's number is edged with it -->
+    <color name="gold">#C9A24A</color>
+    <color name="line">#E5DDCC</color>
+    <color name="text">#1E2925</color>
     <!-- Dark enough for the 9-11sp labels under the icons to hold 5:1 on white -->
-    <color name="text_mute">#577284</color>
+    <color name="text_mute">#5E6A62</color>
     <color name="on_dark">#FFFFFF</color>
     <!-- The bars' icons and their names: near-black, with a soft grey pill behind the tab in use -->
-    <color name="chrome_ink">#1B1E22</color>
-    <color name="chrome_pill">#ECEEF1</color>
+    <color name="chrome_ink">#1E2421</color>
+    <color name="chrome_pill">#EAE3D3</color>
 
     <!-- Highlighted word ink, and what the reset in settings returns to. -->
     <color name="ink_lit">#A4161A</color>
-    <!-- The ayah markers on the page, until the reader picks a colour: the website's, the accent deepened -->
-    <color name="ayah_mark">#155982</color>
+    <!-- The ayah markers on the page, until the reader picks a colour: the accent deepened -->
+    <color name="ayah_mark">#0C5A4D</color>
     <!-- The week chart's floating day card: the page's colours turned over, so it stands apart from the cards -->
-    <color name="tip_ground">#16283A</color>
+    <color name="tip_ground">#1E2925</color>
     <color name="tip_ink">#FFFFFF</color>
-    <color name="tip_mute">#AEBBC7</color>
+    <color name="tip_mute">#B6C1BA</color>
     <!-- The disc a list row's number sits in: deep enough that its light figure reads plainly -->
     <color name="num_ground">@color/accent</color>
     <!-- The Tajweed font's day palette, for its legend; values-night holds its night one -->
@@ -47,9 +49,9 @@
     <color name="tajweed_qalqalah">#2FADFF</color>
     <color name="tajweed_heavy">#3F48E6</color>
     <color name="tajweed_silent">#A5A5A5</color>
-    <!-- An ayah's medallion on the plain pages, as the website draws it: outline, ornament, disc and numerals in its blues -->
-    <color name="medal_outline">#0D4A73</color>
-    <color name="medal_ornament">#5AAEDD</color>
-    <color name="medal_disc">#DBEEFA</color>
+    <!-- An ayah's medallion on the plain pages, outline and disc in the accent's greens, its ornament in gold -->
+    <color name="medal_outline">#0C5A4D</color>
+    <color name="medal_ornament">#C9A24A</color>
+    <color name="medal_disc">#EDF5F0</color>
     <color name="medal_numerals">#000000</color>
 </resources>

@@ -28,6 +28,7 @@ import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.markSegment
 import com.readqurantoday.quran.ui.notice
 import com.readqurantoday.quran.ui.opens
+import com.readqurantoday.quran.ui.pickRow
 import com.readqurantoday.quran.ui.pickSurah
 import com.readqurantoday.quran.ui.sheet
 import com.readqurantoday.quran.ui.stepperRow
@@ -59,11 +60,13 @@ class VideoActivity : CardsActivity(R.string.video_title) {
         super.onCreate(savedInstanceState)
         Surahs.load(this)
         Recite.load(this)
-        // Opens on the last video asked for; the first time, on the surah last read with the reciter last chosen
+        // Opens on the ayahs handed over to share, else the last video asked for; the first time, on the surah last read
         val last = RecitationVideo.lastAsk(this)
-        val surah = last?.let { Surahs.of(it.surah) } ?: Surahs.ofPage(Settings.lastPage(this)) ?: Surahs.list().first()
-        val from = (last?.from ?: 1).coerceIn(1, surah.ayahs)
-        val to = (last?.to ?: START_AYAHS).coerceIn(from, minOf(surah.ayahs, from + MOST_AYAHS - 1))
+        val handed = Surahs.of(intent.getIntExtra(SURAH, 0))
+        val surah = handed ?: last?.let { Surahs.of(it.surah) } ?: Surahs.ofPage(Settings.lastPage(this)) ?: Surahs.list().first()
+        val from = (if (handed != null) intent.getIntExtra(FROM, 1) else last?.from ?: 1).coerceIn(1, surah.ayahs)
+        val to = (if (handed != null) intent.getIntExtra(TO, from) else last?.to ?: START_AYAHS)
+            .coerceIn(from, minOf(surah.ayahs, from + MOST_AYAHS - 1))
         val style = last?.style ?: VideoFrames.Style.LINE
         ask = RecitationVideo.Ask(surah.id, from, to, reciterFor(surah.id, last?.reciter ?: Recite.chosen(this)?.id),
             style, VideoLook.of(this),
@@ -164,11 +167,7 @@ class VideoActivity : CardsActivity(R.string.video_title) {
     }
 
     private fun pickRow(label: Int, value: String, pick: () -> Unit): View =
-        layoutInflater.inflate(R.layout.row_progress, cards, false).apply {
-            findViewById<TextView>(R.id.prog_label).setText(label)
-            findViewById<TextView>(R.id.prog_value).text = value
-            opens(pick)
-        }
+        layoutInflater.pickRow(cards, label, value, pick)
 
     // Word by word, line by line, or the whole page
     private fun styles(): View = layoutInflater.inflate(R.layout.part_segments, cards, false).apply {
@@ -331,8 +330,13 @@ class VideoActivity : CardsActivity(R.string.video_title) {
         startActivity(Intent.createChooser(send, getString(R.string.video_share)))
     }
 
-    private companion object {
-        const val START_AYAHS = 5
+    companion object {
+        /** The surah and ayahs a video is asked to open on. */
+        const val SURAH = "surah"
+        const val FROM = "from"
+        const val TO = "to"
+
+        private const val START_AYAHS = 5
         // A run long enough for any share, short enough to make in a minute or two
         const val MOST_AYAHS = 50
         const val WAITING = 0.6f

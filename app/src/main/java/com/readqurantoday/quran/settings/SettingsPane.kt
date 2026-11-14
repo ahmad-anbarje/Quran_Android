@@ -15,9 +15,11 @@ import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.loadWordTips
 import com.readqurantoday.quran.page.MushafPageView
 import com.readqurantoday.quran.reader.showTajweedLegend
+import com.readqurantoday.quran.share.ShareActivity
 import com.readqurantoday.quran.stats.Stats
 import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.PRIVACY_URL
+import com.readqurantoday.quran.ui.actionRow
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.markSegment
 import com.readqurantoday.quran.ui.openLink
@@ -74,6 +76,7 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
             rows.add(linkRow(R.string.set_tajweed_legend, { host.showTajweedLegend() },
                 listOf(host.getColor(R.color.tajweed_ghunnah), host.getColor(R.color.tajweed_obligatory))))
             rows.add(linkRow(R.string.set_downloads, openDownloads, emptyList()))
+            rows.add(linkRow(R.string.share_title, { host.startActivity(Intent(host, ShareActivity::class.java)) }, emptyList()))
             rows.add(linkRow(R.string.video_title, { host.startActivity(Intent(host, VideoActivity::class.java)) }, emptyList()))
         }
 
@@ -275,12 +278,7 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
     )
 
     /* A row that does one thing when tapped. */
-    private fun actionRow(label: Int, act: () -> Unit): View {
-        val row = blow.inflate(R.layout.row_setting_action, into, false)
-        (row as TextView).setText(label)
-        row.setOnClickListener { act() }
-        return row
-    }
+    private fun actionRow(label: Int, act: () -> Unit): View = blow.actionRow(into, label, act)
 
     /* A label, the colour as it stands, and a reset. The row opens the colour sheet. */
     private fun colorRow(

@@ -20,6 +20,21 @@ fun View.opens(act: () -> Unit) {
     setOnClickListener { act() }
 }
 
+/** A row naming a choice and its value (row_progress), that opens the way to change it. */
+fun LayoutInflater.pickRow(parent: ViewGroup, label: Int, value: String, pick: () -> Unit): View =
+    inflate(R.layout.row_progress, parent, false).apply {
+        findViewById<TextView>(R.id.prog_label).setText(label)
+        findViewById<TextView>(R.id.prog_value).text = value
+        opens(pick)
+    }
+
+/** A row that does something when tapped, set as a button (row_setting_action). */
+fun LayoutInflater.actionRow(parent: ViewGroup, label: Int, act: () -> Unit): TextView =
+    (inflate(R.layout.row_setting_action, parent, false) as TextView).apply {
+        setText(label)
+        setOnClickListener { act() }
+    }
+
 /** A row with a real switch: slide it or tap anywhere on the row; [changed] hears where it ends up. */
 fun LayoutInflater.switchRow(parent: ViewGroup, label: String, on: Boolean, changed: (Boolean) -> Unit): View =
     inflate(R.layout.row_switch, parent, false).apply {

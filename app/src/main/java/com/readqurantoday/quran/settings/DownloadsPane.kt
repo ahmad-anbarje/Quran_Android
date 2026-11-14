@@ -18,6 +18,7 @@ import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.offMain
 import com.readqurantoday.quran.ui.Choice
+import com.readqurantoday.quran.ui.actionRow
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.fileSize
@@ -313,11 +314,7 @@ class DownloadsPane(
             it.findViewById<TextView>(R.id.set_label).setText(label)
         }
 
-    private fun action(label: Int, act: () -> Unit): TextView =
-        (blow.inflate(R.layout.row_setting_action, into, false) as TextView).also {
-            it.setText(label)
-            it.setOnClickListener { act() }
-        }
+    private fun action(label: Int, act: () -> Unit): TextView = blow.actionRow(into, label, act)
 
     /* The seam card() put before [row], if it has one. */
     private fun seamBefore(row: View): View? {

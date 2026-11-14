@@ -183,7 +183,7 @@
     <string name="set_website">Website</string>
     <string name="set_privacy">Privacy policy</string>
     <string name="set_credits">Sources and licences</string>
-    <string name="credits_text">Quran text used for search: Tanzil Project, tanzil.net, under Creative Commons Attribution 3.0, unmodified.\n\nMushaf page and surah name fonts: King Fahd Glorious Quran Printing Complex.\n\nRecitation audio: rights belong to the reciters and their recording publishers.\n\nWord-by-word recitation: Tafsir Center for Quranic Studies, via Quran.com.\n\nTransliteration: Quran.com.\n\nCairo font: SIL Open Font License 1.1, with an enlarged zero.\n\nAndroidX and Media3 libraries by Google, and ColorPicker by Jared Rummler: Apache License 2.0.</string>
+    <string name="credits_text">Quran text used for search, copying and sharing: Tanzil Project, tanzil.net, under Creative Commons Attribution 3.0, unmodified.\n\nMushaf page and surah name fonts: King Fahd Glorious Quran Printing Complex.\n\nRecitation audio: rights belong to the reciters and their recording publishers.\n\nWord-by-word recitation: Tafsir Center for Quranic Studies, via Quran.com.\n\nTransliteration: Quran.com.\n\nCairo font: SIL Open Font License 1.1, with an enlarged zero.\n\nAndroidX and Media3 libraries by Google, and ColorPicker by Jared Rummler: Apache License 2.0.</string>
 
     <!-- Statistics -->
     <string name="tab_achievements">Achievements</string>
@@ -388,6 +388,16 @@
     <string name="remove_short">Remove</string>
     <string name="hifz_known_surahs">Memorised surahs</string>
     <string name="volume_off">The volume is all the way down; turn it up to listen</string>
+    <string name="share_title">Share ayahs</string>
+    <string name="share_as">Share</string>
+    <string name="share_copy">Copy text</string>
+    <string name="share_text">Share as text</string>
+    <string name="share_picture">Share as a picture</string>
+    <string name="share_copied">Text copied</string>
+    <string name="share_too_long">These ayahs are too long for one picture</string>
+    <string name="share_failed">The picture could not be made</string>
+    <string name="share_ref_one">Surah %1$s · Ayah %2$s</string>
+    <string name="share_ref_range">Surah %1$s · Ayahs %2$s–%3$s</string>
     <string name="video_title">Make a recitation video</string>
     <string name="video_surah">Surah</string>
     <string name="video_from">From ayah</string>

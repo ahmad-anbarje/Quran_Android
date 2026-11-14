@@ -222,7 +222,7 @@
     <string name="site_host" translatable="false">readqurantoday.com</string>
     <string name="set_privacy">سياسة الخصوصية</string>
     <string name="set_credits">المصادر والتراخيص</string>
-    <string name="credits_text">نص القرآن المستخدم في البحث: مشروع تنزيل (Tanzil Project)، tanzil.net، برخصة المشاع الإبداعي نسب المصنف 3.0، دون أي تعديل.\n\nخطوط صفحات المصحف وأسماء السور: مجمع الملك فهد لطباعة المصحف الشريف.\n\nالتلاوات الصوتية: حقوقها لأصحابها من القرّاء وجهات التسجيل.\n\nتلاوة الكلمات منفردة: مركز تفسير للدراسات القرآنية، عبر Quran.com.\n\nالنطق بالحروف اللاتينية: Quran.com.\n\nخط Cairo: رخصة SIL Open Font License 1.1، مع تكبير رقم الصفر.\n\nمكتبات AndroidX وMedia3 من Google، ومنتقي الألوان ColorPicker من Jared Rummler: رخصة Apache 2.0.</string>
+    <string name="credits_text">نص القرآن المستخدم في البحث والنسخ والمشاركة: مشروع تنزيل (Tanzil Project)، tanzil.net، برخصة المشاع الإبداعي نسب المصنف 3.0، دون أي تعديل.\n\nخطوط صفحات المصحف وأسماء السور: مجمع الملك فهد لطباعة المصحف الشريف.\n\nالتلاوات الصوتية: حقوقها لأصحابها من القرّاء وجهات التسجيل.\n\nتلاوة الكلمات منفردة: مركز تفسير للدراسات القرآنية، عبر Quran.com.\n\nالنطق بالحروف اللاتينية: Quran.com.\n\nخط Cairo: رخصة SIL Open Font License 1.1، مع تكبير رقم الصفر.\n\nمكتبات AndroidX وMedia3 من Google، ومنتقي الألوان ColorPicker من Jared Rummler: رخصة Apache 2.0.</string>
 
     <!-- Statistics: kept on the phone only. Figures arrive already written in Arabic figures -->
     <!-- The tab of reading and listening numbers, told as what the reader has done -->
@@ -460,6 +460,17 @@
     <string name="hifz_known_surahs">السور المحفوظة</string>
     <string name="chart_goal_day" translatable="false">%1$s %2$s</string>
     <string name="volume_off">الصوت منخفض تمامًا، ارفع مستوى الصوت للاستماع</string>
+    <string name="share_title">مشاركة الآيات</string>
+    <string name="share_as">المشاركة</string>
+    <string name="share_copy">نسخ النص</string>
+    <string name="share_text">مشاركة النص</string>
+    <string name="share_picture">مشاركة كصورة</string>
+    <string name="share_copied">تم نسخ النص</string>
+    <string name="share_too_long">الآيات أطول من أن تسعها صورة واحدة</string>
+    <string name="share_failed">تعذّر إنشاء الصورة</string>
+    <string name="share_ref_one">سورة %1$s · الآية %2$s</string>
+    <string name="share_ref_range">سورة %1$s · الآيات %2$s–%3$s</string>
+    <string name="share_brand" translatable="false">%1$s · readqurantoday.com</string>
     <string name="video_title">إنشاء فيديو للتلاوة</string>
     <string name="video_surah">السورة</string>
     <string name="video_from">من الآية</string>

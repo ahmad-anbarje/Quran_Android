@@ -37,7 +37,7 @@ Native Kotlin and Android Views, no web view. The pages are drawn from the musha
 
 ## Built from
 
-The Quran data the app ships (mushaf layout and fonts, text, translations, meanings, word readings, timings, recitations) is made in [Quran_Data](../Quran_Data), kept once for the website and both apps, and copied in by `python ../Quran_Data/tools/sync.py android`. Never edit those copies here; `sync.py --check android` lists any that drifted.
+The Quran data the app ships (mushaf layout and fonts, text, translations, meanings, word readings, timings, recitations) is made in [Quran_Data](https://github.com/ahmad-anbarje/Quran_Data), kept once for the website and both apps, and copied in by `python ../Quran_Data/tools/sync.py android`, with Quran_Data cloned beside this folder. Never edit those copies here; `sync.py --check android` lists any that drifted.
 
 - **Text and glyph layout**: the KFGQPC Madinah Mushaf fonts, one per page, laid out line by line and fitted to the sheet.
 - **Ayah text and search**: the Tanzil Quran text (CC BY 3.0), used unmodified.

@@ -7,14 +7,15 @@ import android.os.Looper
 import com.readqurantoday.quran.settings.Settings
 import org.json.JSONArray
 import java.io.File
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 
 /**
  * What the ayahs mean, as the website has it: its translations, QuranEnc's in every language it lists, and the Arabic
- * of the Tafsir al-Muyassar. Each text comes a surah at a time, fetched from the site the first time it is asked for
- * and kept on the phone after that.
+ * of the Tafsir al-Muyassar. Those of the app's own languages ship inside it (from Quran_Data); the rest come a
+ * surah at a time, fetched from the site the first time they are asked for and kept on the phone after that.
  */
 object Meanings {
 
@@ -74,14 +75,21 @@ object Meanings {
 
     private fun file(context: Context, path: String) = File(context.filesDir, "meaning/$path")
 
-    /** The list of translations, from the phone at once when it is there, and afresh from the site once a run. */
+    // The copy that ships in the app, at the site's own path; null for a text it does not carry
+    private fun bundled(context: Context, path: String): String? = try {
+        context.assets.open("site/$path").use { String(it.readBytes(), Charsets.UTF_8) }
+    } catch (_: IOException) {
+        null
+    }
+
+    /** The list of translations, from the phone or the app at once, and afresh from the site once a run. */
     fun catalogue(context: Context, done: (List<Translation>) -> Unit) {
         val app = context.applicationContext
         if (list.isNotEmpty()) done(list)
         if (refreshed && list.isNotEmpty()) return
         net.execute {
             val saved = file(app, CATALOGUE)
-            if (list.isEmpty()) parse(saved.takeIf { it.exists() }?.readText())?.let { got ->
+            if (list.isEmpty()) parse(saved.takeIf { it.exists() }?.readText() ?: bundled(app, CATALOGUE))?.let { got ->
                 list = got
                 main.post { done(got) }
             }
@@ -132,12 +140,12 @@ object Meanings {
         }
     }
 
-    /** A file of the site's data, [read] from the phone, or fetched and kept when it reads; heard on the main thread. */
+    /** A file of the site's data, [read] from the phone, else from the app, else fetched and kept; heard on the main thread. */
     fun <T> kept(context: Context, name: String, read: (String) -> T?, done: (T?) -> Unit) {
         val app = context.applicationContext
         net.execute {
             val saved = file(app, name)
-            val got = saved.takeIf { it.exists() }?.readText()?.let(read) ?: fetch(name)?.let { json ->
+            val got = saved.takeIf { it.exists() }?.readText()?.let(read) ?: bundled(app, name)?.let(read) ?: fetch(name)?.let { json ->
                 read(json)?.also {
                     saved.parentFile?.mkdirs()
                     saved.writeText(json)

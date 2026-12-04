@@ -1,5 +1,9 @@
 # Releasing a new version
 
+Building the release bundle (step 2) first checks the app's Quran data against `../Quran_Data`: a copy edited here
+stops the build, and the sources' updates and new things are printed in the build output. To see them earlier, or
+to take one before releasing: `node tools/check-updates.js` in Quran_Data, or the button on readqurantoday.com/admin/data/.
+
 ## 1. Set the version
 
 In `app/build.gradle.kts`, change only this line near the top:

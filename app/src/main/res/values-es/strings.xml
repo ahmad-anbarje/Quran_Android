@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish UI; the mushaf pages themselves are never translated -->
+<resources>
+    <string name="app_name">El Noble Corán</string>
+    <string name="surah_named">Sura %1$s</string>
+    <string name="head_juz">Yuz %1$s</string>
+    <string name="head_page">Página %1$s</string>
+    <string name="head_hizb">Hizb %1$s</string>
+    <string name="head_hizb_quarter">¼ Hizb %1$s</string>
+    <string name="head_hizb_half">½ Hizb %1$s</string>
+    <string name="head_hizb_three">¾ Hizb %1$s</string>
+    <string name="resume">Seguir leyendo</string>
+    <string name="resume_reciter">Seguir al recitador</string>
+    <string name="to_menu">Menú</string>
+
+    <string name="search_jump">Ir a</string>
+    <string name="search_surahs">Suras</string>
+    <string name="search_ayahs">Aleyas</string>
+    <string name="search_none">Sin resultados</string>
+    <string name="search_page">Página %1$s</string>
+    <string name="search_page_in">Sura %1$s</string>
+    <string name="search_ayah_ref">%1$s · aleya %2$s</string>
+
+    <string name="juz_range">Yuz %1$s–%2$s</string>
+
+    <string name="tab_index">Índice</string>
+    <string name="tab_search">Buscar</string>
+    <string name="search_clear">Borrar búsqueda</string>
+    <string name="search_empty">Buscar por nombre de sura, número de página o palabras de una aleya</string>
+    <string name="list_surahs">Suras</string>
+    <string name="list_hizb">Hizb</string>
+    <string name="list_pages">Páginas</string>
+    <string name="tab_juz">Yuz</string>
+    <string name="tab_marks">Marcadores</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="search_hint">Sura, página o aleya…</string>
+
+    <string name="reciter">Recitador</string>
+    <string name="play">Reproducir</string>
+    <string name="stop">Detener</string>
+    <string name="loading">Cargando…</string>
+    <string name="repeat">Repetir</string>
+    <string name="close">Cerrar</string>
+    <string name="previous_ayah">Aleya anterior</string>
+    <string name="next_ayah">Aleya siguiente</string>
+    <string name="repeat_off">Sin repetición</string>
+    <string name="repeat_ayah">Repetir aleya</string>
+    <string name="repeat_page">Repetir página</string>
+    <string name="repeat_surah">Repetir sura</string>
+    <string name="no_timing">Este recitador no tiene tiempos para esta sura</string>
+
+    <string name="set_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="marks_col_saved">Marcadores</string>
+    <string name="no_marks">No hay páginas guardadas</string>
+    <string name="no_recent">Aún no se ha leído nada</string>
+    <string name="ago_now">Ahora mismo</string>
+    <plurals name="ago_minutes">
+        <item quantity="one">hace %1$s min</item>
+        <item quantity="many">hace %1$s min</item>
+        <item quantity="other">hace %1$s min</item>
+    </plurals>
+    <plurals name="ago_hours">
+        <item quantity="one">hace %1$s hora</item>
+        <item quantity="many">hace %1$s horas</item>
+        <item quantity="other">hace %1$s horas</item>
+    </plurals>
+    <plurals name="ago_days">
+        <item quantity="one">Ayer</item>
+        <item quantity="many">hace %1$s días</item>
+        <item quantity="other">hace %1$s días</item>
+    </plurals>
+    <string name="place_progress">Página %1$s de %2$s de la sura</string>
+    <string name="remove_mark">Quitar de guardados</string>
+    <string name="mark_short">Guardar</string>
+    <string name="set_language">Idioma</string>
+    <string name="set_ayah_color">Color de números de aleya y página</string>
+    <string name="set_highlight_color">Color de la palabra resaltada</string>
+    <string name="reset">Restablecer</string>
+    <string name="set_preview">Vista previa</string>
+    <string name="set_group_general">General</string>
+    <string name="set_group_reading">Estilo de lectura</string>
+    <string name="set_group_word">Palabra resaltada</string>
+    <string name="set_group_ayah">Números</string>
+    <string name="set_group_page">Página</string>
+    <string name="set_paper_color">Color de la página</string>
+    <string name="set_ink_color">Color del texto</string>
+    <string name="set_ink_weight">Grosor del texto</string>
+    <string name="set_lit_weight">Grosor del resaltado</string>
+    <string name="set_ayah_weight">Grosor del número de aleya</string>
+    <string name="set_label_weight">Grosor de yuz, hizb y página</string>
+    <string name="weight_regular">Normal</string>
+    <string name="weight_light">Fino</string>
+    <string name="weight_medium">Medio</string>
+    <string name="weight_bold">Grueso</string>
+    <string name="reset_all">Restaurar valores predeterminados</string>
+    <string name="reset_all_ask">¿Devolver el estilo de lectura del tema %1$s a sus valores predeterminados?</string>
+    <string name="reset_all_do">Sí, restablecer</string>
+    <string name="done">Hecho</string>
+    <string name="cancel">Cancelar</string>
+    <string name="color_in_use">En uso en este tema</string>
+    <string name="color_hex">Código de color</string>
+    <string name="set_downloads">Descargas</string>
+    <string name="set_page_motion">Movimiento de página</string>
+    <string name="motion_turn">Pasar</string>
+    <string name="motion_slide">Deslizar</string>
+    <string name="dl_group_space">Espacio</string>
+    <string name="dl_group_actions">Acciones</string>
+    <string name="dl_kept">Descargado</string>
+    <string name="dl_kept_value">%1$s de %2$s · %3$s</string>
+    <string name="dl_kept_none">Aún no se ha descargado nada</string>
+    <string name="dl_whole">Todo el Corán</string>
+    <string name="dl_counting">%1$s+ …</string>
+    <string name="dl_get_all">Descargar todo</string>
+    <string name="dl_stop_all">Detener descarga</string>
+    <string name="dl_save_all">Guardar todo en el teléfono</string>
+    <string name="dl_delete_all">Eliminar descargas</string>
+    <string name="dl_delete_all_ask">¿Eliminar %1$s suras (%2$s) de la aplicación? Las copias guardadas en el teléfono se conservan.</string>
+    <string name="dl_delete_do">Eliminar</string>
+    <string name="dl_size_unknown">…</string>
+    <string name="dl_waiting">En espera</string>
+    <string name="dl_progress">%1$s %% · %2$s</string>
+    <string name="dl_get_one">Descargar</string>
+    <string name="dl_stop_one">Detener</string>
+    <string name="dl_saved_one">Guardado en Download/⁠Quran en el teléfono</string>
+    <string name="dl_saved_all">%1$s suras guardadas en Download/⁠Quran en el teléfono</string>
+    <string name="dl_save_done">Todas las suras descargadas ya están guardadas en el teléfono</string>
+    <string name="dl_done_short">Descargado</string>
+    <string name="dl_save_short">Al teléfono</string>
+    <string name="dl_share">Compartir</string>
+    <string name="dl_share_all">Compartir todo lo descargado</string>
+    <string name="dl_open_folder">Abrir carpeta en el teléfono</string>
+    <string name="dl_kept_saved">Guardado en el teléfono · %1$s</string>
+    <string name="dl_folder_failed">No se pudo abrir la carpeta; abra el gestor de archivos, luego Download y luego Quran</string>
+    <string name="dl_save_failed">No se pudo guardar en el teléfono</string>
+    <string name="dl_save_denied">Se necesita permiso de almacenamiento para guardar en el teléfono</string>
+    <string name="label_tajweed">Tajwid</string>
+    <string name="label_repeat">Repetir</string>
+    <string name="label_word">Palabra</string>
+    <string name="word_play_name">Reproducir solo la palabra</string>
+    <string name="word_unheard">No se pudo reproducir esta palabra. Compruebe la conexión a Internet</string>
+    <string name="word_missing">Esta palabra no tiene grabación propia</string>
+    <string name="recite_unheard">No se pudo reproducir la recitación. Compruebe la conexión a Internet o descargue la sura para escucharla sin conexión.</string>
+    <string name="speed_name">Velocidad de recitación</string>
+    <string name="speed_slow">0,75×</string>
+    <string name="speed_normal">1×</string>
+    <string name="speed_fast">1,25×</string>
+    <string name="set_group_help">Ayuda</string>
+    <string name="set_report">Informar de un problema o sugerir</string>
+    <string name="report_subject">Problema en %1$s</string>
+    <string name="report_details">\n\nDescriba el problema arriba y adjunte una captura de pantalla si es posible.\n\n---\nVersión de la aplicación: %1$s\nAndroid: %2$s (SDK %3$d)\nTeléfono: %4$s\nIdioma: %5$s</string>
+    <string name="report_no_mail">No hay aplicación de correo en este teléfono</string>
+    <string name="fb_kind">Tipo</string>
+    <string name="fb_kind_bug">Problema</string>
+    <string name="fb_kind_suggestion">Sugerencia</string>
+    <string name="fb_kind_feature">Solicitud de nueva función</string>
+    <string name="fb_kind_other">Otro</string>
+    <string name="fb_severity">¿Cuánto afecta al uso? (opcional)</string>
+    <string name="fb_severity_none">No se sabe</string>
+    <string name="fb_severity_low">Poco</string>
+    <string name="fb_severity_medium">Medio</string>
+    <string name="fb_severity_high">Mucho</string>
+    <string name="fb_message">Mensaje</string>
+    <string name="fb_message_hint">Describa lo que pasó, o una sugerencia…</string>
+    <string name="fb_email">Correo para la respuesta (opcional)</string>
+    <string name="fb_email_hint">name@example.com</string>
+    <string name="fb_details_note">Se envía con el mensaje: versión de la aplicación, versión de Android, modelo del teléfono, idioma, tema, movimiento de página, recitador, orientación de la pantalla y la última página leída.</string>
+    <string name="fb_send">Enviar</string>
+    <string name="fb_by_email">Enviar por correo en su lugar</string>
+    <string name="fb_too_short">Escriba un poco más, por favor</string>
+    <string name="fb_bad_email">Esa dirección de correo no es válida</string>
+    <string name="fb_thanks">Gracias, el mensaje se ha enviado</string>
+    <string name="fb_too_many">Demasiados mensajes enviados, inténtelo más tarde</string>
+    <string name="fb_failed">No se pudo enviar ahora. ¿Enviarlo por correo?</string>
+    <string name="set_about">Acerca de</string>
+    <string name="about_text">El Corán tal como está escrito en el Mushaf de Medina (segunda edición) del Complejo del Rey Fahd para la Impresión del Noble Corán, con una recitación que sigue las palabras.\n\nGratuito y de código abierto.</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_links">Enlaces</string>
+    <string name="about_source">Código fuente en GitHub</string>
+    <string name="about_docker">Imagen de Docker</string>
+    <string name="set_website">Sitio web</string>
+    <string name="set_privacy">Política de privacidad</string>
+    <string name="set_credits">Fuentes y licencias</string>
+    <string name="credits_text">Texto coránico para buscar, copiar y compartir: Tanzil Project, tanzil.net, bajo Creative Commons Attribution 3.0, sin modificar.\n\nFuentes de las páginas del mushaf y de los nombres de las suras: Complejo del Rey Fahd para la Impresión del Noble Corán.\n\nAudio de las recitaciones: los derechos pertenecen a los recitadores y a sus editores.\n\nRecitación palabra por palabra: Tafsir Center for Quranic Studies, a través de Quran.com.\n\nTransliteración: Quran.com.\n\nFuente Cairo: SIL Open Font License 1.1, con un cero ampliado.\n\nBibliotecas AndroidX y Media3 de Google, y ColorPicker de Jared Rummler: Apache License 2.0.</string>
+
+    <string name="tab_achievements">Logros</string>
+    <string name="stats_read_time">Tiempo de lectura</string>
+    <string name="stats_listen_time">Tiempo de escucha hoy</string>
+    <string name="stats_none_today">Aún no se ha leído nada hoy</string>
+    <string name="stats_goal_reached">Meta de hoy cumplida</string>
+    <string name="stats_goal_month">Una jatma en un mes aproximadamente</string>
+    <string name="stats_khatma_read">%1$s de %2$s</string>
+    <string name="stats_finish_unknown">Lea unos días para ver la fecha.</string>
+    <string name="stats_new_khatma">Empezar una nueva jatma</string>
+    <string name="stats_new_khatma_ask">La jatma empieza de nuevo; las jatmas completadas siguen contando.</string>
+    <string name="stats_new_khatma_do">Empezar de nuevo</string>
+    <string name="stats_week">Escucha, últimos %1$s días</string>
+    <string name="stats_chart_desc">Páginas leídas cada uno de los últimos %1$s días, como máximo %2$s en un día</string>
+    <string name="stats_private">Las estadísticas de lectura y memorización se quedan en el teléfono y nunca se envían. Una página cuenta como leída tras diez segundos en pantalla, o cinco para las dos breves páginas iniciales, Al-Fátiha y el comienzo de Al-Baqara.</string>
+    <string name="percent">%1$s %%</string>
+    <string name="time_under_minute">Menos de un minuto</string>
+    <plurals name="pages_count">
+        <item quantity="one">%1$s página</item>
+        <item quantity="many">%1$s páginas</item>
+        <item quantity="other">%1$s páginas</item>
+    </plurals>
+    <plurals name="minutes_count">
+        <item quantity="one">%1$s minuto</item>
+        <item quantity="many">%1$s minutos</item>
+        <item quantity="other">%1$s minutos</item>
+    </plurals>
+    <string name="of_count">%1$s de %2$s</string>
+    <string name="trend_by">%1$s respecto a la semana pasada</string>
+    <string name="trend_up">%1$s más que la semana pasada</string>
+    <string name="trend_down">%1$s menos que la semana pasada</string>
+    <string name="trend_same">Igual que la semana pasada</string>
+    <string name="trend_new">Más que la semana pasada</string>
+    <plurals name="pages_unit">
+        <item quantity="one">página</item>
+        <item quantity="many">páginas</item>
+        <item quantity="other">páginas</item>
+    </plurals>
+    <string name="sec_reading">Lectura</string>
+    <string name="sec_khatma">Jatma</string>
+    <string name="sec_listening">Escucha</string>
+    <string name="stats_page_times">Tiempo en cada página leída hoy</string>
+    <string name="chart_today">Hoy</string>
+    <string name="stats_read_month">Tiempo de lectura este mes</string>
+    <string name="cal_hijri">Hégira</string>
+    <string name="cal_greg">Gregoriano</string>
+    <string name="stats_page_times_open">Tiempo en cada página</string>
+    <string name="time_and">%1$s %2$s</string>
+    <string name="stats_per_hour_note">Aparece tras leer algunas páginas</string>
+    <string name="pt_sort">Orden</string>
+    <string name="pt_by_page">Por página</string>
+    <string name="pt_by_time">La más lenta primero</string>
+    <string name="pt_fastest">Página más rápida</string>
+    <string name="pt_slowest">Página más lenta</string>
+    <plurals name="hours_count">
+        <item quantity="one">%1$s hora</item>
+        <item quantity="many">%1$s horas</item>
+        <item quantity="other">%1$s horas</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$s segundo</item>
+        <item quantity="many">%1$s segundos</item>
+        <item quantity="other">%1$s segundos</item>
+    </plurals>
+    <string name="page_in_surah">%1$s, %2$s</string>
+    <string name="stats_khatma_none">Esta jatma aún no ha empezado</string>
+    <string name="about">unos %1$s</string>
+    <string name="and_half">%1$s y medio</string>
+    <plurals name="juz_count">
+        <item quantity="one">%1$s yuz</item>
+        <item quantity="many">%1$s yuz</item>
+        <item quantity="other">%1$s yuz</item>
+    </plurals>
+    <string name="goal_custom_hint">Número</string>
+    <string name="goal_keep">Guardar meta</string>
+    <string name="goal_title">Meta</string>
+    <string name="goal_none_today">Sin meta para hoy</string>
+    <string name="goal_every_day">cada día</string>
+    <string name="goal_plan">%1$s %2$s</string>
+    <string name="goal_plan_days">%1$s los %2$s</string>
+    <string name="goal_with_kahf">%1$s, con Al-Kahf el viernes</string>
+    <string name="list_join">", "</string>
+    <string name="goal_add_kahf">Con Al-Kahf el viernes</string>
+    <string-array name="weekdays">
+        <item>domingo</item>
+        <item>lunes</item>
+        <item>martes</item>
+        <item>miércoles</item>
+        <item>jueves</item>
+        <item>viernes</item>
+        <item>sábado</item>
+    </string-array>
+    <string name="and_join">" y "</string>
+    <string name="under_quarter">menos de un cuarto de hizb</string>
+    <string-array name="hizb_parts">
+        <item>un cuarto de hizb</item>
+        <item>medio hizb</item>
+        <item>tres cuartos de hizb</item>
+        <item>un hizb</item>
+        <item>un hizb y cuarto</item>
+        <item>un hizb y medio</item>
+        <item>un hizb y tres cuartos</item>
+    </string-array>
+    <string name="goal_change">Cambiar</string>
+    <string name="khatma_daily">%1$s al día para terminar el %2$s</string>
+    <string name="goal_khatma_by">Una jatma para el %1$s</string>
+
+    <string name="hifz_add">Fijar una meta de memorización</string>
+    <string name="hifz_goal_title">Meta de memorización</string>
+    <string name="hifz_stop">Quitar la meta de memorización</string>
+    <string name="hifz_mine">Registro de memorización</string>
+    <string name="hifz_mine_empty">Añadir las suras y páginas sabidas de memoria</string>
+    <string name="hifz_keep">Hecho</string>
+    <string name="hifz_pages_ask">Elegir las páginas sabidas de memoria</string>
+    <string name="pages_all">Seleccionar todo</string>
+    <string name="pages_none">Borrar todo</string>
+    <string name="hifz_mine_add">Añadir</string>
+    <string name="sec_hifz">Memorización</string>
+    <string name="khatma_goal">Terminar el</string>
+    <string name="khatma_expected">Final previsto</string>
+    <string name="khatma_per_day">%1$s al día</string>
+    <string name="khatma_by_pace">Al ritmo reciente; toque para fijar una fecha</string>
+    <string name="hifz_full">Sabida entera</string>
+    <string name="hifz_part">Sabida en parte</string>
+    <string name="hifz_full_said">Sura %1$s sabida entera</string>
+    <string name="hifz_part_said">Elegir las páginas sabidas de la sura %1$s</string>
+    <plurals name="khatmas_before">
+        <item quantity="one">%1$s jatma terminada antes de esta</item>
+        <item quantity="many">%1$s jatmas terminadas antes de esta</item>
+        <item quantity="other">%1$s jatmas terminadas antes de esta</item>
+    </plurals>
+    <string name="goal_over">Meta cumplida, y %1$s más</string>
+    <string name="goal_left">Faltan %1$s</string>
+    <string name="hifz_none_today">Nada memorizado hoy todavía</string>
+    <string name="paper_read">La meta de hoy está cumplida</string>
+    <string name="ring_today">Hoy</string>
+    <string name="ring_week">Esta semana</string>
+    <string name="ring_month">Este mes</string>
+    <string name="ring_of">de %1$s</string>
+    <string name="set_calendar">Calendario</string>
+    <string name="about_privacy">Privacidad</string>
+    <string name="stats_pages_month">Páginas este mes</string>
+    <string name="stats_last_days">Páginas, últimos %1$s días</string>
+    <string name="chart_total">En total</string>
+    <string name="ring_known">Memorizado</string>
+    <string name="ring_whole">Suras completas</string>
+    <string name="stats_today">Lectura de hoy</string>
+    <string-array name="weekdays_short">
+        <item>dom</item>
+        <item>lun</item>
+        <item>mar</item>
+        <item>mié</item>
+        <item>jue</item>
+        <item>vie</item>
+        <item>sáb</item>
+    </string-array>
+    <string name="chart_read">Páginas leídas</string>
+    <string name="day_done_by_hand">Incluida la meta marcada como hecha a mano</string>
+    <string name="chart_goal_word">Meta</string>
+    <string name="chart_goal_of">Meta %1$s</string>
+    <string name="ring_days_met">Días con la meta cumplida</string>
+    <string name="ring_pages_learned">Páginas memorizadas</string>
+    <string name="ring_of_quran">del Corán</string>
+    <string name="stats_speed_today">Velocidad de lectura</string>
+    <string name="speed_per_page">%1$s por página</string>
+    <string name="speed_per_hour">%1$s por hora, es decir %2$s</string>
+    <string name="khatma_read_left">%1$s leídas, faltan %2$s</string>
+    <string name="goal_ready">Metas listas</string>
+    <string name="goal_own">O una meta propia</string>
+    <string name="kind_pages">Páginas</string>
+    <string name="kind_juz">Yuz</string>
+    <string name="kind_surah">Sura</string>
+    <string name="kind_khatma">Jatma</string>
+    <string name="goal_amount_pages">Páginas</string>
+    <string name="goal_amount_juz">Yuz</string>
+    <string name="goal_amount_surah">Sura</string>
+    <string name="goal_amount_days">Terminar en cuántos días</string>
+    <string name="goal_on_days">Qué días</string>
+    <string name="goal_pick_day">Elija al menos un día</string>
+    <string name="step_less">Menos</string>
+    <string name="step_more">Más</string>
+    <string name="no_recent_pages">Aún no se ha leído ninguna página hoy</string>
+    <string name="heard_each">Escucha, sura por sura</string>
+    <string name="dl_about">Descargar guarda una recitación en la aplicación para escucharla sin Internet. Una vez descargada, una sura puede compartirse o copiarse en la carpeta Download/Quran del teléfono.</string>
+    <string name="dl_get_first">Descargue primero la sura</string>
+    <string name="dl_saved_short">Guardado</string>
+    <string name="hizb_quarter_at">%1$s, página %2$s</string>
+    <string name="quarter_0">Inicio del hizb</string>
+    <string name="quarter_1">Un cuarto del hizb</string>
+    <string name="quarter_2">Mitad del hizb</string>
+    <string name="quarter_3">Tres cuartos del hizb</string>
+    <string name="pages_range">Páginas %1$s–%2$s</string>
+    <string name="words_title">Palabras sueltas</string>
+    <string name="words_about">Descargar la grabación de cada palabra, para escuchar cualquier palabra sola con Palabra, sin Internet.</string>
+    <string name="words_get">Descargar todas las palabras</string>
+    <string name="words_resume">Continuar la descarga</string>
+    <string name="words_remove">Quitar las palabras del teléfono</string>
+    <string name="words_remove_ask">¿Quitar las grabaciones de palabras (%1$s)? Una palabra se vuelve a obtener al reproducirla.</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="marks_clear">Quitar todas las páginas guardadas</string>
+    <string name="marks_clear_ask">¿Quitar %1$s páginas guardadas?</string>
+    <string name="remove_short">Quitar</string>
+    <string name="hifz_known_surahs">Suras memorizadas</string>
+    <string name="volume_off">El volumen está al mínimo; súbalo para escuchar</string>
+    <string name="choose_language">Idioma · اللغة</string>
+    <string name="language_continue">Continuar · متابعة</string>
+    <string name="set_look">Aspecto</string>
+    <string name="look_classic">Clásico</string>
+    <string name="look_emerald">Esmeralda</string>
+    <string name="set_advanced">Opciones avanzadas</string>
+    <string name="set_page_frame">Borde de página</string>
+    <string name="video_title">Crear un vídeo de recitación</string>
+    <string name="video_surah">Sura</string>
+    <string name="video_from">Desde la aleya</string>
+    <string name="video_to">Hasta la aleya</string>
+    <string name="video_style">Mostrar</string>
+    <string name="video_word">Palabras</string>
+    <string name="video_line">Línea a línea</string>
+    <string name="video_page">Página completa</string>
+    <string name="video_make">Crear el vídeo</string>
+    <string name="video_making">Creando… %1$s %%</string>
+    <string name="video_failed">No se pudo crear el vídeo. Compruebe la conexión a Internet o descargue primero la sura.</string>
+    <string name="video_share">Compartir</string>
+    <string name="video_saved">El vídeo se guardó en Movies/⁠Quran en el teléfono</string>
+    <string name="video_colors">Colores</string>
+    <string name="look_reader">Como el mushaf</string>
+    <string name="look_light">Claro</string>
+    <string name="look_dark">Oscuro</string>
+    <string name="look_green">Verde</string>
+    <string name="video_paper">Fondo</string>
+    <string name="video_ink">Texto</string>
+    <string name="video_lit">Palabra recitada</string>
+    <string name="video_preview">Vista previa</string>
+    <string name="video_shape">Formato</string>
+    <string name="shape_tall">Vertical</string>
+    <string name="shape_square">Cuadrado</string>
+    <string name="shape_wide">Ancho</string>
+    <string name="shape_post">Publicación</string>
+    <string name="video_saving">Guardando el vídeo en el teléfono…</string>
+    <string name="shape_strip">Una línea</string>
+    <string name="video_highlight">Colorear la palabra recitada</string>
+    <string name="video_phonetics">Mostrar la pronunciación sobre la palabra</string>
+    <string name="goal_surahs_today">Suras de la meta leídas hoy</string>
+    <string name="surah_done">Terminada</string>
+    <string name="goal_met">Hecho</string>
+    <string name="surah_search_hint">Nombre o número de sura, o palabras de una aleya</string>
+    <plurals name="ayahs_count">
+        <item quantity="one">%1$s aleya</item>
+        <item quantity="many">%1$s aleyas</item>
+        <item quantity="other">%1$s aleyas</item>
+    </plurals>
+    <string name="video_words">Palabras a la vez</string>
+    <string name="shape_custom">Personalizado</string>
+    <string name="shape_wide_ask">Ancho en píxeles</string>
+    <string name="shape_tall_ask">Alto en píxeles</string>
+    <string name="pt_by_quick">La más rápida primero</string>
+    <string name="day_other_whole">Otras suras terminadas</string>
+    <string name="places_tab_today">Páginas de hoy</string>
+    <string name="places_tab_places">Últimos lugares</string>
+    <string name="tajweed_legend">Colores del tajwid</string>
+    <string name="tajweed_necessary">Madd necesario (6 tiempos)</string>
+    <string name="tajweed_obligatory">Madd unido (4 o 5 tiempos)</string>
+    <string name="tajweed_permissible">Madd separado (2 / 4 / 6 tiempos)</string>
+    <string name="tajweed_natural">Madd de 2 tiempos</string>
+    <string name="tajweed_ghunnah">Gunna / ijfá</string>
+    <string name="tajweed_qalqalah">Qalqala</string>
+    <string name="tajweed_heavy">Sonido enfático (tafjim)</string>
+    <string name="tajweed_silent">Letra muda</string>
+    <string name="set_tajweed_legend">Colores del tajwid</string>
+    <string name="tajweed_word_plain">Esta palabra no tiene reglas en color; se lee de forma normal.</string>
+
+    <string name="label_meaning">Significado</string>
+    <string name="meaning_name">Traducción y tafsir</string>
+    <string name="meaning_translation">Traducción</string>
+    <string name="meaning_tafsir">Tafsir</string>
+    <string name="meaning_of_translation">Traducción de la aleya %1$s</string>
+    <string name="meaning_of_tafsir">Tafsir de la aleya %1$s</string>
+    <string name="meaning_unreached">No se pudo cargar. Compruebe la conexión.</string>
+    <string name="meaning_source">Fuente: %1$s</string>
+    <string name="meaning_muyassar">Al-Muyassar · Complejo del Rey Fahd (árabe)</string>
+    <string name="meaning_complex">Complejo del Rey Fahd</string>
+    <string name="source_quranenc">QuranEnc, Enciclopedia del Noble Corán</string>
+    <string name="source_tanzil">Tanzil</string>
+    <string name="translation_pick">Idioma y traductor</string>
+    <string name="set_word_tip">Pronunciación y significado sobre la palabra</string>
+    <string name="word_tip_on">Visibles</string>
+    <string name="word_tip_off">Ocultos</string>
+    <string name="translation_search_hint">Buscar un idioma o traductor</string>
+</resources>

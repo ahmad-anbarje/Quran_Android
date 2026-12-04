@@ -6,7 +6,7 @@ import org.json.JSONObject
 
 /**
  * The mushaf's closing pages, أ to ل: how it was written and marked, kept line for line as printed, so each paragraph's
- * lines and where it ends are known. Built by tools/end_pages.py.
+ * lines and where it ends are known. Built by Quran_Data's tools/build_end_pages.py.
  */
 object EndPages {
 

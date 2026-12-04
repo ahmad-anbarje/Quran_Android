@@ -1,6 +1,7 @@
 package com.readqurantoday.quran.data
 
 import android.content.Context
+import com.readqurantoday.quran.settings.Settings
 
 /** One line a word for every ayah, lined up with the mushaf's own word count per ayah, read from an asset of "surah:ayah⇥w|w|…". */
 class WordList(private val asset: String) {
@@ -37,5 +38,10 @@ class WordList(private val asset: String) {
         if (ready) words[ayahKey(surah, ayah)]?.getOrNull(word) else null
 }
 
-/** Word-by-word Latin transliteration (Quran.com). */
-val Translit = WordList("data/translit.txt")
+// Word by word in Latin letters (Quran.com), and in Devanagari made from the pointed text (both from Quran_Data)
+private val latinReading = WordList("data/translit.txt")
+private val hindiReading = WordList("data/translit-hi.txt")
+
+/** How the words sound, in the script of the language chosen to read in: Devanagari for Hindi, else Latin letters. */
+fun wordReading(context: Context): WordList =
+    if (Settings.readerLanguage(context) == "hi") hindiReading else latinReading

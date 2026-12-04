@@ -32,20 +32,14 @@ import com.readqurantoday.quran.page.EndPageView
 import com.readqurantoday.quran.page.MushafPageView
 import com.readqurantoday.quran.page.PageShots
 import com.readqurantoday.quran.page.PageTurns
-import com.readqurantoday.quran.settings.ReadingStyleActivity
 import com.readqurantoday.quran.settings.Settings
-import com.readqurantoday.quran.settings.languageName
-import com.readqurantoday.quran.settings.pickLanguage
-import com.readqurantoday.quran.share.ShareActivity
 import com.readqurantoday.quran.stats.PageClock
-import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.LanguageActivity
 import com.readqurantoday.quran.ui.groundOf
 import com.readqurantoday.quran.ui.juzNamed
 import com.readqurantoday.quran.ui.notice
 import com.readqurantoday.quran.ui.pageNamed
 import com.readqurantoday.quran.ui.paintBars
-import com.readqurantoday.quran.ui.sheet
 import kotlin.math.abs
 
 /** Full-screen mushaf reader: 604 pages, edge-to-edge, chrome hidden while reading. */
@@ -79,8 +73,6 @@ class ReaderActivity : LanguageActivity() {
         override fun showPlayer() = this@ReaderActivity.showPlayer()
         override fun closeSoon() = this@ReaderActivity.closeSoon()
         override fun armClose() = this@ReaderActivity.armClose()
-        override fun shareAyah() = this@ReaderActivity.shareAyah()
-        override fun closeMark() = this@ReaderActivity.closeMark()
     }
 
     /* Finished images of the page in view and its neighbours; see PageShots. */
@@ -200,7 +192,6 @@ class ReaderActivity : LanguageActivity() {
             sayMotion()
         }
         findViewById<View>(R.id.btn_back).setOnClickListener { toMenu() }
-        findViewById<View>(R.id.btn_settings_wrap).setOnClickListener { showSettings() }
         findViewById<View>(R.id.btn_mark).setOnClickListener {
             if (page() > pages) return@setOnClickListener
             Settings.toggleMark(this, page())
@@ -307,7 +298,10 @@ class ReaderActivity : LanguageActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
-            v.setOnClickListener { showChrome(!chrome) }
+            // The close mark on the word's label lets the word go; anywhere else a tap brings or sends the controls
+            v.setOnClickListener { view ->
+                if ((view as MushafPageView).tipCloseAt(lastTouchX, lastTouchY)) closeMark() else showChrome(!chrome)
+            }
             v.setOnLongClickListener { view ->
                 val page = view as MushafPageView
                 page.wordUnder(lastTouchX, lastTouchY)?.let {
@@ -385,6 +379,8 @@ class ReaderActivity : LanguageActivity() {
             Surahs.ofPage(page)?.let { Settings.noteRead(this, it.id, page) }
         }
         Mushaf.warm(this, page)
+        // The word label's meanings, read before a word is pressed rather than after
+        if (Settings.translit(this)) Surahs.onPage(page).forEach { WordMeaning.prepare(this, it.id) }
         /* Kept one page wider than warmed, both ways, so nothing warmed is dropped. */
         Mushaf.keepOnly((page - Mushaf.AHEAD - 1)..(page + Mushaf.AHEAD + 1))
         prepareShots(page)
@@ -600,13 +596,9 @@ class ReaderActivity : LanguageActivity() {
         (meaning ?: MeaningSheet(this) { meaning = null }.also { meaning = it }).show(surah, ayah)
     }
 
-    private fun shareAyah() {
-        val (surah, ayah) = ayahInHand() ?: return
-        startActivity(ShareActivity.intent(this, surah, ayah))
-    }
-
     // The marked word let go: a recitation, sounding or paused, ends with it, and the controls leave
     private fun closeMark() {
+        card?.close()
         WordVoice.stop()
         if (Recite.playing != 0) {
             Recite.stop()
@@ -616,14 +608,6 @@ class ReaderActivity : LanguageActivity() {
         lit(-1, -1, -1)
         player.visibility = View.GONE
         showChrome(false)
-    }
-
-    // The two settings a reader reaches for mid-page: the language read in, and how the page looks
-    private fun showSettings() {
-        val choices = listOf(Choice(getString(R.string.set_language), languageName(this)), Choice(getString(R.string.set_group_reading)))
-        sheet(getString(R.string.tab_settings), choices) { i ->
-            if (i == 0) pickLanguage() else startActivity(Intent(this, ReadingStyleActivity::class.java))
-        }
     }
 
     /* The Tajweed card open over the page, if any. */

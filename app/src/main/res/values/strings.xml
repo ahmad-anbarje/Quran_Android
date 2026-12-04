@@ -115,8 +115,6 @@
     <string name="remove_mark">إزالة من المحفوظ</string>
     <string name="mark_short">حفظ</string>
     <string name="set_language">اللغة</string>
-    <string name="lang_ar">العربية</string>
-    <string name="lang_en">English</string>
     <string name="set_ayah_color">لون أرقام الآيات والصفحات</string>
     <string name="set_highlight_color">لون تظليل الكلمة</string>
     <string name="reset">إعادة تعيين</string>
@@ -461,20 +459,12 @@
     <string name="chart_goal_day" translatable="false">%1$s %2$s</string>
     <string name="volume_off">الصوت منخفض تمامًا، ارفع مستوى الصوت للاستماع</string>
     <string name="choose_language">اللغة · Language</string>
+    <string name="language_continue">متابعة · Continue</string>
     <string name="set_look">النمط</string>
     <string name="look_classic">كلاسيكي</string>
     <string name="look_emerald">زمردي</string>
     <string name="set_advanced">خيارات متقدمة</string>
-    <string name="share_title">مشاركة الآيات</string>
-    <string name="share_as">المشاركة</string>
-    <string name="share_copy">نسخ النص</string>
-    <string name="share_text">مشاركة النص</string>
-    <string name="share_picture">مشاركة كصورة</string>
-    <string name="share_copied">تم نسخ النص</string>
-    <string name="share_too_long">الآيات أطول من أن تسعها صورة واحدة</string>
-    <string name="share_failed">تعذّر إنشاء الصورة</string>
-    <string name="share_ref_one">سورة %1$s · الآية %2$s</string>
-    <string name="share_ref_range">سورة %1$s · الآيات %2$s–%3$s</string>
+    <string name="set_page_frame">إطار الصفحة</string>
     <string name="video_title">إنشاء فيديو للتلاوة</string>
     <string name="video_surah">السورة</string>
     <string name="video_from">من الآية</string>

@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chinese (Simplified) UI; the mushaf pages themselves are never translated -->
+<resources>
+    <string name="app_name">伟大的古兰经</string>
+    <string name="surah_named">%1$s章</string>
+    <string name="head_juz">第%1$s卷</string>
+    <string name="head_page">第%1$s页</string>
+    <string name="head_hizb">第%1$s希兹布</string>
+    <string name="head_hizb_quarter">¼ 希兹布 %1$s</string>
+    <string name="head_hizb_half">½ 希兹布 %1$s</string>
+    <string name="head_hizb_three">¾ 希兹布 %1$s</string>
+    <string name="resume">继续阅读</string>
+    <string name="resume_reciter">跟随诵读者</string>
+    <string name="to_menu">菜单</string>
+
+    <string name="search_jump">前往</string>
+    <string name="search_surahs">章</string>
+    <string name="search_ayahs">节</string>
+    <string name="search_none">无结果</string>
+    <string name="search_page">第%1$s页</string>
+    <string name="search_page_in">%1$s章</string>
+    <string name="search_ayah_ref">%1$s · 第%2$s节</string>
+
+    <string name="juz_range">第%1$s–%2$s卷</string>
+
+    <string name="tab_index">目录</string>
+    <string name="tab_search">搜索</string>
+    <string name="search_clear">清除搜索</string>
+    <string name="search_empty">按章名、页码或经文中的词语搜索</string>
+    <string name="list_surahs">章</string>
+    <string name="list_hizb">希兹布</string>
+    <string name="list_pages">页</string>
+    <string name="tab_juz">卷</string>
+    <string name="tab_marks">书签</string>
+    <string name="tab_settings">设置</string>
+    <string name="search_hint">章、页或节…</string>
+
+    <string name="reciter">诵读者</string>
+    <string name="play">播放</string>
+    <string name="stop">停止</string>
+    <string name="loading">加载中…</string>
+    <string name="repeat">重复</string>
+    <string name="close">关闭</string>
+    <string name="previous_ayah">上一节</string>
+    <string name="next_ayah">下一节</string>
+    <string name="repeat_off">不重复</string>
+    <string name="repeat_ayah">重复本节</string>
+    <string name="repeat_page">重复本页</string>
+    <string name="repeat_surah">重复本章</string>
+    <string name="no_timing">此诵读者没有本章的时间标记</string>
+
+    <string name="set_theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="marks_col_saved">书签</string>
+    <string name="no_marks">没有已保存的页面</string>
+    <string name="no_recent">尚未阅读</string>
+    <string name="ago_now">刚刚</string>
+    <plurals name="ago_minutes">
+        <item quantity="other">%1$s分钟前</item>
+    </plurals>
+    <plurals name="ago_hours">
+        <item quantity="other">%1$s小时前</item>
+    </plurals>
+    <plurals name="ago_days">
+        <item quantity="other">%1$s天前</item>
+    </plurals>
+    <string name="place_progress">本章第%1$s页，共%2$s页</string>
+    <string name="remove_mark">从已保存中移除</string>
+    <string name="mark_short">保存</string>
+    <string name="set_language">语言</string>
+    <string name="set_ayah_color">节号与页码颜色</string>
+    <string name="set_highlight_color">高亮词颜色</string>
+    <string name="reset">重置</string>
+    <string name="set_preview">预览</string>
+    <string name="set_group_general">常规</string>
+    <string name="set_group_reading">阅读样式</string>
+    <string name="set_group_word">高亮词</string>
+    <string name="set_group_ayah">编号</string>
+    <string name="set_group_page">页面</string>
+    <string name="set_paper_color">页面颜色</string>
+    <string name="set_ink_color">文字颜色</string>
+    <string name="set_ink_weight">文字粗细</string>
+    <string name="set_lit_weight">高亮粗细</string>
+    <string name="set_ayah_weight">节号粗细</string>
+    <string name="set_label_weight">卷、希兹布与页码粗细</string>
+    <string name="weight_regular">常规</string>
+    <string name="weight_light">细</string>
+    <string name="weight_medium">中</string>
+    <string name="weight_bold">粗</string>
+    <string name="reset_all">恢复默认</string>
+    <string name="reset_all_ask">将%1$s主题的阅读样式恢复为默认？</string>
+    <string name="reset_all_do">是，重置</string>
+    <string name="done">完成</string>
+    <string name="cancel">取消</string>
+    <string name="color_in_use">本主题正在使用</string>
+    <string name="color_hex">颜色代码</string>
+    <string name="set_downloads">下载</string>
+    <string name="set_page_motion">翻页效果</string>
+    <string name="motion_turn">翻页</string>
+    <string name="motion_slide">滑动</string>
+    <string name="dl_group_space">空间</string>
+    <string name="dl_group_actions">操作</string>
+    <string name="dl_kept">已下载</string>
+    <string name="dl_kept_value">%1$s / %2$s · %3$s</string>
+    <string name="dl_kept_none">尚未下载任何内容</string>
+    <string name="dl_whole">整部古兰经</string>
+    <string name="dl_counting">%1$s+ …</string>
+    <string name="dl_get_all">全部下载</string>
+    <string name="dl_stop_all">停止下载</string>
+    <string name="dl_save_all">全部保存到手机</string>
+    <string name="dl_delete_all">删除下载</string>
+    <string name="dl_delete_all_ask">从应用中删除%1$s章（%2$s）？已保存到手机的副本会保留。</string>
+    <string name="dl_delete_do">删除</string>
+    <string name="dl_size_unknown">…</string>
+    <string name="dl_waiting">等待中</string>
+    <string name="dl_progress">%1$s%% · %2$s</string>
+    <string name="dl_get_one">下载</string>
+    <string name="dl_stop_one">停止</string>
+    <string name="dl_saved_one">已保存到手机的 Download/⁠Quran</string>
+    <string name="dl_saved_all">已将%1$s章保存到手机的 Download/⁠Quran</string>
+    <string name="dl_save_done">所有已下载的章都已保存到手机</string>
+    <string name="dl_done_short">已下载</string>
+    <string name="dl_save_short">存到手机</string>
+    <string name="dl_share">分享</string>
+    <string name="dl_share_all">分享全部下载</string>
+    <string name="dl_open_folder">打开手机上的文件夹</string>
+    <string name="dl_kept_saved">已保存到手机 · %1$s</string>
+    <string name="dl_folder_failed">无法打开文件夹；请打开文件管理器，再进入 Download，然后 Quran</string>
+    <string name="dl_save_failed">无法保存到手机</string>
+    <string name="dl_save_denied">保存到手机需要存储权限</string>
+    <string name="label_tajweed">泰吉威德</string>
+    <string name="label_repeat">重复</string>
+    <string name="label_word">单词</string>
+    <string name="word_play_name">只播放这个词</string>
+    <string name="word_unheard">无法播放这个词。请检查网络连接</string>
+    <string name="word_missing">这个词没有单独的录音</string>
+    <string name="recite_unheard">无法播放诵读。请检查网络连接，或下载本章以离线收听。</string>
+    <string name="speed_name">诵读速度</string>
+    <string name="speed_slow">0.75×</string>
+    <string name="speed_normal">1×</string>
+    <string name="speed_fast">1.25×</string>
+    <string name="set_group_help">帮助</string>
+    <string name="set_report">报告问题或提出建议</string>
+    <string name="report_subject">%1$s 中的问题</string>
+    <string name="report_details">\n\n请在上方描述问题，如可能请附上截图。\n\n---\n应用版本：%1$s\nAndroid：%2$s（SDK %3$d）\n手机：%4$s\n语言：%5$s</string>
+    <string name="report_no_mail">此手机上没有电子邮件应用</string>
+    <string name="fb_kind">类型</string>
+    <string name="fb_kind_bug">问题</string>
+    <string name="fb_kind_suggestion">建议</string>
+    <string name="fb_kind_feature">新功能请求</string>
+    <string name="fb_kind_other">其他</string>
+    <string name="fb_severity">对使用的影响有多大？（可选）</string>
+    <string name="fb_severity_none">不确定</string>
+    <string name="fb_severity_low">低</string>
+    <string name="fb_severity_medium">中</string>
+    <string name="fb_severity_high">高</string>
+    <string name="fb_message">内容</string>
+    <string name="fb_message_hint">描述发生了什么，或提出建议…</string>
+    <string name="fb_email">用于回复的邮箱（可选）</string>
+    <string name="fb_email_hint">name@example.com</string>
+    <string name="fb_details_note">随消息发送：应用版本、Android 版本、手机型号、语言、主题、翻页效果、诵读者、屏幕方向以及最后阅读的页面。</string>
+    <string name="fb_send">发送</string>
+    <string name="fb_by_email">改用电子邮件发送</string>
+    <string name="fb_too_short">请再多写一些</string>
+    <string name="fb_bad_email">该邮箱地址无效</string>
+    <string name="fb_thanks">谢谢，消息已发送</string>
+    <string name="fb_too_many">发送的消息过多，请稍后再试</string>
+    <string name="fb_failed">暂时无法发送。改用电子邮件发送？</string>
+    <string name="set_about">关于</string>
+    <string name="about_text">按照法赫德国王古兰经印刷厂《麦地那版古兰经》（第二版）书写的古兰经，配有逐词跟随的诵读。\n\n免费且开源。</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_links">链接</string>
+    <string name="about_source">GitHub 上的源代码</string>
+    <string name="about_docker">Docker 镜像</string>
+    <string name="set_website">网站</string>
+    <string name="set_privacy">隐私政策</string>
+    <string name="set_credits">来源与许可</string>
+    <string name="credits_text">用于搜索、复制和分享的古兰经文本：Tanzil Project，tanzil.net，依 Creative Commons Attribution 3.0 许可，未经修改。\n\n经页与章名字体：法赫德国王古兰经印刷厂。\n\n诵读音频：版权归诵读者及其录音发行方所有。\n\n逐词诵读：Tafsir Center for Quranic Studies，经由 Quran.com。\n\n音译：Quran.com。\n\nCairo 字体：SIL Open Font License 1.1，零已放大。\n\nGoogle 的 AndroidX 与 Media3 库，以及 Jared Rummler 的 ColorPicker：Apache License 2.0。</string>
+
+    <string name="tab_achievements">成就</string>
+    <string name="stats_read_time">阅读时间</string>
+    <string name="stats_listen_time">今日收听时间</string>
+    <string name="stats_none_today">今天尚未阅读</string>
+    <string name="stats_goal_reached">今日目标已完成</string>
+    <string name="stats_goal_month">约一个月通读一遍</string>
+    <string name="stats_khatma_read">%1$s / %2$s</string>
+    <string name="stats_finish_unknown">阅读几天后即可看到日期。</string>
+    <string name="stats_new_khatma">开始新的通读</string>
+    <string name="stats_new_khatma_ask">通读将重新开始；已完成的通读仍会计入。</string>
+    <string name="stats_new_khatma_do">重新开始</string>
+    <string name="stats_week">收听，最近%1$s天</string>
+    <string name="stats_chart_desc">最近%1$s天每天阅读的页数，单日最多%2$s</string>
+    <string name="stats_private">阅读与背诵统计只保存在手机上，从不发送到任何地方。页面在屏幕上停留十秒后计为已读；两页较短的开篇页（开端章和黄牛章开头）为五秒。</string>
+    <string name="percent">%1$s%%</string>
+    <string name="time_under_minute">不到一分钟</string>
+    <plurals name="pages_count">
+        <item quantity="other">%1$s页</item>
+    </plurals>
+    <plurals name="minutes_count">
+        <item quantity="other">%1$s分钟</item>
+    </plurals>
+    <string name="of_count">%1$s / %2$s</string>
+    <string name="trend_by">与上周相比 %1$s</string>
+    <string name="trend_up">比上周多%1$s</string>
+    <string name="trend_down">比上周少%1$s</string>
+    <string name="trend_same">与上周相同</string>
+    <string name="trend_new">比上周多</string>
+    <plurals name="pages_unit">
+        <item quantity="other">页</item>
+    </plurals>
+    <string name="sec_reading">阅读</string>
+    <string name="sec_khatma">通读</string>
+    <string name="sec_listening">收听</string>
+    <string name="stats_page_times">今日每页阅读时间</string>
+    <string name="chart_today">今天</string>
+    <string name="stats_read_month">本月阅读时间</string>
+    <string name="cal_hijri">伊斯兰历</string>
+    <string name="cal_greg">公历</string>
+    <string name="stats_page_times_open">每页阅读时间</string>
+    <string name="time_and">%1$s%2$s</string>
+    <string name="stats_per_hour_note">阅读几页后显示</string>
+    <string name="pt_sort">排序</string>
+    <string name="pt_by_page">按页码</string>
+    <string name="pt_by_time">最慢优先</string>
+    <string name="pt_fastest">最快的一页</string>
+    <string name="pt_slowest">最慢的一页</string>
+    <plurals name="hours_count">
+        <item quantity="other">%1$s小时</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="other">%1$s秒</item>
+    </plurals>
+    <string name="page_in_surah">%1$s，%2$s</string>
+    <string name="stats_khatma_none">本次通读尚未开始</string>
+    <string name="about">约%1$s</string>
+    <string name="and_half">%1$s半</string>
+    <plurals name="juz_count">
+        <item quantity="other">%1$s卷</item>
+    </plurals>
+    <string name="goal_custom_hint">数量</string>
+    <string name="goal_keep">保存目标</string>
+    <string name="goal_title">目标</string>
+    <string name="goal_none_today">今天没有目标</string>
+    <string name="goal_every_day">每天</string>
+    <string name="goal_plan">%2$s%1$s</string>
+    <string name="goal_plan_days">%2$s%1$s</string>
+    <string name="goal_with_kahf">%1$s，周五加读山洞章</string>
+    <string name="list_join">"、"</string>
+    <string name="goal_add_kahf">周五加读山洞章</string>
+    <string-array name="weekdays">
+        <item>星期日</item>
+        <item>星期一</item>
+        <item>星期二</item>
+        <item>星期三</item>
+        <item>星期四</item>
+        <item>星期五</item>
+        <item>星期六</item>
+    </string-array>
+    <string name="and_join">"和"</string>
+    <string name="under_quarter">不到四分之一希兹布</string>
+    <string-array name="hizb_parts">
+        <item>四分之一希兹布</item>
+        <item>半个希兹布</item>
+        <item>四分之三希兹布</item>
+        <item>一个希兹布</item>
+        <item>一又四分之一希兹布</item>
+        <item>一个半希兹布</item>
+        <item>一又四分之三希兹布</item>
+    </string-array>
+    <string name="goal_change">更改</string>
+    <string name="khatma_daily">每天%1$s，于%2$s完成</string>
+    <string name="goal_khatma_by">于%1$s前通读一遍</string>
+
+    <string name="hifz_add">设定背诵目标</string>
+    <string name="hifz_goal_title">背诵目标</string>
+    <string name="hifz_stop">移除背诵目标</string>
+    <string name="hifz_mine">背诵记录</string>
+    <string name="hifz_mine_empty">添加已背诵的章和页</string>
+    <string name="hifz_keep">完成</string>
+    <string name="hifz_pages_ask">选择已背诵的页</string>
+    <string name="pages_all">全选</string>
+    <string name="pages_none">全部清除</string>
+    <string name="hifz_mine_add">添加</string>
+    <string name="sec_hifz">背诵</string>
+    <string name="khatma_goal">完成日期</string>
+    <string name="khatma_expected">预计完成</string>
+    <string name="khatma_per_day">每天%1$s</string>
+    <string name="khatma_by_pace">按近期速度；点按以设定日期</string>
+    <string name="hifz_full">全部背诵</string>
+    <string name="hifz_part">部分背诵</string>
+    <string name="hifz_full_said">%1$s章已全部背诵</string>
+    <string name="hifz_part_said">选择%1$s章中已背诵的页</string>
+    <plurals name="khatmas_before">
+        <item quantity="other">此前已完成%1$s次通读</item>
+    </plurals>
+    <string name="goal_over">目标已完成，另多%1$s</string>
+    <string name="goal_left">还剩%1$s</string>
+    <string name="hifz_none_today">今天尚未背诵</string>
+    <string name="paper_read">今日目标已完成</string>
+    <string name="ring_today">今天</string>
+    <string name="ring_week">本周</string>
+    <string name="ring_month">本月</string>
+    <string name="ring_of">/ %1$s</string>
+    <string name="set_calendar">日历</string>
+    <string name="about_privacy">隐私</string>
+    <string name="stats_pages_month">本月页数</string>
+    <string name="stats_last_days">页数，最近%1$s天</string>
+    <string name="chart_total">合计</string>
+    <string name="ring_known">已背诵</string>
+    <string name="ring_whole">完整的章</string>
+    <string name="stats_today">今日阅读</string>
+    <string-array name="weekdays_short">
+        <item>日</item>
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+    </string-array>
+    <string name="chart_read">已读页数</string>
+    <string name="day_done_by_hand">包括手动标记完成的目标</string>
+    <string name="chart_goal_word">目标</string>
+    <string name="chart_goal_of">目标 %1$s</string>
+    <string name="ring_days_met">达成目标的天数</string>
+    <string name="ring_pages_learned">已背诵页数</string>
+    <string name="ring_of_quran">占古兰经</string>
+    <string name="stats_speed_today">阅读速度</string>
+    <string name="speed_per_page">每页%1$s</string>
+    <string name="speed_per_hour">每小时%1$s，即%2$s</string>
+    <string name="khatma_read_left">已读%1$s，还剩%2$s</string>
+    <string name="goal_ready">现成目标</string>
+    <string name="goal_own">或自定义目标</string>
+    <string name="kind_pages">页</string>
+    <string name="kind_juz">卷</string>
+    <string name="kind_surah">章</string>
+    <string name="kind_khatma">通读</string>
+    <string name="goal_amount_pages">页数</string>
+    <string name="goal_amount_juz">卷数</string>
+    <string name="goal_amount_surah">章</string>
+    <string name="goal_amount_days">几天内完成</string>
+    <string name="goal_on_days">在哪几天</string>
+    <string name="goal_pick_day">至少选择一天</string>
+    <string name="step_less">减少</string>
+    <string name="step_more">增加</string>
+    <string name="no_recent_pages">今天尚未阅读任何页</string>
+    <string name="heard_each">收听，逐章</string>
+    <string name="dl_about">下载会把诵读保存在应用中，无需网络即可收听。下载后，章节可以分享，或将副本保存到手机的 Download/Quran 文件夹。</string>
+    <string name="dl_get_first">请先下载本章</string>
+    <string name="dl_saved_short">已保存</string>
+    <string name="hizb_quarter_at">%1$s，第%2$s页</string>
+    <string name="quarter_0">希兹布开头</string>
+    <string name="quarter_1">希兹布的四分之一处</string>
+    <string name="quarter_2">希兹布的一半</string>
+    <string name="quarter_3">希兹布的四分之三处</string>
+    <string name="pages_range">第%1$s–%2$s页</string>
+    <string name="words_title">单个词</string>
+    <string name="words_about">下载每个词的录音，即可用“单词”离线单独收听任意一个词。</string>
+    <string name="words_get">下载所有词</string>
+    <string name="words_resume">继续下载</string>
+    <string name="words_remove">从手机移除词语录音</string>
+    <string name="words_remove_ask">移除词语录音（%1$s）？播放某个词时会重新获取。</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="marks_clear">移除所有已保存页面</string>
+    <string name="marks_clear_ask">移除%1$s个已保存页面？</string>
+    <string name="remove_short">移除</string>
+    <string name="hifz_known_surahs">已背诵的章</string>
+    <string name="volume_off">音量已调到最低；请调高音量收听</string>
+    <string name="choose_language">语言 · اللغة</string>
+    <string name="language_continue">继续 · متابعة</string>
+    <string name="set_look">外观</string>
+    <string name="look_classic">经典</string>
+    <string name="look_emerald">翡翠</string>
+    <string name="set_advanced">高级选项</string>
+    <string name="set_page_frame">页面边框</string>
+    <string name="video_title">制作诵读视频</string>
+    <string name="video_surah">章</string>
+    <string name="video_from">起始节</string>
+    <string name="video_to">结束节</string>
+    <string name="video_style">显示</string>
+    <string name="video_word">词</string>
+    <string name="video_line">逐行</string>
+    <string name="video_page">整页</string>
+    <string name="video_make">制作视频</string>
+    <string name="video_making">制作中… %1$s%%</string>
+    <string name="video_failed">无法制作视频。请检查网络连接，或先下载本章。</string>
+    <string name="video_share">分享</string>
+    <string name="video_saved">视频已保存到手机的 Movies/⁠Quran</string>
+    <string name="video_colors">颜色</string>
+    <string name="look_reader">与经页相同</string>
+    <string name="look_light">浅色</string>
+    <string name="look_dark">深色</string>
+    <string name="look_green">绿色</string>
+    <string name="video_paper">背景</string>
+    <string name="video_ink">文字</string>
+    <string name="video_lit">正在诵读的词</string>
+    <string name="video_preview">预览</string>
+    <string name="video_shape">比例</string>
+    <string name="shape_tall">竖屏</string>
+    <string name="shape_square">方形</string>
+    <string name="shape_wide">宽屏</string>
+    <string name="shape_post">帖子</string>
+    <string name="video_saving">正在将视频保存到手机…</string>
+    <string name="shape_strip">单行</string>
+    <string name="video_highlight">为正在诵读的词着色</string>
+    <string name="video_phonetics">在词上方显示读音</string>
+    <string name="goal_surahs_today">今日已读的目标章</string>
+    <string name="surah_done">已完成</string>
+    <string name="goal_met">完成</string>
+    <string name="surah_search_hint">章名或章号，或经文中的词语</string>
+    <plurals name="ayahs_count">
+        <item quantity="other">%1$s节</item>
+    </plurals>
+    <string name="video_words">每次显示词数</string>
+    <string name="shape_custom">自定义</string>
+    <string name="shape_wide_ask">宽度（像素）</string>
+    <string name="shape_tall_ask">高度（像素）</string>
+    <string name="pt_by_quick">最快优先</string>
+    <string name="day_other_whole">其他已完成的章</string>
+    <string name="places_tab_today">今日页面</string>
+    <string name="places_tab_places">最近位置</string>
+    <string name="tajweed_legend">泰吉威德颜色</string>
+    <string name="tajweed_necessary">必然长音（6拍）</string>
+    <string name="tajweed_obligatory">相连长音（4或5拍）</string>
+    <string name="tajweed_permissible">分离长音（2 / 4 / 6拍）</string>
+    <string name="tajweed_natural">2拍长音</string>
+    <string name="tajweed_ghunnah">鼻音 / 隐音</string>
+    <string name="tajweed_qalqalah">震音</string>
+    <string name="tajweed_heavy">重音（加重）</string>
+    <string name="tajweed_silent">不发音字母</string>
+    <string name="set_tajweed_legend">泰吉威德颜色</string>
+    <string name="tajweed_word_plain">这个词中没有着色规则；照常诵读。</string>
+
+    <string name="label_meaning">释义</string>
+    <string name="meaning_name">译文与经注</string>
+    <string name="meaning_translation">译文</string>
+    <string name="meaning_tafsir">经注</string>
+    <string name="meaning_of_translation">第%1$s节译文</string>
+    <string name="meaning_of_tafsir">第%1$s节经注</string>
+    <string name="meaning_unreached">无法加载。请检查网络连接。</string>
+    <string name="meaning_source">来源：%1$s</string>
+    <string name="meaning_muyassar">简明经注 · 法赫德国王印刷厂（阿拉伯语）</string>
+    <string name="meaning_complex">法赫德国王印刷厂</string>
+    <string name="source_quranenc">QuranEnc，《尊贵古兰经百科》</string>
+    <string name="source_tanzil">Tanzil</string>
+    <string name="translation_pick">语言与译者</string>
+    <string name="set_word_tip">在词上方显示读音与释义</string>
+    <string name="word_tip_on">显示</string>
+    <string name="word_tip_off">隐藏</string>
+    <string name="translation_search_hint">搜索语言或译者</string>
+</resources>

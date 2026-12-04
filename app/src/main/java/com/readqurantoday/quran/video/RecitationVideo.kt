@@ -25,7 +25,7 @@ import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.audio.Timing
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
-import com.readqurantoday.quran.data.Translit
+import com.readqurantoday.quran.data.wordReading
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -86,7 +86,7 @@ object RecitationVideo {
                 Surahs.load(context)
                 val timing = Timing.of(context, ask.surah, ask.reciter) ?: return@runCatching null
                 val lit = lits(timing, ask).first()
-                if (ask.phonetics) Translit.load(context)
+                if (ask.phonetics) wordReading(context).load(context)
                 val frames = VideoFrames(context, ask.style, ask.drawnLook, ask.phonetics)
                 val page = frames.pageOf(ask.surah, lit.ayah, lit.word)
                 val out = createBitmap(ask.wide, ask.tall)
@@ -154,7 +154,7 @@ object RecitationVideo {
     private fun pictures(app: Context, frames: VideoFrames, ask: Ask, drawn: (Int) -> Unit): Pictures? {
         Mushaf.load(app)
         Surahs.load(app)
-        if (ask.phonetics) Translit.load(app)
+        if (ask.phonetics) wordReading(app).load(app)
         val timing = Timing.of(app, ask.surah, ask.reciter) ?: return null
         val lits = lits(timing, ask)
         val fromMs = timing.startOf(ask.from).toLong()

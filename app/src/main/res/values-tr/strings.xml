@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish UI; the mushaf pages themselves are never translated -->
+<resources>
+    <string name="app_name">Yüce Kur\'an</string>
+    <string name="surah_named">%1$s Suresi</string>
+    <string name="head_juz">%1$s. Cüz</string>
+    <string name="head_page">Sayfa %1$s</string>
+    <string name="head_hizb">%1$s. Hizb</string>
+    <string name="head_hizb_quarter">¼ Hizb %1$s</string>
+    <string name="head_hizb_half">½ Hizb %1$s</string>
+    <string name="head_hizb_three">¾ Hizb %1$s</string>
+    <string name="resume">Okumaya devam et</string>
+    <string name="resume_reciter">Kariyi takip et</string>
+    <string name="to_menu">Menü</string>
+
+    <string name="search_jump">Git</string>
+    <string name="search_surahs">Sureler</string>
+    <string name="search_ayahs">Ayetler</string>
+    <string name="search_none">Sonuç yok</string>
+    <string name="search_page">Sayfa %1$s</string>
+    <string name="search_page_in">%1$s Suresi</string>
+    <string name="search_ayah_ref">%1$s · %2$s. ayet</string>
+
+    <string name="juz_range">Cüz %1$s–%2$s</string>
+
+    <string name="tab_index">Fihrist</string>
+    <string name="tab_search">Ara</string>
+    <string name="search_clear">Aramayı temizle</string>
+    <string name="search_empty">Sure adı, sayfa numarası veya bir ayetten kelimelerle arayın</string>
+    <string name="list_surahs">Sureler</string>
+    <string name="list_hizb">Hizb</string>
+    <string name="list_pages">Sayfalar</string>
+    <string name="tab_juz">Cüz</string>
+    <string name="tab_marks">Yer imleri</string>
+    <string name="tab_settings">Ayarlar</string>
+    <string name="search_hint">Sure, sayfa veya ayet…</string>
+
+    <string name="reciter">Kari</string>
+    <string name="play">Oynat</string>
+    <string name="stop">Durdur</string>
+    <string name="loading">Yükleniyor…</string>
+    <string name="repeat">Tekrarla</string>
+    <string name="close">Kapat</string>
+    <string name="previous_ayah">Önceki ayet</string>
+    <string name="next_ayah">Sonraki ayet</string>
+    <string name="repeat_off">Tekrar yok</string>
+    <string name="repeat_ayah">Ayeti tekrarla</string>
+    <string name="repeat_page">Sayfayı tekrarla</string>
+    <string name="repeat_surah">Sureyi tekrarla</string>
+    <string name="no_timing">Bu karinin bu sure için zamanlaması yok</string>
+
+    <string name="set_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="marks_col_saved">Yer imleri</string>
+    <string name="no_marks">Kayıtlı sayfa yok</string>
+    <string name="no_recent">Henüz bir şey okunmadı</string>
+    <string name="ago_now">Az önce</string>
+    <plurals name="ago_minutes">
+        <item quantity="one">%1$s dk önce</item>
+        <item quantity="other">%1$s dk önce</item>
+    </plurals>
+    <plurals name="ago_hours">
+        <item quantity="one">%1$s saat önce</item>
+        <item quantity="other">%1$s saat önce</item>
+    </plurals>
+    <plurals name="ago_days">
+        <item quantity="one">Dün</item>
+        <item quantity="other">%1$s gün önce</item>
+    </plurals>
+    <string name="place_progress">Surede sayfa %1$s / %2$s</string>
+    <string name="remove_mark">Kayıtlılardan kaldır</string>
+    <string name="mark_short">Kaydet</string>
+    <string name="set_language">Dil</string>
+    <string name="set_ayah_color">Ayet ve sayfa numarası rengi</string>
+    <string name="set_highlight_color">Vurgulanan kelime rengi</string>
+    <string name="reset">Sıfırla</string>
+    <string name="set_preview">Önizleme</string>
+    <string name="set_group_general">Genel</string>
+    <string name="set_group_reading">Okuma stili</string>
+    <string name="set_group_word">Vurgulanan kelime</string>
+    <string name="set_group_ayah">Numaralar</string>
+    <string name="set_group_page">Sayfa</string>
+    <string name="set_paper_color">Sayfa rengi</string>
+    <string name="set_ink_color">Metin rengi</string>
+    <string name="set_ink_weight">Metin kalınlığı</string>
+    <string name="set_lit_weight">Vurgu kalınlığı</string>
+    <string name="set_ayah_weight">Ayet numarası kalınlığı</string>
+    <string name="set_label_weight">Cüz, hizb ve sayfa kalınlığı</string>
+    <string name="weight_regular">Normal</string>
+    <string name="weight_light">İnce</string>
+    <string name="weight_medium">Orta</string>
+    <string name="weight_bold">Kalın</string>
+    <string name="reset_all">Varsayılanları geri yükle</string>
+    <string name="reset_all_ask">%1$s temanın okuma stili varsayılana döndürülsün mü?</string>
+    <string name="reset_all_do">Evet, sıfırla</string>
+    <string name="done">Tamam</string>
+    <string name="cancel">İptal</string>
+    <string name="color_in_use">Bu temada kullanılıyor</string>
+    <string name="color_hex">Renk kodu</string>
+    <string name="set_downloads">İndirmeler</string>
+    <string name="set_page_motion">Sayfa hareketi</string>
+    <string name="motion_turn">Çevir</string>
+    <string name="motion_slide">Kaydır</string>
+    <string name="dl_group_space">Alan</string>
+    <string name="dl_group_actions">İşlemler</string>
+    <string name="dl_kept">İndirilen</string>
+    <string name="dl_kept_value">%1$s / %2$s · %3$s</string>
+    <string name="dl_kept_none">Henüz bir şey indirilmedi</string>
+    <string name="dl_whole">Kur\'an\'ın tamamı</string>
+    <string name="dl_counting">%1$s+ …</string>
+    <string name="dl_get_all">Tümünü indir</string>
+    <string name="dl_stop_all">İndirmeyi durdur</string>
+    <string name="dl_save_all">Tümünü telefona kaydet</string>
+    <string name="dl_delete_all">İndirilenleri sil</string>
+    <string name="dl_delete_all_ask">%1$s sure (%2$s) uygulamadan silinsin mi? Telefona kaydedilen kopyalar kalır.</string>
+    <string name="dl_delete_do">Sil</string>
+    <string name="dl_size_unknown">…</string>
+    <string name="dl_waiting">Bekliyor</string>
+    <string name="dl_progress">%%%1$s · %2$s</string>
+    <string name="dl_get_one">İndir</string>
+    <string name="dl_stop_one">Durdur</string>
+    <string name="dl_saved_one">Telefonda Download/⁠Quran klasörüne kaydedildi</string>
+    <string name="dl_saved_all">%1$s sure telefonda Download/⁠Quran klasörüne kaydedildi</string>
+    <string name="dl_save_done">İndirilen tüm sureler zaten telefona kaydedilmiş</string>
+    <string name="dl_done_short">İndirildi</string>
+    <string name="dl_save_short">Telefona</string>
+    <string name="dl_share">Paylaş</string>
+    <string name="dl_share_all">İndirilenlerin tümünü paylaş</string>
+    <string name="dl_open_folder">Telefonda klasörü aç</string>
+    <string name="dl_kept_saved">Telefona kaydedildi · %1$s</string>
+    <string name="dl_folder_failed">Klasör açılamadı; dosya yöneticisini açın, ardından Download, ardından Quran</string>
+    <string name="dl_save_failed">Telefona kaydedilemedi</string>
+    <string name="dl_save_denied">Telefona kaydetmek için depolama izni gerekiyor</string>
+    <string name="label_tajweed">Tecvid</string>
+    <string name="label_repeat">Tekrar</string>
+    <string name="label_word">Kelime</string>
+    <string name="word_play_name">Yalnızca kelimeyi çal</string>
+    <string name="word_unheard">Bu kelime çalınamadı. İnternet bağlantısını kontrol edin</string>
+    <string name="word_missing">Bu kelimenin ayrı bir kaydı yok</string>
+    <string name="recite_unheard">Tilavet çalınamadı. İnternet bağlantısını kontrol edin veya çevrimdışı dinlemek için sureyi indirin.</string>
+    <string name="speed_name">Tilavet hızı</string>
+    <string name="speed_slow">0.75×</string>
+    <string name="speed_normal">1×</string>
+    <string name="speed_fast">1.25×</string>
+    <string name="set_group_help">Yardım</string>
+    <string name="set_report">Sorun bildir veya öneride bulun</string>
+    <string name="report_subject">%1$s uygulamasında sorun</string>
+    <string name="report_details">\n\nSorunu yukarıda açıklayın ve mümkünse bir ekran görüntüsü ekleyin.\n\n---\nUygulama sürümü: %1$s\nAndroid: %2$s (SDK %3$d)\nTelefon: %4$s\nDil: %5$s</string>
+    <string name="report_no_mail">Bu telefonda e-posta uygulaması yok</string>
+    <string name="fb_kind">Tür</string>
+    <string name="fb_kind_bug">Sorun</string>
+    <string name="fb_kind_suggestion">Öneri</string>
+    <string name="fb_kind_feature">Yeni özellik isteği</string>
+    <string name="fb_kind_other">Diğer</string>
+    <string name="fb_severity">Kullanımı ne kadar etkiliyor? (isteğe bağlı)</string>
+    <string name="fb_severity_none">Emin değil</string>
+    <string name="fb_severity_low">Düşük</string>
+    <string name="fb_severity_medium">Orta</string>
+    <string name="fb_severity_high">Yüksek</string>
+    <string name="fb_message">Mesaj</string>
+    <string name="fb_message_hint">Ne olduğunu veya bir öneriyi açıklayın…</string>
+    <string name="fb_email">Yanıt için e-posta (isteğe bağlı)</string>
+    <string name="fb_email_hint">name@example.com</string>
+    <string name="fb_details_note">Mesajla birlikte gönderilir: uygulama sürümü, Android sürümü, telefon modeli, dil, tema, sayfa hareketi, kari, ekran yönü ve son okunan sayfa.</string>
+    <string name="fb_send">Gönder</string>
+    <string name="fb_by_email">Bunun yerine e-postayla gönder</string>
+    <string name="fb_too_short">Lütfen biraz daha yazın</string>
+    <string name="fb_bad_email">Bu e-posta adresi geçerli değil</string>
+    <string name="fb_thanks">Teşekkürler, mesaj gönderildi</string>
+    <string name="fb_too_many">Çok fazla mesaj gönderildi, lütfen daha sonra deneyin</string>
+    <string name="fb_failed">Şu anda gönderilemedi. E-postayla gönderilsin mi?</string>
+    <string name="set_about">Hakkında</string>
+    <string name="about_text">Kral Fahd Kur\'an-ı Kerim Basım Kompleksi\'nin Medine Mushafı\'nda (ikinci baskı) yazıldığı şekliyle Kur\'an, kelimeleri takip eden tilavetle.\n\nÜcretsiz ve açık kaynak.</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_links">Bağlantılar</string>
+    <string name="about_source">GitHub\'da kaynak kodu</string>
+    <string name="about_docker">Docker imajı</string>
+    <string name="set_website">Web sitesi</string>
+    <string name="set_privacy">Gizlilik politikası</string>
+    <string name="set_credits">Kaynaklar ve lisanslar</string>
+    <string name="credits_text">Arama, kopyalama ve paylaşma için Kur\'an metni: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 kapsamında, değiştirilmeden.\n\nMushaf sayfası ve sure adı yazı tipleri: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi.\n\nTilavet sesleri: haklar karilere ve kayıt yayıncılarına aittir.\n\nKelime kelime tilavet: Tafsir Center for Quranic Studies, Quran.com aracılığıyla.\n\nTransliterasyon: Quran.com.\n\nCairo yazı tipi: SIL Open Font License 1.1, büyütülmüş sıfırla.\n\nGoogle\'ın AndroidX ve Media3 kütüphaneleri ile Jared Rummler\'ın ColorPicker\'ı: Apache License 2.0.</string>
+
+    <string name="tab_achievements">Başarılar</string>
+    <string name="stats_read_time">Okuma süresi</string>
+    <string name="stats_listen_time">Bugün dinleme süresi</string>
+    <string name="stats_none_today">Bugün henüz bir şey okunmadı</string>
+    <string name="stats_goal_reached">Bugünün hedefi tamam</string>
+    <string name="stats_goal_month">Yaklaşık bir ayda bir hatim</string>
+    <string name="stats_khatma_read">%1$s / %2$s</string>
+    <string name="stats_finish_unknown">Tarihi görmek için birkaç gün okuyun.</string>
+    <string name="stats_new_khatma">Yeni hatim başlat</string>
+    <string name="stats_new_khatma_ask">Hatim baştan başlar; tamamlanan hatimler sayılmaya devam eder.</string>
+    <string name="stats_new_khatma_do">Baştan başla</string>
+    <string name="stats_week">Dinleme, son %1$s gün</string>
+    <string name="stats_chart_desc">Son %1$s günün her birinde okunan sayfalar, bir günde en fazla %2$s</string>
+    <string name="stats_private">Okuma ve ezber istatistikleri telefonda kalır ve hiçbir yere gönderilmez. Bir sayfa ekranda on saniye kaldıktan sonra okunmuş sayılır; iki kısa açılış sayfası olan Fatiha ve Bakara\'nın başı için beş saniye.</string>
+    <string name="percent">%%%1$s</string>
+    <string name="time_under_minute">Bir dakikadan az</string>
+    <plurals name="pages_count">
+        <item quantity="one">%1$s sayfa</item>
+        <item quantity="other">%1$s sayfa</item>
+    </plurals>
+    <plurals name="minutes_count">
+        <item quantity="one">%1$s dakika</item>
+        <item quantity="other">%1$s dakika</item>
+    </plurals>
+    <string name="of_count">%1$s / %2$s</string>
+    <string name="trend_by">Geçen haftaya göre %1$s</string>
+    <string name="trend_up">Geçen haftadan %1$s fazla</string>
+    <string name="trend_down">Geçen haftadan %1$s az</string>
+    <string name="trend_same">Geçen haftayla aynı</string>
+    <string name="trend_new">Geçen haftadan fazla</string>
+    <plurals name="pages_unit">
+        <item quantity="one">sayfa</item>
+        <item quantity="other">sayfa</item>
+    </plurals>
+    <string name="sec_reading">Okuma</string>
+    <string name="sec_khatma">Hatim</string>
+    <string name="sec_listening">Dinleme</string>
+    <string name="stats_page_times">Bugün okunan her sayfadaki süre</string>
+    <string name="chart_today">Bugün</string>
+    <string name="stats_read_month">Bu ay okuma süresi</string>
+    <string name="cal_hijri">Hicri</string>
+    <string name="cal_greg">Miladi</string>
+    <string name="stats_page_times_open">Her sayfadaki süre</string>
+    <string name="time_and">%1$s %2$s</string>
+    <string name="stats_per_hour_note">Birkaç sayfa okunduktan sonra görünür</string>
+    <string name="pt_sort">Sıralama</string>
+    <string name="pt_by_page">Sayfaya göre</string>
+    <string name="pt_by_time">En yavaş önce</string>
+    <string name="pt_fastest">En hızlı sayfa</string>
+    <string name="pt_slowest">En yavaş sayfa</string>
+    <plurals name="hours_count">
+        <item quantity="one">%1$s saat</item>
+        <item quantity="other">%1$s saat</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$s saniye</item>
+        <item quantity="other">%1$s saniye</item>
+    </plurals>
+    <string name="page_in_surah">%1$s, %2$s</string>
+    <string name="stats_khatma_none">Bu hatim henüz başlamadı</string>
+    <string name="about">yaklaşık %1$s</string>
+    <string name="and_half">%1$s buçuk</string>
+    <plurals name="juz_count">
+        <item quantity="one">%1$s cüz</item>
+        <item quantity="other">%1$s cüz</item>
+    </plurals>
+    <string name="goal_custom_hint">Sayı</string>
+    <string name="goal_keep">Hedefi kaydet</string>
+    <string name="goal_title">Hedef</string>
+    <string name="goal_none_today">Bugün için hedef yok</string>
+    <string name="goal_every_day">her gün</string>
+    <string name="goal_plan">%1$s %2$s</string>
+    <string name="goal_plan_days">%2$s günleri %1$s</string>
+    <string name="goal_with_kahf">%1$s, cuma günü Kehf Suresi ile</string>
+    <string name="list_join">", "</string>
+    <string name="goal_add_kahf">Cuma günü Kehf Suresi ile</string>
+    <string-array name="weekdays">
+        <item>Pazar</item>
+        <item>Pazartesi</item>
+        <item>Salı</item>
+        <item>Çarşamba</item>
+        <item>Perşembe</item>
+        <item>Cuma</item>
+        <item>Cumartesi</item>
+    </string-array>
+    <string name="and_join">" ve "</string>
+    <string name="under_quarter">bir hizbin çeyreğinden az</string>
+    <string-array name="hizb_parts">
+        <item>bir hizbin çeyreği</item>
+        <item>yarım hizb</item>
+        <item>bir hizbin dörtte üçü</item>
+        <item>bir hizb</item>
+        <item>bir hizb ve çeyrek</item>
+        <item>bir buçuk hizb</item>
+        <item>bir hizb ve dörtte üç</item>
+    </string-array>
+    <string name="goal_change">Değiştir</string>
+    <string name="khatma_daily">%2$s tarihine kadar bitirmek için günde %1$s</string>
+    <string name="goal_khatma_by">%1$s tarihine kadar hatim</string>
+
+    <string name="hifz_add">Ezber hedefi belirle</string>
+    <string name="hifz_goal_title">Ezber hedefi</string>
+    <string name="hifz_stop">Ezber hedefini kaldır</string>
+    <string name="hifz_mine">Ezber kaydı</string>
+    <string name="hifz_mine_empty">Ezberlenen sureleri ve sayfaları ekleyin</string>
+    <string name="hifz_keep">Tamam</string>
+    <string name="hifz_pages_ask">Ezberlenen sayfaları seçin</string>
+    <string name="pages_all">Tümünü seç</string>
+    <string name="pages_none">Tümünü temizle</string>
+    <string name="hifz_mine_add">Ekle</string>
+    <string name="sec_hifz">Ezber</string>
+    <string name="khatma_goal">Bitiş tarihi</string>
+    <string name="khatma_expected">Tahmini bitiş</string>
+    <string name="khatma_per_day">Günde %1$s</string>
+    <string name="khatma_by_pace">Son hıza göre; tarih belirlemek için dokunun</string>
+    <string name="hifz_full">Tamamı ezber</string>
+    <string name="hifz_part">Bir kısmı ezber</string>
+    <string name="hifz_full_said">%1$s Suresi tamamen ezber</string>
+    <string name="hifz_part_said">%1$s Suresi\'nden ezberlenen sayfaları seçin</string>
+    <plurals name="khatmas_before">
+        <item quantity="one">Bundan önce %1$s hatim tamamlandı</item>
+        <item quantity="other">Bundan önce %1$s hatim tamamlandı</item>
+    </plurals>
+    <string name="goal_over">Hedef tamam, üstüne %1$s</string>
+    <string name="goal_left">%1$s kaldı</string>
+    <string name="hifz_none_today">Bugün henüz ezber yapılmadı</string>
+    <string name="paper_read">Bugünün hedefi tamam</string>
+    <string name="ring_today">Bugün</string>
+    <string name="ring_week">Bu hafta</string>
+    <string name="ring_month">Bu ay</string>
+    <string name="ring_of">/ %1$s</string>
+    <string name="set_calendar">Takvim</string>
+    <string name="about_privacy">Gizlilik</string>
+    <string name="stats_pages_month">Bu ayki sayfalar</string>
+    <string name="stats_last_days">Sayfalar, son %1$s gün</string>
+    <string name="chart_total">Toplam</string>
+    <string name="ring_known">Ezberlenen</string>
+    <string name="ring_whole">Tam sureler</string>
+    <string name="stats_today">Bugünün okuması</string>
+    <string-array name="weekdays_short">
+        <item>Paz</item>
+        <item>Pzt</item>
+        <item>Sal</item>
+        <item>Çar</item>
+        <item>Per</item>
+        <item>Cum</item>
+        <item>Cmt</item>
+    </string-array>
+    <string name="chart_read">Okunan sayfalar</string>
+    <string name="day_done_by_hand">Elle tamamlandı olarak işaretlenen hedef dahil</string>
+    <string name="chart_goal_word">Hedef</string>
+    <string name="chart_goal_of">Hedef %1$s</string>
+    <string name="ring_days_met">Hedefe ulaşılan günler</string>
+    <string name="ring_pages_learned">Ezberlenen sayfalar</string>
+    <string name="ring_of_quran">Kur\'an\'dan</string>
+    <string name="stats_speed_today">Okuma hızı</string>
+    <string name="speed_per_page">Sayfa başına %1$s</string>
+    <string name="speed_per_hour">Saatte %1$s, yani %2$s</string>
+    <string name="khatma_read_left">%1$s okundu, %2$s kaldı</string>
+    <string name="goal_ready">Hazır hedefler</string>
+    <string name="goal_own">Ya da özel bir hedef</string>
+    <string name="kind_pages">Sayfa</string>
+    <string name="kind_juz">Cüz</string>
+    <string name="kind_surah">Sure</string>
+    <string name="kind_khatma">Hatim</string>
+    <string name="goal_amount_pages">Sayfa</string>
+    <string name="goal_amount_juz">Cüz</string>
+    <string name="goal_amount_surah">Sure</string>
+    <string name="goal_amount_days">Kaç günde bitecek</string>
+    <string name="goal_on_days">Hangi günler</string>
+    <string name="goal_pick_day">En az bir gün seçin</string>
+    <string name="step_less">Azalt</string>
+    <string name="step_more">Artır</string>
+    <string name="no_recent_pages">Bugün henüz sayfa okunmadı</string>
+    <string name="heard_each">Sureye göre dinleme</string>
+    <string name="dl_about">İndirme, tilaveti internetsiz dinlemek için uygulamada tutar. İndirildikten sonra bir sure paylaşılabilir veya bir kopyası telefonun Download/Quran klasörüne kaydedilebilir.</string>
+    <string name="dl_get_first">Önce sureyi indirin</string>
+    <string name="dl_saved_short">Kaydedildi</string>
+    <string name="hizb_quarter_at">%1$s, sayfa %2$s</string>
+    <string name="quarter_0">Hizbin başı</string>
+    <string name="quarter_1">Hizbin çeyreği</string>
+    <string name="quarter_2">Hizbin yarısı</string>
+    <string name="quarter_3">Hizbin dörtte üçü</string>
+    <string name="pages_range">Sayfa %1$s–%2$s</string>
+    <string name="words_title">Tek tek kelimeler</string>
+    <string name="words_about">Her kelimenin kaydını indirin; böylece Kelime ile herhangi bir kelime internetsiz tek başına dinlenebilir.</string>
+    <string name="words_get">Tüm kelimeleri indir</string>
+    <string name="words_resume">İndirmeye devam et</string>
+    <string name="words_remove">Kelimeleri telefondan kaldır</string>
+    <string name="words_remove_ask">Kelime kayıtları (%1$s) kaldırılsın mı? Bir kelime çalındığında yeniden alınır.</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="marks_clear">Tüm kayıtlı sayfaları kaldır</string>
+    <string name="marks_clear_ask">%1$s kayıtlı sayfa kaldırılsın mı?</string>
+    <string name="remove_short">Kaldır</string>
+    <string name="hifz_known_surahs">Ezberlenen sureler</string>
+    <string name="volume_off">Ses tamamen kısık; dinlemek için sesi açın</string>
+    <string name="choose_language">Dil · اللغة</string>
+    <string name="language_continue">Devam · متابعة</string>
+    <string name="set_look">Görünüm</string>
+    <string name="look_classic">Klasik</string>
+    <string name="look_emerald">Zümrüt</string>
+    <string name="set_advanced">Gelişmiş seçenekler</string>
+    <string name="set_page_frame">Sayfa çerçevesi</string>
+    <string name="video_title">Tilavet videosu oluştur</string>
+    <string name="video_surah">Sure</string>
+    <string name="video_from">Başlangıç ayeti</string>
+    <string name="video_to">Bitiş ayeti</string>
+    <string name="video_style">Göster</string>
+    <string name="video_word">Kelimeler</string>
+    <string name="video_line">Satır satır</string>
+    <string name="video_page">Tam sayfa</string>
+    <string name="video_make">Videoyu oluştur</string>
+    <string name="video_making">Oluşturuluyor… %%%1$s</string>
+    <string name="video_failed">Video oluşturulamadı. İnternet bağlantısını kontrol edin veya önce sureyi indirin.</string>
+    <string name="video_share">Paylaş</string>
+    <string name="video_saved">Video telefonda Movies/⁠Quran klasörüne kaydedildi</string>
+    <string name="video_colors">Renkler</string>
+    <string name="look_reader">Mushaf gibi</string>
+    <string name="look_light">Açık</string>
+    <string name="look_dark">Koyu</string>
+    <string name="look_green">Yeşil</string>
+    <string name="video_paper">Arka plan</string>
+    <string name="video_ink">Metin</string>
+    <string name="video_lit">Okunan kelime</string>
+    <string name="video_preview">Önizleme</string>
+    <string name="video_shape">Biçim</string>
+    <string name="shape_tall">Dikey</string>
+    <string name="shape_square">Kare</string>
+    <string name="shape_wide">Geniş</string>
+    <string name="shape_post">Gönderi</string>
+    <string name="video_saving">Video telefona kaydediliyor…</string>
+    <string name="shape_strip">Tek satır</string>
+    <string name="video_highlight">Okunan kelimeyi renklendir</string>
+    <string name="video_phonetics">Kelimenin üstünde okunuşu göster</string>
+    <string name="goal_surahs_today">Bugün okunan hedef sureler</string>
+    <string name="surah_done">Tamamlandı</string>
+    <string name="goal_met">Tamam</string>
+    <string name="surah_search_hint">Sure adı veya numarası ya da bir ayetten kelimeler</string>
+    <plurals name="ayahs_count">
+        <item quantity="one">%1$s ayet</item>
+        <item quantity="other">%1$s ayet</item>
+    </plurals>
+    <string name="video_words">Bir seferde kelime</string>
+    <string name="shape_custom">Özel</string>
+    <string name="shape_wide_ask">Piksel cinsinden genişlik</string>
+    <string name="shape_tall_ask">Piksel cinsinden yükseklik</string>
+    <string name="pt_by_quick">En hızlı önce</string>
+    <string name="day_other_whole">Tamamlanan diğer sureler</string>
+    <string name="places_tab_today">Bugünün sayfaları</string>
+    <string name="places_tab_places">Son yerler</string>
+    <string name="tajweed_legend">Tecvid renkleri</string>
+    <string name="tajweed_necessary">Med-i lazım (6 hareke)</string>
+    <string name="tajweed_obligatory">Med-i muttasıl (4 veya 5 hareke)</string>
+    <string name="tajweed_permissible">Med-i munfasıl (2 / 4 / 6 hareke)</string>
+    <string name="tajweed_natural">2 harekelik med</string>
+    <string name="tajweed_ghunnah">Gunne / ihfa</string>
+    <string name="tajweed_qalqalah">Kalkale</string>
+    <string name="tajweed_heavy">Kalın ses (tefhim)</string>
+    <string name="tajweed_silent">Okunmayan harf</string>
+    <string name="set_tajweed_legend">Tecvid renkleri</string>
+    <string name="tajweed_word_plain">Bu kelimede renkli kural yok; normal okunur.</string>
+
+    <string name="label_meaning">Anlam</string>
+    <string name="meaning_name">Meal ve tefsir</string>
+    <string name="meaning_translation">Meal</string>
+    <string name="meaning_tafsir">Tefsir</string>
+    <string name="meaning_of_translation">%1$s. ayetin meali</string>
+    <string name="meaning_of_tafsir">%1$s. ayetin tefsiri</string>
+    <string name="meaning_unreached">Yüklenemedi. Bağlantıyı kontrol edin.</string>
+    <string name="meaning_source">Kaynak: %1$s</string>
+    <string name="meaning_muyassar">El-Müyesser · Kral Fahd Kompleksi (Arapça)</string>
+    <string name="meaning_complex">Kral Fahd Kompleksi</string>
+    <string name="source_quranenc">QuranEnc, Kur\'an-ı Kerim Ansiklopedisi</string>
+    <string name="source_tanzil">Tanzil</string>
+    <string name="translation_pick">Dil ve mütercim</string>
+    <string name="set_word_tip">Kelimenin üstünde okunuş ve anlam</string>
+    <string name="word_tip_on">Gösteriliyor</string>
+    <string name="word_tip_off">Gizli</string>
+    <string name="translation_search_hint">Dil veya mütercim arayın</string>
+</resources>

@@ -15,7 +15,6 @@ import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.loadWordTips
 import com.readqurantoday.quran.page.MushafPageView
 import com.readqurantoday.quran.reader.showTajweedLegend
-import com.readqurantoday.quran.share.ShareActivity
 import com.readqurantoday.quran.stats.Stats
 import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.PRIVACY_URL
@@ -50,7 +49,7 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
             }) {
                 Settings.setTheme(host, (Settings.theme(host) + 1) % 3)
             })
-            // Fourteen to read in; the app's own words are Arabic or English
+            // Fourteen to read in, and the app's own words follow
             rows.add(blow.inflate(R.layout.row_setting, into, false).apply {
                 findViewById<TextView>(R.id.set_label).setText(R.string.set_language)
                 findViewById<TextView>(R.id.set_value).text = languageName(host)
@@ -78,7 +77,6 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
             rows.add(linkRow(R.string.set_tajweed_legend, { host.showTajweedLegend() },
                 listOf(host.getColor(R.color.tajweed_ghunnah), host.getColor(R.color.tajweed_obligatory))))
             rows.add(linkRow(R.string.set_downloads, openDownloads, emptyList()))
-            rows.add(linkRow(R.string.share_title, { host.startActivity(Intent(host, ShareActivity::class.java)) }, emptyList()))
             rows.add(linkRow(R.string.video_title, { host.startActivity(Intent(host, VideoActivity::class.java)) }, emptyList()))
         }
 
@@ -108,6 +106,10 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
         }
 
         group(0) { rows ->
+            // For the theme picked above, so a dark page can go without it and a light one keep it
+            rows.add(blow.switchRow(into, host.getString(R.string.set_page_frame), Settings.pageFrame(look)) {
+                Settings.setPageFrame(look, it)
+            })
             rows.add(blow.switchRow(into, host.getString(R.string.set_advanced), Settings.styleAdvanced(host)) {
                 Settings.setStyleAdvanced(host, it)
                 readingStyle(night)

@@ -25,7 +25,7 @@ import com.readqurantoday.quran.data.Ayat
 import com.readqurantoday.quran.data.Book
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
-import com.readqurantoday.quran.data.Translit
+import com.readqurantoday.quran.data.wordReading
 import com.readqurantoday.quran.data.WordMeaning
 import com.readqurantoday.quran.settings.Settings
 import com.readqurantoday.quran.ui.figures
@@ -863,11 +863,13 @@ class MushafPageView @JvmOverloads constructor(
 
     // The lit word's transliteration, when the reader has it on; drawn last so it sits over the lines
     private fun tipLitWord(canvas: Canvas, top: Float) {
-        if (litWord < 0 || !Settings.translit(context)) return
-        val said = Translit.of(litSurah, litAyah, litWord)
-        // A video's frames carry the sound of the words only
-        val means = if (context is Settings.OwnPhonetics) null else WordMeaning.of(context, litSurah, litAyah, litWord)
-        if (said == null && means == null) return
+        if (litWord < 0) return
+        // A video's frames carry the sound of the words only, and nothing to tap
+        val video = context is Settings.OwnPhonetics
+        val worded = Settings.translit(context)
+        val said = if (worded) wordReading(context).of(litSurah, litAyah, litWord) else null
+        val means = if (worded && !video) WordMeaning.of(context, litSurah, litAyah, litWord) else null
+        if (video && said == null) return
         val w = placed.firstOrNull {
             it[4].toInt() == litSurah && it[5].toInt() == litAyah && it[6].toInt() == litWord
         } ?: return
@@ -875,8 +877,20 @@ class MushafPageView @JvmOverloads constructor(
             canvas, said, means,
             left = w[0], top = w[2], right = w[1], bottom = w[3],
             minX = side, maxX = width - side, minY = maxOf(top, scrollTop),
-            ink = paint.color, paper = paperTrial ?: Settings.paperColor(context)
+            ink = paint.color, paper = paperTrial ?: Settings.paperColor(context),
+            closable = !video
         )
+    }
+
+    /** Whether a tap at ([x], [y]) on screen lands on the close mark of the lit word's label. */
+    fun tipCloseAt(x: Float, y: Float): Boolean {
+        if (litWord < 0 || tip.closeBox.isEmpty) return false
+        val cx = toCanvas(x, panX, width.toFloat())
+        val cy = toCanvas(y, panY, height.toFloat()) + scrollTop
+        // A little past the mark's edges, so a fingertip need not be exact
+        val slack = resources.getDimension(R.dimen.tip_close_slack) / zoom
+        val box = tip.closeBox
+        return cx >= box.left - slack && cx <= box.right + slack && cy >= box.top - slack && cy <= box.bottom + slack
     }
 
     /* Renders exactly one line (the first text line) centered vertically — used in settings preview. */
@@ -1176,7 +1190,7 @@ class MushafPageView @JvmOverloads constructor(
         val sideHalf = if (headSide.isEmpty()) 0f else label.measureText(headSide) / 2f + pad
         val surahHalf = if (headSurah > 0) titleWidth(headSurah, titleSize) / 2f + pad else 0f
         // The head's almonds on the labels' middle, out from the surah's to under the corner ones, so none shows cut
-        if (adorned) frame.frame(
+        if (adorned && Settings.pageFrame(context)) frame.frame(
             canvas, left = outside, top = headTop, right = width - outside, bottom = pageTall, bleed = headroom,
             side = PageFrame.SIDE * resources.displayMetrics.density, head = depth, foot = footDepth(),
             almond = padX * ALMOND, edge = edge, ink = ink, paper = paperColour,

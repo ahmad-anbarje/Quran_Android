@@ -107,12 +107,9 @@ object Settings {
 
     // --- language ---
 
-    fun language(context: Context): String = store(context).getString(LANG, "ar") ?: "ar"
-
-    fun setLanguage(context: Context, tag: String) {
-        store(context).edit { putString(LANG, tag) }
-        speak(tag)
-    }
+    /** The app's own language: the one chosen to read in, else the one kept before every language had the app's words. */
+    fun language(context: Context): String =
+        readerLanguage(context) ?: store(context).getString(LANG, null) ?: "ar"
 
     fun applyLanguage(context: Context) = speak(language(context))
 
@@ -131,14 +128,14 @@ object Settings {
     /** The language chosen to read in, which translations and word meanings follow; null until one is chosen. */
     fun readerLanguage(context: Context): String? = store(context).getString(READER_LANG, null)
 
-    /** Takes [tag] as the reader's language: the app speaks it where it can, Arabic or else English, and the translation follows it afresh. */
+    /** Takes [tag] as the reader's language: the app speaks it, and the translation follows it afresh. */
     fun setReaderLanguage(context: Context, tag: String) {
         store(context).edit {
             putString(READER_LANG, tag)
             remove(TRANSLATION)
             remove(MEANING_TAFSIR)
         }
-        setLanguage(context, if (tag == "ar") "ar" else "en")
+        speak(tag)
     }
 
     private fun speak(tag: String) {
@@ -271,6 +268,16 @@ object Settings {
 
     private fun restyled() { styleVersion++ }
 
+    private const val PAGE_FRAME = "page-frame"
+
+    /** Whether the page wears its band, almonds and rule; the labels' cartouches stay either way. Day and night each keep their own. */
+    fun pageFrame(ctx: Context) = store(ctx).getBoolean(themed(ctx, PAGE_FRAME), true)
+
+    fun setPageFrame(ctx: Context, on: Boolean) {
+        store(ctx).edit { putBoolean(themed(ctx, PAGE_FRAME), on) }
+        restyled()
+    }
+
     // --- reading style ---
 
     // Style is stored per theme so dark ink chosen by day does not land on dark paper at night
@@ -364,7 +371,7 @@ object Settings {
     // Removes pre-per-theme keys too, or they would outrank the restored defaults
     fun resetStyle(ctx: Context) {
         store(ctx).edit {
-            for (key in listOf(HL_COLOR, AYAH_COLOR, INK_COLOR, PAPER_COLOR, INK_WEIGHT, LIT_WEIGHT, AYAH_WEIGHT, LABEL_WEIGHT)) {
+            for (key in listOf(HL_COLOR, AYAH_COLOR, INK_COLOR, PAPER_COLOR, INK_WEIGHT, LIT_WEIGHT, AYAH_WEIGHT, LABEL_WEIGHT, PAGE_FRAME)) {
                 remove(themed(ctx, key))
             }
             for (old in listOf(HL_COLOR, AYAH_COLOR, INK_WEIGHT, LIT_WEIGHT, AYAH_WEIGHT, BOLD_LIT, BOLD_AYAH, BOLD_INK)) {

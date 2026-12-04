@@ -106,3 +106,29 @@ dependencies {
     // HSV colour picker with a hex field
     implementation("com.jaredrummler:colorpicker:1.1.0")
 }
+
+// --- before a release: the data ---
+// A release bundle first checks the app's Quran data against ../Quran_Data, where it is kept (a copy edited here
+// stops the release), and prints what its sources have newer or new; the second never stops it.
+val quranData = rootProject.file("../Quran_Data")
+
+val checkDataCopies by tasks.registering(Exec::class) {
+    group = "release"
+    description = "Fails when a data copy in the app differs from Quran_Data"
+    onlyIf("Quran_Data is beside the project") { quranData.isDirectory }
+    workingDir = quranData
+    commandLine("python", "tools/sync.py", "--check", "android")
+}
+
+val checkDataUpdates by tasks.registering(Exec::class) {
+    group = "release"
+    description = "Prints which of the data's sources have updates or something new"
+    onlyIf("Quran_Data is beside the project") { quranData.isDirectory }
+    workingDir = quranData
+    commandLine("node", "tools/check-updates.js")
+    isIgnoreExitValue = true
+}
+
+tasks.matching { it.name == "bundleRelease" || it.name == "assembleRelease" }.configureEach {
+    dependsOn(checkDataCopies, checkDataUpdates)
+}

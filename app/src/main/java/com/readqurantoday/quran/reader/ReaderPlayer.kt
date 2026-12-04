@@ -45,10 +45,6 @@ class ReaderPlayer(
         fun closeSoon()
         /** Heard on every change, so a close waiting for the sound can start once it is heard. */
         fun armClose()
-        /** Opens the ayah in hand to copy or share. */
-        fun shareAyah()
-        /** Lets the marked word go, ends a recitation and puts the controls away. */
-        fun closeMark()
     }
 
     // Found once: every change to the recitation repaints these
@@ -221,8 +217,6 @@ class ReaderPlayer(
         panel.findViewById<View>(R.id.p_repeat).setOnClickListener { pickRepeat() }
         panel.findViewById<View>(R.id.p_word).setOnClickListener { sayWord() }
         panel.findViewById<View>(R.id.p_meaning).setOnClickListener { reader.showMeaning() }
-        panel.findViewById<View>(R.id.p_share).setOnClickListener { reader.shareAyah() }
-        panel.findViewById<View>(R.id.p_close).setOnClickListener { reader.closeMark() }
         /* Speed: each tap steps to the next, round to the start. */
         panel.findViewById<View>(R.id.p_speed).setOnClickListener {
             stepSpeed(host)

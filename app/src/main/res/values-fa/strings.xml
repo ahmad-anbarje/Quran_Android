@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Persian UI; the mushaf pages themselves are never translated -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">قرآن عظیم</string>
+    <string name="surah_named">سوره %1$s</string>
+    <string name="head_juz">جزء %1$s</string>
+    <string name="head_page">صفحه %1$s</string>
+    <string name="head_hizb">حزب %1$s</string>
+    <string name="head_hizb_quarter">¼ حزب %1$s</string>
+    <string name="head_hizb_half">½ حزب %1$s</string>
+    <string name="head_hizb_three">¾ حزب %1$s</string>
+    <string name="resume">ادامهٔ خواندن</string>
+    <string name="resume_reciter">همراهی با قاری</string>
+    <string name="to_menu">فهرست</string>
+
+    <string name="search_jump">برو به</string>
+    <string name="search_surahs">سوره‌ها</string>
+    <string name="search_ayahs">آیات</string>
+    <string name="search_none">نتیجه‌ای یافت نشد</string>
+    <string name="search_page">صفحه %1$s</string>
+    <string name="search_page_in">سوره %1$s</string>
+    <string name="search_ayah_ref">%1$s · آیه %2$s</string>
+
+    <string name="juz_range">جزء %1$s–%2$s</string>
+
+    <string name="tab_index">فهرست</string>
+    <string name="tab_search">جستجو</string>
+    <string name="search_clear">پاک کردن جستجو</string>
+    <string name="search_empty">جستجو با نام سوره، شمارهٔ صفحه یا واژه‌هایی از آیه</string>
+    <string name="list_surahs">سوره‌ها</string>
+    <string name="list_hizb">حزب</string>
+    <string name="list_pages">صفحات</string>
+    <string name="tab_juz">اجزا</string>
+    <string name="tab_marks">نشانه‌ها</string>
+    <string name="tab_settings">تنظیمات</string>
+    <string name="search_hint">سوره، صفحه یا آیه…</string>
+
+    <string name="reciter">قاری</string>
+    <string name="play">پخش</string>
+    <string name="stop">توقف</string>
+    <string name="loading">در حال بارگیری…</string>
+    <string name="repeat">تکرار</string>
+    <string name="close">بستن</string>
+    <string name="previous_ayah">آیهٔ قبلی</string>
+    <string name="next_ayah">آیهٔ بعدی</string>
+    <string name="repeat_off">بدون تکرار</string>
+    <string name="repeat_ayah">تکرار آیه</string>
+    <string name="repeat_page">تکرار صفحه</string>
+    <string name="repeat_surah">تکرار سوره</string>
+    <string name="no_timing">این قاری برای این سوره زمان‌بندی ندارد</string>
+
+    <string name="set_theme">پوسته</string>
+    <string name="theme_system">مطابق سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+    <string name="marks_col_saved">نشانه‌ها</string>
+    <string name="no_marks">صفحهٔ ذخیره‌شده‌ای نیست</string>
+    <string name="no_recent">هنوز چیزی خوانده نشده</string>
+    <string name="ago_now">همین الان</string>
+    <plurals name="ago_minutes">
+        <item quantity="one">%1$s دقیقه پیش</item>
+        <item quantity="other">%1$s دقیقه پیش</item>
+    </plurals>
+    <plurals name="ago_hours">
+        <item quantity="one">%1$s ساعت پیش</item>
+        <item quantity="other">%1$s ساعت پیش</item>
+    </plurals>
+    <plurals name="ago_days" tools:ignore="ImpliedQuantity">
+        <item quantity="one">دیروز</item>
+        <item quantity="other">%1$s روز پیش</item>
+    </plurals>
+    <string name="place_progress">صفحهٔ %1$s از %2$s در سوره</string>
+    <string name="remove_mark">حذف از ذخیره‌ها</string>
+    <string name="mark_short">ذخیره</string>
+    <string name="set_language">زبان</string>
+    <string name="set_ayah_color">رنگ شمارهٔ آیه و صفحه</string>
+    <string name="set_highlight_color">رنگ واژهٔ برجسته</string>
+    <string name="reset">بازنشانی</string>
+    <string name="set_preview">پیش‌نمایش</string>
+    <string name="set_group_general">عمومی</string>
+    <string name="set_group_reading">سبک خواندن</string>
+    <string name="set_group_word">واژهٔ برجسته</string>
+    <string name="set_group_ayah">شماره‌ها</string>
+    <string name="set_group_page">صفحه</string>
+    <string name="set_paper_color">رنگ صفحه</string>
+    <string name="set_ink_color">رنگ متن</string>
+    <string name="set_ink_weight">ضخامت متن</string>
+    <string name="set_lit_weight">ضخامت برجسته</string>
+    <string name="set_ayah_weight">ضخامت شمارهٔ آیه</string>
+    <string name="set_label_weight">ضخامت جزء، حزب و صفحه</string>
+    <string name="weight_regular">معمولی</string>
+    <string name="weight_light">نازک</string>
+    <string name="weight_medium">متوسط</string>
+    <string name="weight_bold">ضخیم</string>
+    <string name="reset_all">بازگردانی پیش‌فرض‌ها</string>
+    <string name="reset_all_ask">سبک خواندن پوستهٔ %1$s به پیش‌فرض بازگردد؟</string>
+    <string name="reset_all_do">بله، بازنشانی</string>
+    <string name="done">تمام</string>
+    <string name="cancel">لغو</string>
+    <string name="color_in_use">در این پوسته به کار رفته</string>
+    <string name="color_hex">کد رنگ</string>
+    <string name="set_downloads">بارگیری‌ها</string>
+    <string name="set_page_motion">حرکت صفحه</string>
+    <string name="motion_turn">ورق زدن</string>
+    <string name="motion_slide">لغزیدن</string>
+    <string name="dl_group_space">فضا</string>
+    <string name="dl_group_actions">کارها</string>
+    <string name="dl_kept">بارگیری‌شده</string>
+    <string name="dl_kept_value">%1$s از %2$s · %3$s</string>
+    <string name="dl_kept_none">هنوز چیزی بارگیری نشده</string>
+    <string name="dl_whole">کل قرآن</string>
+    <string name="dl_counting">%1$s+ …</string>
+    <string name="dl_get_all">بارگیری همه</string>
+    <string name="dl_stop_all">توقف بارگیری</string>
+    <string name="dl_save_all">ذخیرهٔ همه در گوشی</string>
+    <string name="dl_delete_all">حذف بارگیری‌ها</string>
+    <string name="dl_delete_all_ask">%1$s سوره (%2$s) از برنامه حذف شود؟ نسخه‌های ذخیره‌شده در گوشی باقی می‌مانند.</string>
+    <string name="dl_delete_do">حذف</string>
+    <string name="dl_size_unknown">…</string>
+    <string name="dl_waiting">در انتظار</string>
+    <string name="dl_progress">%1$s%% · %2$s</string>
+    <string name="dl_get_one">بارگیری</string>
+    <string name="dl_stop_one">توقف</string>
+    <string name="dl_saved_one">در Download/⁠Quran گوشی ذخیره شد</string>
+    <string name="dl_saved_all">%1$s سوره در Download/⁠Quran گوشی ذخیره شد</string>
+    <string name="dl_save_done">همهٔ سوره‌های بارگیری‌شده از قبل در گوشی ذخیره شده‌اند</string>
+    <string name="dl_done_short">بارگیری‌شده</string>
+    <string name="dl_save_short">به گوشی</string>
+    <string name="dl_share">هم‌رسانی</string>
+    <string name="dl_share_all">هم‌رسانی همهٔ بارگیری‌ها</string>
+    <string name="dl_open_folder">باز کردن پوشه در گوشی</string>
+    <string name="dl_kept_saved">ذخیره در گوشی · %1$s</string>
+    <string name="dl_folder_failed">پوشه باز نشد؛ مدیر فایل را باز کنید، سپس Download، سپس Quran</string>
+    <string name="dl_save_failed">ذخیره در گوشی ممکن نشد</string>
+    <string name="dl_save_denied">برای ذخیره در گوشی اجازهٔ دسترسی به حافظه لازم است</string>
+    <string name="label_tajweed">تجوید</string>
+    <string name="label_repeat">تکرار</string>
+    <string name="label_word">واژه</string>
+    <string name="word_play_name">پخش تنها همین واژه</string>
+    <string name="word_unheard">این واژه پخش نشد. اتصال اینترنت را بررسی کنید</string>
+    <string name="word_missing">این واژه ضبط جداگانه ندارد</string>
+    <string name="recite_unheard">تلاوت پخش نشد. اتصال اینترنت را بررسی کنید، یا سوره را برای شنیدن بدون اینترنت بارگیری کنید.</string>
+    <string name="speed_name">سرعت تلاوت</string>
+    <string name="speed_slow">0.75×</string>
+    <string name="speed_normal">1×</string>
+    <string name="speed_fast">1.25×</string>
+    <string name="set_group_help">راهنما</string>
+    <string name="set_report">گزارش مشکل یا پیشنهاد</string>
+    <string name="report_subject">مشکل در %1$s</string>
+    <string name="report_details">\n\nمشکل را در بالا شرح دهید و در صورت امکان تصویر صفحه پیوست کنید.\n\n---\nنسخهٔ برنامه: %1$s\nاندروید: %2$s (SDK %3$d)\nگوشی: %4$s\nزبان: %5$s</string>
+    <string name="report_no_mail">در این گوشی برنامهٔ ایمیل نیست</string>
+    <string name="fb_kind">نوع</string>
+    <string name="fb_kind_bug">مشکل</string>
+    <string name="fb_kind_suggestion">پیشنهاد</string>
+    <string name="fb_kind_feature">درخواست قابلیت تازه</string>
+    <string name="fb_kind_other">دیگر</string>
+    <string name="fb_severity">چقدر بر استفاده اثر دارد؟ (اختیاری)</string>
+    <string name="fb_severity_none">نامشخص</string>
+    <string name="fb_severity_low">کم</string>
+    <string name="fb_severity_medium">متوسط</string>
+    <string name="fb_severity_high">زیاد</string>
+    <string name="fb_message">پیام</string>
+    <string name="fb_message_hint">آنچه رخ داد یا یک پیشنهاد را شرح دهید…</string>
+    <string name="fb_email">ایمیل برای پاسخ (اختیاری)</string>
+    <string name="fb_email_hint">name@example.com</string>
+    <string name="fb_details_note">همراه پیام فرستاده می‌شود: نسخهٔ برنامه، نسخهٔ اندروید، مدل گوشی، زبان، پوسته، حرکت صفحه، قاری، جهت صفحه‌نمایش و آخرین صفحهٔ خوانده‌شده.</string>
+    <string name="fb_send">ارسال</string>
+    <string name="fb_by_email">ارسال با ایمیل به‌جای آن</string>
+    <string name="fb_too_short">لطفاً کمی بیشتر بنویسید</string>
+    <string name="fb_bad_email">این نشانی ایمیل معتبر نیست</string>
+    <string name="fb_thanks">سپاس، پیام فرستاده شد</string>
+    <string name="fb_too_many">پیام‌های زیادی فرستاده شده، لطفاً بعداً تلاش کنید</string>
+    <string name="fb_failed">اکنون فرستاده نشد. با ایمیل فرستاده شود؟</string>
+    <string name="set_about">درباره</string>
+    <string name="about_text">قرآن به رسم مصحف مدینه (ویرایش دوم) از مجتمع ملک فهد برای چاپ قرآن کریم، با تلاوتی که واژه‌به‌واژه همراه می‌شود.\n\nرایگان و متن‌باز.</string>
+    <string name="about_version">نسخهٔ %1$s</string>
+    <string name="about_links">پیوندها</string>
+    <string name="about_source">کد منبع در GitHub</string>
+    <string name="about_docker">ایمیج Docker</string>
+    <string name="set_website">وب‌سایت</string>
+    <string name="set_privacy">سیاست حریم خصوصی</string>
+    <string name="set_credits">منابع و مجوزها</string>
+    <string name="credits_text">متن قرآن برای جستجو، رونوشت و هم‌رسانی: Tanzil Project، tanzil.net، تحت Creative Commons Attribution 3.0، بدون تغییر.\n\nقلم‌های صفحات مصحف و نام سوره‌ها: مجتمع ملک فهد برای چاپ قرآن کریم.\n\nصدای تلاوت‌ها: حقوق از آنِ قاریان و ناشران ضبط آنان است.\n\nتلاوت واژه‌به‌واژه: Tafsir Center for Quranic Studies، از طریق Quran.com.\n\nآوانگاری: Quran.com.\n\nقلم Cairo: SIL Open Font License 1.1، با صفر بزرگ‌شده.\n\nکتابخانه‌های AndroidX و Media3 از Google و ColorPicker از Jared Rummler: Apache License 2.0.</string>
+
+    <string name="tab_achievements">دستاوردها</string>
+    <string name="stats_read_time">زمان خواندن</string>
+    <string name="stats_listen_time">زمان شنیدن امروز</string>
+    <string name="stats_none_today">امروز هنوز چیزی خوانده نشده</string>
+    <string name="stats_goal_reached">هدف امروز انجام شد</string>
+    <string name="stats_goal_month">یک ختم در حدود یک ماه</string>
+    <string name="stats_khatma_read">%1$s از %2$s</string>
+    <string name="stats_finish_unknown">برای دیدن تاریخ چند روز بخوانید.</string>
+    <string name="stats_new_khatma">آغاز ختم تازه</string>
+    <string name="stats_new_khatma_ask">ختم از نو آغاز می‌شود؛ ختم‌های پایان‌یافته در شمار می‌مانند.</string>
+    <string name="stats_new_khatma_do">آغاز دوباره</string>
+    <string name="stats_week">شنیدن، %1$s روز گذشته</string>
+    <string name="stats_chart_desc">صفحات خوانده‌شده در هر یک از %1$s روز گذشته، بیشینه %2$s در یک روز</string>
+    <string name="stats_private">آمار خواندن و حفظ در گوشی می‌ماند و به هیچ جا فرستاده نمی‌شود. صفحه پس از ده ثانیه روی صفحه‌نمایش خوانده‌شده به شمار می‌آید، و برای دو صفحهٔ کوتاه آغازین، الفاتحه و آغاز البقره، پس از پنج ثانیه.</string>
+    <string name="percent">%1$s%%</string>
+    <string name="time_under_minute">کمتر از یک دقیقه</string>
+    <plurals name="pages_count">
+        <item quantity="one">%1$s صفحه</item>
+        <item quantity="other">%1$s صفحه</item>
+    </plurals>
+    <plurals name="minutes_count">
+        <item quantity="one">%1$s دقیقه</item>
+        <item quantity="other">%1$s دقیقه</item>
+    </plurals>
+    <string name="of_count">%1$s از %2$s</string>
+    <string name="trend_by">%1$s نسبت به هفتهٔ گذشته</string>
+    <string name="trend_up">%1$s بیشتر از هفتهٔ گذشته</string>
+    <string name="trend_down">%1$s کمتر از هفتهٔ گذشته</string>
+    <string name="trend_same">همانند هفتهٔ گذشته</string>
+    <string name="trend_new">بیشتر از هفتهٔ گذشته</string>
+    <plurals name="pages_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">صفحه</item>
+        <item quantity="other">صفحه</item>
+    </plurals>
+    <string name="sec_reading">خواندن</string>
+    <string name="sec_khatma">ختم</string>
+    <string name="sec_listening">شنیدن</string>
+    <string name="stats_page_times">زمان روی هر صفحهٔ خوانده‌شدهٔ امروز</string>
+    <string name="chart_today">امروز</string>
+    <string name="stats_read_month">زمان خواندن این ماه</string>
+    <string name="cal_hijri">هجری قمری</string>
+    <string name="cal_greg">میلادی</string>
+    <string name="stats_page_times_open">زمان روی هر صفحه</string>
+    <string name="time_and">%1$s %2$s</string>
+    <string name="stats_per_hour_note">پس از خواندن چند صفحه نمایان می‌شود</string>
+    <string name="pt_sort">ترتیب</string>
+    <string name="pt_by_page">بر پایهٔ صفحه</string>
+    <string name="pt_by_time">کندترین نخست</string>
+    <string name="pt_fastest">تندترین صفحه</string>
+    <string name="pt_slowest">کندترین صفحه</string>
+    <plurals name="hours_count">
+        <item quantity="one">%1$s ساعت</item>
+        <item quantity="other">%1$s ساعت</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$s ثانیه</item>
+        <item quantity="other">%1$s ثانیه</item>
+    </plurals>
+    <string name="page_in_surah">%1$s، %2$s</string>
+    <string name="stats_khatma_none">این ختم هنوز آغاز نشده</string>
+    <string name="about">حدود %1$s</string>
+    <string name="and_half">%1$s و نیم</string>
+    <plurals name="juz_count">
+        <item quantity="one">%1$s جزء</item>
+        <item quantity="other">%1$s جزء</item>
+    </plurals>
+    <string name="goal_custom_hint">تعداد</string>
+    <string name="goal_keep">ذخیرهٔ هدف</string>
+    <string name="goal_title">هدف</string>
+    <string name="goal_none_today">امروز هدفی نیست</string>
+    <string name="goal_every_day">هر روز</string>
+    <string name="goal_plan">%1$s %2$s</string>
+    <string name="goal_plan_days">%1$s در %2$s</string>
+    <string name="goal_with_kahf">%1$s، با سورهٔ کهف در روز جمعه</string>
+    <string name="list_join">"، "</string>
+    <string name="goal_add_kahf">با سورهٔ کهف در روز جمعه</string>
+    <string-array name="weekdays">
+        <item>یکشنبه</item>
+        <item>دوشنبه</item>
+        <item>سه‌شنبه</item>
+        <item>چهارشنبه</item>
+        <item>پنجشنبه</item>
+        <item>جمعه</item>
+        <item>شنبه</item>
+    </string-array>
+    <string name="and_join">" و "</string>
+    <string name="under_quarter">کمتر از یک‌چهارم حزب</string>
+    <string-array name="hizb_parts">
+        <item>یک‌چهارم حزب</item>
+        <item>نیم حزب</item>
+        <item>سه‌چهارم حزب</item>
+        <item>یک حزب</item>
+        <item>یک و یک‌چهارم حزب</item>
+        <item>یک و نیم حزب</item>
+        <item>یک و سه‌چهارم حزب</item>
+    </string-array>
+    <string name="goal_change">تغییر</string>
+    <string name="khatma_daily">روزانه %1$s تا پایان در %2$s</string>
+    <string name="goal_khatma_by">ختم تا %1$s</string>
+
+    <string name="hifz_add">تعیین هدف حفظ</string>
+    <string name="hifz_goal_title">هدف حفظ</string>
+    <string name="hifz_stop">حذف هدف حفظ</string>
+    <string name="hifz_mine">کارنامهٔ حفظ</string>
+    <string name="hifz_mine_empty">سوره‌ها و صفحات حفظ‌شده را بیفزایید</string>
+    <string name="hifz_keep">تمام</string>
+    <string name="hifz_pages_ask">صفحات حفظ‌شده را برگزینید</string>
+    <string name="pages_all">انتخاب همه</string>
+    <string name="pages_none">پاک کردن همه</string>
+    <string name="hifz_mine_add">افزودن</string>
+    <string name="sec_hifz">حفظ</string>
+    <string name="khatma_goal">پایان تا</string>
+    <string name="khatma_expected">پایان پیش‌بینی‌شده</string>
+    <string name="khatma_per_day">روزانه %1$s</string>
+    <string name="khatma_by_pace">بر پایهٔ سرعت اخیر؛ برای تعیین تاریخ بزنید</string>
+    <string name="hifz_full">حفظ کامل</string>
+    <string name="hifz_part">حفظ بخشی</string>
+    <string name="hifz_full_said">سورهٔ %1$s به‌طور کامل حفظ است</string>
+    <string name="hifz_part_said">صفحات حفظ‌شدهٔ سورهٔ %1$s را برگزینید</string>
+    <plurals name="khatmas_before">
+        <item quantity="one">%1$s ختم پیش از این پایان یافت</item>
+        <item quantity="other">%1$s ختم پیش از این پایان یافت</item>
+    </plurals>
+    <string name="goal_over">هدف انجام شد، و %1$s بیشتر</string>
+    <string name="goal_left">%1$s مانده</string>
+    <string name="hifz_none_today">امروز هنوز چیزی حفظ نشده</string>
+    <string name="paper_read">هدف امروز انجام شده است</string>
+    <string name="ring_today">امروز</string>
+    <string name="ring_week">این هفته</string>
+    <string name="ring_month">این ماه</string>
+    <string name="ring_of">از %1$s</string>
+    <string name="set_calendar">تقویم</string>
+    <string name="about_privacy">حریم خصوصی</string>
+    <string name="stats_pages_month">صفحات این ماه</string>
+    <string name="stats_last_days">صفحات، %1$s روز گذشته</string>
+    <string name="chart_total">روی هم</string>
+    <string name="ring_known">حفظ‌شده</string>
+    <string name="ring_whole">سوره‌های کامل</string>
+    <string name="stats_today">خواندن امروز</string>
+    <string-array name="weekdays_short">
+        <item>ی</item>
+        <item>د</item>
+        <item>س</item>
+        <item>چ</item>
+        <item>پ</item>
+        <item>ج</item>
+        <item>ش</item>
+    </string-array>
+    <string name="chart_read">صفحات خوانده‌شده</string>
+    <string name="day_done_by_hand">با هدفی که دستی انجام‌شده نشانه خورده</string>
+    <string name="chart_goal_word">هدف</string>
+    <string name="chart_goal_of">هدف %1$s</string>
+    <string name="ring_days_met">روزهای رسیدن به هدف</string>
+    <string name="ring_pages_learned">صفحات حفظ‌شده</string>
+    <string name="ring_of_quran">از قرآن</string>
+    <string name="stats_speed_today">سرعت خواندن</string>
+    <string name="speed_per_page">%1$s برای هر صفحه</string>
+    <string name="speed_per_hour">%1$s در ساعت، یعنی %2$s</string>
+    <string name="khatma_read_left">%1$s خوانده شد، %2$s مانده</string>
+    <string name="goal_ready">هدف‌های آماده</string>
+    <string name="goal_own">یا هدف دلخواه</string>
+    <string name="kind_pages">صفحه</string>
+    <string name="kind_juz">جزء</string>
+    <string name="kind_surah">سوره</string>
+    <string name="kind_khatma">ختم</string>
+    <string name="goal_amount_pages">صفحه</string>
+    <string name="goal_amount_juz">جزء</string>
+    <string name="goal_amount_surah">سوره</string>
+    <string name="goal_amount_days">پایان در چند روز</string>
+    <string name="goal_on_days">در کدام روزها</string>
+    <string name="goal_pick_day">دست‌کم یک روز برگزینید</string>
+    <string name="step_less">کمتر</string>
+    <string name="step_more">بیشتر</string>
+    <string name="no_recent_pages">امروز هنوز صفحه‌ای خوانده نشده</string>
+    <string name="heard_each">شنیدن، سوره به سوره</string>
+    <string name="dl_about">بارگیری، تلاوت را در برنامه نگه می‌دارد تا بی اینترنت شنیده شود. پس از بارگیری، سوره را می‌توان هم‌رسانی کرد یا رونوشتی از آن را در پوشهٔ Download/Quran گوشی ذخیره کرد.</string>
+    <string name="dl_get_first">نخست سوره را بارگیری کنید</string>
+    <string name="dl_saved_short">ذخیره‌شده</string>
+    <string name="hizb_quarter_at">%1$s، صفحهٔ %2$s</string>
+    <string name="quarter_0">آغاز حزب</string>
+    <string name="quarter_1">یک‌چهارم حزب</string>
+    <string name="quarter_2">نیمهٔ حزب</string>
+    <string name="quarter_3">سه‌چهارم حزب</string>
+    <string name="pages_range">صفحات %1$s–%2$s</string>
+    <string name="words_title">واژه‌های تکی</string>
+    <string name="words_about">ضبط هر واژه را بارگیری کنید تا با «واژه» هر واژه‌ای را جداگانه و بی اینترنت بشنوید.</string>
+    <string name="words_get">بارگیری همهٔ واژه‌ها</string>
+    <string name="words_resume">ادامهٔ بارگیری</string>
+    <string name="words_remove">حذف واژه‌ها از گوشی</string>
+    <string name="words_remove_ask">ضبط واژه‌ها (%1$s) حذف شود؟ هر واژه هنگام پخش دوباره گرفته می‌شود.</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="marks_clear">حذف همهٔ صفحات ذخیره‌شده</string>
+    <string name="marks_clear_ask">%1$s صفحهٔ ذخیره‌شده حذف شود؟</string>
+    <string name="remove_short">حذف</string>
+    <string name="hifz_known_surahs">سوره‌های حفظ‌شده</string>
+    <string name="volume_off">صدا کاملاً بسته است؛ برای شنیدن صدا را بلند کنید</string>
+    <string name="choose_language">زبان · اللغة</string>
+    <string name="language_continue">ادامه · متابعة</string>
+    <string name="set_look">ظاهر</string>
+    <string name="look_classic">کلاسیک</string>
+    <string name="look_emerald">زمردی</string>
+    <string name="set_advanced">گزینه‌های پیشرفته</string>
+    <string name="set_page_frame">قاب صفحه</string>
+    <string name="video_title">ساخت ویدیوی تلاوت</string>
+    <string name="video_surah">سوره</string>
+    <string name="video_from">از آیه</string>
+    <string name="video_to">تا آیه</string>
+    <string name="video_style">نمایش</string>
+    <string name="video_word">واژه‌ها</string>
+    <string name="video_line">سطر به سطر</string>
+    <string name="video_page">صفحهٔ کامل</string>
+    <string name="video_make">ساخت ویدیو</string>
+    <string name="video_making">در حال ساخت… %1$s%%</string>
+    <string name="video_failed">ویدیو ساخته نشد. اتصال اینترنت را بررسی کنید، یا نخست سوره را بارگیری کنید.</string>
+    <string name="video_share">هم‌رسانی</string>
+    <string name="video_saved">ویدیو در Movies/⁠Quran گوشی ذخیره شد</string>
+    <string name="video_colors">رنگ‌ها</string>
+    <string name="look_reader">مانند مصحف</string>
+    <string name="look_light">روشن</string>
+    <string name="look_dark">تیره</string>
+    <string name="look_green">سبز</string>
+    <string name="video_paper">پس‌زمینه</string>
+    <string name="video_ink">متن</string>
+    <string name="video_lit">واژهٔ در حال تلاوت</string>
+    <string name="video_preview">پیش‌نمایش</string>
+    <string name="video_shape">قالب</string>
+    <string name="shape_tall">عمودی</string>
+    <string name="shape_square">مربع</string>
+    <string name="shape_wide">پهن</string>
+    <string name="shape_post">پست</string>
+    <string name="video_saving">در حال ذخیرهٔ ویدیو در گوشی…</string>
+    <string name="shape_strip">یک سطر</string>
+    <string name="video_highlight">رنگ کردن واژهٔ در حال تلاوت</string>
+    <string name="video_phonetics">نمایش تلفظ بالای واژه</string>
+    <string name="goal_surahs_today">سوره‌های هدف خوانده‌شدهٔ امروز</string>
+    <string name="surah_done">پایان‌یافته</string>
+    <string name="goal_met">انجام شد</string>
+    <string name="surah_search_hint">نام یا شمارهٔ سوره، یا واژه‌هایی از آیه</string>
+    <plurals name="ayahs_count">
+        <item quantity="one">%1$s آیه</item>
+        <item quantity="other">%1$s آیه</item>
+    </plurals>
+    <string name="video_words">واژه در هر بار</string>
+    <string name="shape_custom">دلخواه</string>
+    <string name="shape_wide_ask">پهنا به پیکسل</string>
+    <string name="shape_tall_ask">بلندی به پیکسل</string>
+    <string name="pt_by_quick">تندترین نخست</string>
+    <string name="day_other_whole">سوره‌های دیگر پایان‌یافته</string>
+    <string name="places_tab_today">صفحات امروز</string>
+    <string name="places_tab_places">جاهای اخیر</string>
+    <string name="tajweed_legend">رنگ‌های تجوید</string>
+    <string name="tajweed_necessary">مد لازم (۶ حرکت)</string>
+    <string name="tajweed_obligatory">مد متصل (۴ یا ۵ حرکت)</string>
+    <string name="tajweed_permissible">مد منفصل (۲ / ۴ / ۶ حرکت)</string>
+    <string name="tajweed_natural">مد ۲ حرکتی</string>
+    <string name="tajweed_ghunnah">غنه / اخفا</string>
+    <string name="tajweed_qalqalah">قلقله</string>
+    <string name="tajweed_heavy">آوای پُر (تفخیم)</string>
+    <string name="tajweed_silent">حرف ناخوانا</string>
+    <string name="set_tajweed_legend">رنگ‌های تجوید</string>
+    <string name="tajweed_word_plain">این واژه قاعدهٔ رنگی ندارد؛ به‌طور معمول خوانده می‌شود.</string>
+
+    <string name="label_meaning">معنا</string>
+    <string name="meaning_name">ترجمه و تفسیر</string>
+    <string name="meaning_translation">ترجمه</string>
+    <string name="meaning_tafsir">تفسیر</string>
+    <string name="meaning_of_translation">ترجمهٔ آیهٔ %1$s</string>
+    <string name="meaning_of_tafsir">تفسیر آیهٔ %1$s</string>
+    <string name="meaning_unreached">بارگیری نشد. اتصال را بررسی کنید.</string>
+    <string name="meaning_source">منبع: %1$s</string>
+    <string name="meaning_muyassar">المیسر · مجتمع ملک فهد (عربی)</string>
+    <string name="meaning_complex">مجتمع ملک فهد</string>
+    <string name="source_quranenc">QuranEnc، دانشنامهٔ قرآن کریم</string>
+    <string name="source_tanzil">Tanzil</string>
+    <string name="translation_pick">زبان و مترجم</string>
+    <string name="set_word_tip">تلفظ و معنا بالای واژه</string>
+    <string name="word_tip_on">نمایان</string>
+    <string name="word_tip_off">پنهان</string>
+    <string name="translation_search_hint">جستجوی زبان یا مترجم</string>
+</resources>

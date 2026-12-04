@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The first start's one question, on one screen: which language to read in -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:paddingStart="@dimen/screen_margin"
+    android:paddingEnd="@dimen/screen_margin"
+    android:paddingTop="@dimen/group_gap">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/choose_language"
+        android:textColor="@color/text"
+        android:textSize="@dimen/text_heading"
+        android:textStyle="bold" />
+
+    <!-- Filled by welcomeLanguage, two to a row, the rows sharing the height so nothing scrolls -->
+    <LinearLayout
+        android:id="@+id/welcome_tiles"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/group_gap"
+        android:orientation="vertical" />
+
+    <include
+        layout="@layout/part_primary_button"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/choice_tile"
+        android:layout_marginStart="@dimen/language_tile_gap"
+        android:layout_marginEnd="@dimen/language_tile_gap"
+        android:layout_marginBottom="@dimen/group_gap" />
+</LinearLayout>

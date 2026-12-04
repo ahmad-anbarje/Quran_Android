@@ -33,15 +33,6 @@
             android:textSize="@dimen/text_title" />
 
         <ImageView
-            android:id="@+id/meaning_share"
-            android:layout_width="@dimen/word_listen"
-            android:layout_height="@dimen/word_listen"
-            android:padding="11dp"
-            android:background="@drawable/row_flat"
-            android:src="@drawable/ic_share"
-            android:contentDescription="@string/share_title" />
-
-        <ImageView
             android:id="@+id/meaning_prev"
             android:layout_width="@dimen/word_listen"
             android:layout_height="@dimen/word_listen"

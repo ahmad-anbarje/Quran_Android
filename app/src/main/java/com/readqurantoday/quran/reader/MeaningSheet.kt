@@ -18,7 +18,6 @@ import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.page.appendQuranWord
 import com.readqurantoday.quran.settings.Settings
-import com.readqurantoday.quran.share.ShareActivity
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.markSegment
 import com.readqurantoday.quran.ui.openLink
@@ -62,10 +61,9 @@ class MeaningSheet(private val host: Activity, private val closed: () -> Unit) {
         // Standing alone, not in a card, the two sides are held in one outline
         tabs.setBackgroundResource(R.drawable.seg_track)
         val mute = ColorStateList.valueOf(host.getColor(R.color.chrome_ink))
-        for (id in intArrayOf(R.id.meaning_share, R.id.meaning_prev, R.id.meaning_next, R.id.meaning_pick_icon)) {
+        for (id in intArrayOf(R.id.meaning_prev, R.id.meaning_next, R.id.meaning_pick_icon)) {
             view.findViewById<ImageView>(id).imageTintList = mute
         }
-        view.findViewById<View>(R.id.meaning_share).setOnClickListener { host.startActivity(ShareActivity.intent(host, surah, ayah)) }
         view.findViewById<View>(R.id.meaning_prev).setOnClickListener { step(-1) }
         view.findViewById<View>(R.id.meaning_next).setOnClickListener { step(1) }
         pick.setOnClickListener {

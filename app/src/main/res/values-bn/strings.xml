@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bengali UI; the mushaf pages themselves are never translated -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">মহান কুরআন</string>
+    <string name="surah_named">সূরা %1$s</string>
+    <string name="head_juz">পারা %1$s</string>
+    <string name="head_page">পৃষ্ঠা %1$s</string>
+    <string name="head_hizb">হিযব %1$s</string>
+    <string name="head_hizb_quarter">¼ হিযব %1$s</string>
+    <string name="head_hizb_half">½ হিযব %1$s</string>
+    <string name="head_hizb_three">¾ হিযব %1$s</string>
+    <string name="resume">পড়া চালিয়ে যান</string>
+    <string name="resume_reciter">কারীর সাথে চলুন</string>
+    <string name="to_menu">মেনু</string>
+
+    <string name="search_jump">যান</string>
+    <string name="search_surahs">সূরাসমূহ</string>
+    <string name="search_ayahs">আয়াতসমূহ</string>
+    <string name="search_none">কোনো ফলাফল নেই</string>
+    <string name="search_page">পৃষ্ঠা %1$s</string>
+    <string name="search_page_in">সূরা %1$s</string>
+    <string name="search_ayah_ref">%1$s · আয়াত %2$s</string>
+
+    <string name="juz_range">পারা %1$s–%2$s</string>
+
+    <string name="tab_index">সূচি</string>
+    <string name="tab_search">খুঁজুন</string>
+    <string name="search_clear">খোঁজা মুছুন</string>
+    <string name="search_empty">সূরার নাম, পৃষ্ঠা নম্বর বা আয়াতের শব্দ দিয়ে খুঁজুন</string>
+    <string name="list_surahs">সূরাসমূহ</string>
+    <string name="list_hizb">হিযব</string>
+    <string name="list_pages">পৃষ্ঠা</string>
+    <string name="tab_juz">পারা</string>
+    <string name="tab_marks">বুকমার্ক</string>
+    <string name="tab_settings">সেটিংস</string>
+    <string name="search_hint">সূরা, পৃষ্ঠা বা আয়াত…</string>
+
+    <string name="reciter">কারী</string>
+    <string name="play">চালান</string>
+    <string name="stop">থামান</string>
+    <string name="loading">লোড হচ্ছে…</string>
+    <string name="repeat">পুনরাবৃত্তি</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="previous_ayah">আগের আয়াত</string>
+    <string name="next_ayah">পরের আয়াত</string>
+    <string name="repeat_off">পুনরাবৃত্তি নেই</string>
+    <string name="repeat_ayah">আয়াত পুনরাবৃত্তি</string>
+    <string name="repeat_page">পৃষ্ঠা পুনরাবৃত্তি</string>
+    <string name="repeat_surah">সূরা পুনরাবৃত্তি</string>
+    <string name="no_timing">এই কারীর এই সূরার সময়চিহ্ন নেই</string>
+
+    <string name="set_theme">থিম</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="theme_light">হালকা</string>
+    <string name="theme_dark">গাঢ়</string>
+    <string name="marks_col_saved">বুকমার্ক</string>
+    <string name="no_marks">কোনো সংরক্ষিত পৃষ্ঠা নেই</string>
+    <string name="no_recent">এখনো কিছু পড়া হয়নি</string>
+    <string name="ago_now">এইমাত্র</string>
+    <plurals name="ago_minutes">
+        <item quantity="one">%1$s মিনিট আগে</item>
+        <item quantity="other">%1$s মিনিট আগে</item>
+    </plurals>
+    <plurals name="ago_hours">
+        <item quantity="one">%1$s ঘণ্টা আগে</item>
+        <item quantity="other">%1$s ঘণ্টা আগে</item>
+    </plurals>
+    <plurals name="ago_days" tools:ignore="ImpliedQuantity">
+        <item quantity="one">গতকাল</item>
+        <item quantity="other">%1$s দিন আগে</item>
+    </plurals>
+    <string name="place_progress">সূরার %2$s পৃষ্ঠার মধ্যে %1$s</string>
+    <string name="remove_mark">সংরক্ষিত থেকে সরান</string>
+    <string name="mark_short">সংরক্ষণ</string>
+    <string name="set_language">ভাষা</string>
+    <string name="set_ayah_color">আয়াত ও পৃষ্ঠা নম্বরের রং</string>
+    <string name="set_highlight_color">চিহ্নিত শব্দের রং</string>
+    <string name="reset">রিসেট</string>
+    <string name="set_preview">প্রিভিউ</string>
+    <string name="set_group_general">সাধারণ</string>
+    <string name="set_group_reading">পড়ার ধরন</string>
+    <string name="set_group_word">চিহ্নিত শব্দ</string>
+    <string name="set_group_ayah">নম্বর</string>
+    <string name="set_group_page">পৃষ্ঠা</string>
+    <string name="set_paper_color">পৃষ্ঠার রং</string>
+    <string name="set_ink_color">লেখার রং</string>
+    <string name="set_ink_weight">লেখার পুরুত্ব</string>
+    <string name="set_lit_weight">চিহ্নের পুরুত্ব</string>
+    <string name="set_ayah_weight">আয়াত নম্বরের পুরুত্ব</string>
+    <string name="set_label_weight">পারা, হিযব ও পৃষ্ঠার পুরুত্ব</string>
+    <string name="weight_regular">সাধারণ</string>
+    <string name="weight_light">পাতলা</string>
+    <string name="weight_medium">মাঝারি</string>
+    <string name="weight_bold">মোটা</string>
+    <string name="reset_all">ডিফল্টে ফিরিয়ে নিন</string>
+    <string name="reset_all_ask">%1$s থিমের পড়ার ধরন ডিফল্টে ফিরিয়ে নেবেন?</string>
+    <string name="reset_all_do">হ্যাঁ, রিসেট</string>
+    <string name="done">সম্পন্ন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="color_in_use">এই থিমে ব্যবহৃত</string>
+    <string name="color_hex">রঙের কোড</string>
+    <string name="set_downloads">ডাউনলোড</string>
+    <string name="set_page_motion">পৃষ্ঠার গতি</string>
+    <string name="motion_turn">উল্টানো</string>
+    <string name="motion_slide">সরানো</string>
+    <string name="dl_group_space">জায়গা</string>
+    <string name="dl_group_actions">কাজ</string>
+    <string name="dl_kept">ডাউনলোড করা</string>
+    <string name="dl_kept_value">%2$s-এর মধ্যে %1$s · %3$s</string>
+    <string name="dl_kept_none">এখনো কিছু ডাউনলোড হয়নি</string>
+    <string name="dl_whole">সম্পূর্ণ কুরআন</string>
+    <string name="dl_counting">%1$s+ …</string>
+    <string name="dl_get_all">সব ডাউনলোড করুন</string>
+    <string name="dl_stop_all">ডাউনলোড থামান</string>
+    <string name="dl_save_all">সব ফোনে সংরক্ষণ করুন</string>
+    <string name="dl_delete_all">ডাউনলোড মুছুন</string>
+    <string name="dl_delete_all_ask">অ্যাপ থেকে %1$sটি সূরা (%2$s) মুছবেন? ফোনে সংরক্ষিত কপিগুলো থাকবে।</string>
+    <string name="dl_delete_do">মুছুন</string>
+    <string name="dl_size_unknown">…</string>
+    <string name="dl_waiting">অপেক্ষমাণ</string>
+    <string name="dl_progress">%1$s%% · %2$s</string>
+    <string name="dl_get_one">ডাউনলোড</string>
+    <string name="dl_stop_one">থামান</string>
+    <string name="dl_saved_one">ফোনের Download/⁠Quran-এ সংরক্ষিত হয়েছে</string>
+    <string name="dl_saved_all">%1$sটি সূরা ফোনের Download/⁠Quran-এ সংরক্ষিত হয়েছে</string>
+    <string name="dl_save_done">সব ডাউনলোড করা সূরা আগেই ফোনে সংরক্ষিত</string>
+    <string name="dl_done_short">ডাউনলোড হয়েছে</string>
+    <string name="dl_save_short">ফোনে</string>
+    <string name="dl_share">শেয়ার</string>
+    <string name="dl_share_all">সব ডাউনলোড শেয়ার করুন</string>
+    <string name="dl_open_folder">ফোনে ফোল্ডার খুলুন</string>
+    <string name="dl_kept_saved">ফোনে সংরক্ষিত · %1$s</string>
+    <string name="dl_folder_failed">ফোল্ডার খোলা যায়নি; ফাইল ম্যানেজার খুলুন, তারপর Download, তারপর Quran</string>
+    <string name="dl_save_failed">ফোনে সংরক্ষণ করা যায়নি</string>
+    <string name="dl_save_denied">ফোনে সংরক্ষণের জন্য স্টোরেজ অনুমতি প্রয়োজন</string>
+    <string name="label_tajweed">তাজবীদ</string>
+    <string name="label_repeat">পুনরাবৃত্তি</string>
+    <string name="label_word">শব্দ</string>
+    <string name="word_play_name">শুধু শব্দটি চালান</string>
+    <string name="word_unheard">শব্দটি চালানো যায়নি। ইন্টারনেট সংযোগ দেখুন</string>
+    <string name="word_missing">এই শব্দের আলাদা রেকর্ডিং নেই</string>
+    <string name="recite_unheard">তিলাওয়াত চালানো যায়নি। ইন্টারনেট সংযোগ দেখুন, অথবা অফলাইনে শোনার জন্য সূরাটি ডাউনলোড করুন।</string>
+    <string name="speed_name">তিলাওয়াতের গতি</string>
+    <string name="speed_slow">0.75×</string>
+    <string name="speed_normal">1×</string>
+    <string name="speed_fast">1.25×</string>
+    <string name="set_group_help">সাহায্য</string>
+    <string name="set_report">সমস্যা জানান বা পরামর্শ দিন</string>
+    <string name="report_subject">%1$s-এ সমস্যা</string>
+    <string name="report_details">\n\nউপরে সমস্যাটি বর্ণনা করুন, এবং সম্ভব হলে একটি স্ক্রিনশট যুক্ত করুন।\n\n---\nঅ্যাপ সংস্করণ: %1$s\nAndroid: %2$s (SDK %3$d)\nফোন: %4$s\nভাষা: %5$s</string>
+    <string name="report_no_mail">এই ফোনে কোনো ইমেইল অ্যাপ নেই</string>
+    <string name="fb_kind">ধরন</string>
+    <string name="fb_kind_bug">সমস্যা</string>
+    <string name="fb_kind_suggestion">পরামর্শ</string>
+    <string name="fb_kind_feature">নতুন সুবিধার অনুরোধ</string>
+    <string name="fb_kind_other">অন্যান্য</string>
+    <string name="fb_severity">ব্যবহারে কতটা প্রভাব ফেলে? (ঐচ্ছিক)</string>
+    <string name="fb_severity_none">নিশ্চিত নয়</string>
+    <string name="fb_severity_low">কম</string>
+    <string name="fb_severity_medium">মাঝারি</string>
+    <string name="fb_severity_high">বেশি</string>
+    <string name="fb_message">বার্তা</string>
+    <string name="fb_message_hint">কী ঘটেছে বা কোনো পরামর্শ লিখুন…</string>
+    <string name="fb_email">উত্তরের জন্য ইমেইল (ঐচ্ছিক)</string>
+    <string name="fb_email_hint">name@example.com</string>
+    <string name="fb_details_note">বার্তার সাথে পাঠানো হয়: অ্যাপ সংস্করণ, Android সংস্করণ, ফোনের মডেল, ভাষা, থিম, পৃষ্ঠার গতি, কারী, স্ক্রিনের দিক, এবং সর্বশেষ পড়া পৃষ্ঠা।</string>
+    <string name="fb_send">পাঠান</string>
+    <string name="fb_by_email">বরং ইমেইলে পাঠান</string>
+    <string name="fb_too_short">অনুগ্রহ করে আরেকটু লিখুন</string>
+    <string name="fb_bad_email">এই ইমেইল ঠিকানাটি বৈধ নয়</string>
+    <string name="fb_thanks">ধন্যবাদ, বার্তা পাঠানো হয়েছে</string>
+    <string name="fb_too_many">অনেক বেশি বার্তা পাঠানো হয়েছে, পরে চেষ্টা করুন</string>
+    <string name="fb_failed">এখন পাঠানো যায়নি। ইমেইলে পাঠাবেন?</string>
+    <string name="set_about">পরিচিতি</string>
+    <string name="about_text">বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্সের মদীনা মুসহাফ (দ্বিতীয় সংস্করণ) অনুযায়ী লেখা কুরআন, শব্দের সাথে সাথে চলা তিলাওয়াতসহ।\n\nবিনামূল্যে ও ওপেন সোর্স।</string>
+    <string name="about_version">সংস্করণ %1$s</string>
+    <string name="about_links">লিংক</string>
+    <string name="about_source">GitHub-এ সোর্স কোড</string>
+    <string name="about_docker">Docker ইমেজ</string>
+    <string name="set_website">ওয়েবসাইট</string>
+    <string name="set_privacy">গোপনীয়তা নীতি</string>
+    <string name="set_credits">উৎস ও লাইসেন্স</string>
+    <string name="credits_text">খোঁজা, কপি ও শেয়ারের জন্য কুরআনের পাঠ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0-এর অধীনে, অপরিবর্তিত।\n\nমুসহাফের পৃষ্ঠা ও সূরার নামের ফন্ট: বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স।\n\nতিলাওয়াতের অডিও: স্বত্ব কারী ও তাঁদের রেকর্ডিং প্রকাশকদের।\n\nশব্দে শব্দে তিলাওয়াত: Tafsir Center for Quranic Studies, Quran.com-এর মাধ্যমে।\n\nপ্রতিবর্ণীকরণ: Quran.com।\n\nCairo ফন্ট: SIL Open Font License 1.1, বড় করা শূন্যসহ।\n\nGoogle-এর AndroidX ও Media3 লাইব্রেরি, এবং Jared Rummler-এর ColorPicker: Apache License 2.0।</string>
+
+    <string name="tab_achievements">অর্জন</string>
+    <string name="stats_read_time">পড়ার সময়</string>
+    <string name="stats_listen_time">আজ শোনার সময়</string>
+    <string name="stats_none_today">আজ এখনো কিছু পড়া হয়নি</string>
+    <string name="stats_goal_reached">আজকের লক্ষ্য পূর্ণ</string>
+    <string name="stats_goal_month">প্রায় এক মাসে খতম</string>
+    <string name="stats_khatma_read">%2$s-এর মধ্যে %1$s</string>
+    <string name="stats_finish_unknown">তারিখ দেখতে কয়েক দিন পড়ুন।</string>
+    <string name="stats_new_khatma">নতুন খতম শুরু করুন</string>
+    <string name="stats_new_khatma_ask">খতম আবার শুরু হবে; সম্পন্ন খতমগুলো গণনায় থাকবে।</string>
+    <string name="stats_new_khatma_do">আবার শুরু</string>
+    <string name="stats_week">শোনা, গত %1$s দিন</string>
+    <string name="stats_chart_desc">গত %1$s দিনের প্রতিদিন পড়া পৃষ্ঠা, এক দিনে সর্বোচ্চ %2$s</string>
+    <string name="stats_private">পড়া ও হিফজের পরিসংখ্যান ফোনেই থাকে এবং কোথাও পাঠানো হয় না। পর্দায় দশ সেকেন্ড থাকার পর পৃষ্ঠা পড়া হিসেবে গণ্য হয়, আর দুটি ছোট শুরুর পৃষ্ঠা, আল-ফাতিহা ও আল-বাকারার শুরু, পাঁচ সেকেন্ডে।</string>
+    <string name="percent">%1$s%%</string>
+    <string name="time_under_minute">এক মিনিটের কম</string>
+    <plurals name="pages_count">
+        <item quantity="one">%1$s পৃষ্ঠা</item>
+        <item quantity="other">%1$s পৃষ্ঠা</item>
+    </plurals>
+    <plurals name="minutes_count">
+        <item quantity="one">%1$s মিনিট</item>
+        <item quantity="other">%1$s মিনিট</item>
+    </plurals>
+    <string name="of_count">%2$s-এর মধ্যে %1$s</string>
+    <string name="trend_by">গত সপ্তাহের তুলনায় %1$s</string>
+    <string name="trend_up">গত সপ্তাহের চেয়ে %1$s বেশি</string>
+    <string name="trend_down">গত সপ্তাহের চেয়ে %1$s কম</string>
+    <string name="trend_same">গত সপ্তাহের মতোই</string>
+    <string name="trend_new">গত সপ্তাহের চেয়ে বেশি</string>
+    <plurals name="pages_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">পৃষ্ঠা</item>
+        <item quantity="other">পৃষ্ঠা</item>
+    </plurals>
+    <string name="sec_reading">পড়া</string>
+    <string name="sec_khatma">খতম</string>
+    <string name="sec_listening">শোনা</string>
+    <string name="stats_page_times">আজ পড়া প্রতিটি পৃষ্ঠায় সময়</string>
+    <string name="chart_today">আজ</string>
+    <string name="stats_read_month">এই মাসে পড়ার সময়</string>
+    <string name="cal_hijri">হিজরি</string>
+    <string name="cal_greg">খ্রিস্টীয়</string>
+    <string name="stats_page_times_open">প্রতিটি পৃষ্ঠায় সময়</string>
+    <string name="time_and">%1$s %2$s</string>
+    <string name="stats_per_hour_note">কয়েক পৃষ্ঠা পড়ার পর দেখা যাবে</string>
+    <string name="pt_sort">ক্রম</string>
+    <string name="pt_by_page">পৃষ্ঠা অনুযায়ী</string>
+    <string name="pt_by_time">সবচেয়ে ধীর আগে</string>
+    <string name="pt_fastest">সবচেয়ে দ্রুত পৃষ্ঠা</string>
+    <string name="pt_slowest">সবচেয়ে ধীর পৃষ্ঠা</string>
+    <plurals name="hours_count">
+        <item quantity="one">%1$s ঘণ্টা</item>
+        <item quantity="other">%1$s ঘণ্টা</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="one">%1$s সেকেন্ড</item>
+        <item quantity="other">%1$s সেকেন্ড</item>
+    </plurals>
+    <string name="page_in_surah">%1$s, %2$s</string>
+    <string name="stats_khatma_none">এই খতম এখনো শুরু হয়নি</string>
+    <string name="about">প্রায় %1$s</string>
+    <string name="and_half">সাড়ে %1$s</string>
+    <plurals name="juz_count">
+        <item quantity="one">%1$s পারা</item>
+        <item quantity="other">%1$s পারা</item>
+    </plurals>
+    <string name="goal_custom_hint">সংখ্যা</string>
+    <string name="goal_keep">লক্ষ্য সংরক্ষণ</string>
+    <string name="goal_title">লক্ষ্য</string>
+    <string name="goal_none_today">আজকের জন্য কোনো লক্ষ্য নেই</string>
+    <string name="goal_every_day">প্রতিদিন</string>
+    <string name="goal_plan">%2$s %1$s</string>
+    <string name="goal_plan_days">%2$s %1$s</string>
+    <string name="goal_with_kahf">%1$s, শুক্রবারে সূরা আল-কাহফসহ</string>
+    <string name="list_join">", "</string>
+    <string name="goal_add_kahf">শুক্রবারে সূরা আল-কাহফসহ</string>
+    <string-array name="weekdays">
+        <item>রবিবার</item>
+        <item>সোমবার</item>
+        <item>মঙ্গলবার</item>
+        <item>বুধবার</item>
+        <item>বৃহস্পতিবার</item>
+        <item>শুক্রবার</item>
+        <item>শনিবার</item>
+    </string-array>
+    <string name="and_join">" ও "</string>
+    <string name="under_quarter">হিযবের এক-চতুর্থাংশের কম</string>
+    <string-array name="hizb_parts">
+        <item>হিযবের এক-চতুর্থাংশ</item>
+        <item>অর্ধেক হিযব</item>
+        <item>হিযবের তিন-চতুর্থাংশ</item>
+        <item>এক হিযব</item>
+        <item>সোয়া এক হিযব</item>
+        <item>দেড় হিযব</item>
+        <item>পৌনে দুই হিযব</item>
+    </string-array>
+    <string name="goal_change">পরিবর্তন</string>
+    <string name="khatma_daily">%2$s-এর মধ্যে শেষ করতে দৈনিক %1$s</string>
+    <string name="goal_khatma_by">%1$s-এর মধ্যে খতম</string>
+
+    <string name="hifz_add">হিফজের লক্ষ্য ঠিক করুন</string>
+    <string name="hifz_goal_title">হিফজের লক্ষ্য</string>
+    <string name="hifz_stop">হিফজের লক্ষ্য সরান</string>
+    <string name="hifz_mine">হিফজের রেকর্ড</string>
+    <string name="hifz_mine_empty">মুখস্থ সূরা ও পৃষ্ঠা যোগ করুন</string>
+    <string name="hifz_keep">সম্পন্ন</string>
+    <string name="hifz_pages_ask">মুখস্থ পৃষ্ঠাগুলো বেছে নিন</string>
+    <string name="pages_all">সব বাছুন</string>
+    <string name="pages_none">সব মুছুন</string>
+    <string name="hifz_mine_add">যোগ করুন</string>
+    <string name="sec_hifz">হিফজ</string>
+    <string name="khatma_goal">শেষের তারিখ</string>
+    <string name="khatma_expected">সম্ভাব্য সমাপ্তি</string>
+    <string name="khatma_per_day">দৈনিক %1$s</string>
+    <string name="khatma_by_pace">সাম্প্রতিক গতি অনুযায়ী; তারিখ ঠিক করতে ট্যাপ করুন</string>
+    <string name="hifz_full">সম্পূর্ণ মুখস্থ</string>
+    <string name="hifz_part">আংশিক মুখস্থ</string>
+    <string name="hifz_full_said">সূরা %1$s সম্পূর্ণ মুখস্থ</string>
+    <string name="hifz_part_said">সূরা %1$s-এর মুখস্থ পৃষ্ঠাগুলো বেছে নিন</string>
+    <plurals name="khatmas_before">
+        <item quantity="one">এর আগে %1$sটি খতম সম্পন্ন</item>
+        <item quantity="other">এর আগে %1$sটি খতম সম্পন্ন</item>
+    </plurals>
+    <string name="goal_over">লক্ষ্য পূর্ণ, এবং আরও %1$s</string>
+    <string name="goal_left">%1$s বাকি</string>
+    <string name="hifz_none_today">আজ এখনো কিছু মুখস্থ হয়নি</string>
+    <string name="paper_read">আজকের লক্ষ্য পূর্ণ হয়েছে</string>
+    <string name="ring_today">আজ</string>
+    <string name="ring_week">এই সপ্তাহ</string>
+    <string name="ring_month">এই মাস</string>
+    <string name="ring_of">%1$s-এর মধ্যে</string>
+    <string name="set_calendar">ক্যালেন্ডার</string>
+    <string name="about_privacy">গোপনীয়তা</string>
+    <string name="stats_pages_month">এই মাসের পৃষ্ঠা</string>
+    <string name="stats_last_days">পৃষ্ঠা, গত %1$s দিন</string>
+    <string name="chart_total">মোট</string>
+    <string name="ring_known">মুখস্থ</string>
+    <string name="ring_whole">সম্পূর্ণ সূরা</string>
+    <string name="stats_today">আজকের পড়া</string>
+    <string-array name="weekdays_short">
+        <item>রবি</item>
+        <item>সোম</item>
+        <item>মঙ্গল</item>
+        <item>বুধ</item>
+        <item>বৃহঃ</item>
+        <item>শুক্র</item>
+        <item>শনি</item>
+    </string-array>
+    <string name="chart_read">পড়া পৃষ্ঠা</string>
+    <string name="day_done_by_hand">হাতে সম্পন্ন চিহ্নিত লক্ষ্যসহ</string>
+    <string name="chart_goal_word">লক্ষ্য</string>
+    <string name="chart_goal_of">লক্ষ্য %1$s</string>
+    <string name="ring_days_met">লক্ষ্য পূরণের দিন</string>
+    <string name="ring_pages_learned">মুখস্থ পৃষ্ঠা</string>
+    <string name="ring_of_quran">কুরআনের মধ্যে</string>
+    <string name="stats_speed_today">পড়ার গতি</string>
+    <string name="speed_per_page">প্রতি পৃষ্ঠায় %1$s</string>
+    <string name="speed_per_hour">ঘণ্টায় %1$s, অর্থাৎ %2$s</string>
+    <string name="khatma_read_left">%1$s পড়া হয়েছে, %2$s বাকি</string>
+    <string name="goal_ready">প্রস্তুত লক্ষ্য</string>
+    <string name="goal_own">অথবা নিজের লক্ষ্য</string>
+    <string name="kind_pages">পৃষ্ঠা</string>
+    <string name="kind_juz">পারা</string>
+    <string name="kind_surah">সূরা</string>
+    <string name="kind_khatma">খতম</string>
+    <string name="goal_amount_pages">পৃষ্ঠা</string>
+    <string name="goal_amount_juz">পারা</string>
+    <string name="goal_amount_surah">সূরা</string>
+    <string name="goal_amount_days">কত দিনে শেষ</string>
+    <string name="goal_on_days">কোন কোন দিন</string>
+    <string name="goal_pick_day">অন্তত একটি দিন বেছে নিন</string>
+    <string name="step_less">কম</string>
+    <string name="step_more">বেশি</string>
+    <string name="no_recent_pages">আজ এখনো কোনো পৃষ্ঠা পড়া হয়নি</string>
+    <string name="heard_each">শোনা, সূরা অনুযায়ী</string>
+    <string name="dl_about">ডাউনলোড করলে তিলাওয়াত অ্যাপে থাকে, ইন্টারনেট ছাড়াই শোনা যায়। ডাউনলোডের পর সূরাটি শেয়ার করা যায় বা এর কপি ফোনের Download/Quran ফোল্ডারে সংরক্ষণ করা যায়।</string>
+    <string name="dl_get_first">আগে সূরাটি ডাউনলোড করুন</string>
+    <string name="dl_saved_short">সংরক্ষিত</string>
+    <string name="hizb_quarter_at">%1$s, পৃষ্ঠা %2$s</string>
+    <string name="quarter_0">হিযবের শুরু</string>
+    <string name="quarter_1">হিযবের এক-চতুর্থাংশ</string>
+    <string name="quarter_2">হিযবের অর্ধেক</string>
+    <string name="quarter_3">হিযবের তিন-চতুর্থাংশ</string>
+    <string name="pages_range">পৃষ্ঠা %1$s–%2$s</string>
+    <string name="words_title">আলাদা শব্দ</string>
+    <string name="words_about">প্রতিটি শব্দের রেকর্ডিং ডাউনলোড করুন, যাতে «শব্দ» দিয়ে ইন্টারনেট ছাড়াই যেকোনো শব্দ আলাদাভাবে শোনা যায়।</string>
+    <string name="words_get">সব শব্দ ডাউনলোড করুন</string>
+    <string name="words_resume">ডাউনলোড চালিয়ে যান</string>
+    <string name="words_remove">ফোন থেকে শব্দ সরান</string>
+    <string name="words_remove_ask">শব্দের রেকর্ডিং (%1$s) সরাবেন? চালানোর সময় শব্দটি আবার আনা হবে।</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="marks_clear">সব সংরক্ষিত পৃষ্ঠা সরান</string>
+    <string name="marks_clear_ask">%1$sটি সংরক্ষিত পৃষ্ঠা সরাবেন?</string>
+    <string name="remove_short">সরান</string>
+    <string name="hifz_known_surahs">মুখস্থ সূরা</string>
+    <string name="volume_off">ভলিউম একেবারে কম; শুনতে ভলিউম বাড়ান</string>
+    <string name="choose_language">ভাষা · اللغة</string>
+    <string name="language_continue">চালিয়ে যান · متابعة</string>
+    <string name="set_look">চেহারা</string>
+    <string name="look_classic">ক্লাসিক</string>
+    <string name="look_emerald">পান্না</string>
+    <string name="set_advanced">উন্নত বিকল্প</string>
+    <string name="set_page_frame">পৃষ্ঠার সীমানা</string>
+    <string name="video_title">তিলাওয়াতের ভিডিও তৈরি করুন</string>
+    <string name="video_surah">সূরা</string>
+    <string name="video_from">আয়াত থেকে</string>
+    <string name="video_to">আয়াত পর্যন্ত</string>
+    <string name="video_style">দেখান</string>
+    <string name="video_word">শব্দ</string>
+    <string name="video_line">লাইন ধরে</string>
+    <string name="video_page">পূর্ণ পৃষ্ঠা</string>
+    <string name="video_make">ভিডিও তৈরি করুন</string>
+    <string name="video_making">তৈরি হচ্ছে… %1$s%%</string>
+    <string name="video_failed">ভিডিও তৈরি করা যায়নি। ইন্টারনেট সংযোগ দেখুন, অথবা আগে সূরাটি ডাউনলোড করুন।</string>
+    <string name="video_share">শেয়ার</string>
+    <string name="video_saved">ভিডিওটি ফোনের Movies/⁠Quran-এ সংরক্ষিত হয়েছে</string>
+    <string name="video_colors">রং</string>
+    <string name="look_reader">মুসহাফের মতো</string>
+    <string name="look_light">হালকা</string>
+    <string name="look_dark">গাঢ়</string>
+    <string name="look_green">সবুজ</string>
+    <string name="video_paper">পটভূমি</string>
+    <string name="video_ink">লেখা</string>
+    <string name="video_lit">পঠিত শব্দ</string>
+    <string name="video_preview">প্রিভিউ</string>
+    <string name="video_shape">আকার</string>
+    <string name="shape_tall">খাড়া</string>
+    <string name="shape_square">বর্গাকার</string>
+    <string name="shape_wide">চওড়া</string>
+    <string name="shape_post">পোস্ট</string>
+    <string name="video_saving">ভিডিও ফোনে সংরক্ষণ হচ্ছে…</string>
+    <string name="shape_strip">এক লাইন</string>
+    <string name="video_highlight">পঠিত শব্দ রঙিন করুন</string>
+    <string name="video_phonetics">শব্দের উপরে উচ্চারণ দেখান</string>
+    <string name="goal_surahs_today">আজ পড়া লক্ষ্যের সূরা</string>
+    <string name="surah_done">সম্পন্ন</string>
+    <string name="goal_met">সম্পন্ন</string>
+    <string name="surah_search_hint">সূরার নাম বা নম্বর, অথবা আয়াতের শব্দ</string>
+    <plurals name="ayahs_count">
+        <item quantity="one">%1$s আয়াত</item>
+        <item quantity="other">%1$s আয়াত</item>
+    </plurals>
+    <string name="video_words">একবারে শব্দ</string>
+    <string name="shape_custom">নিজস্ব</string>
+    <string name="shape_wide_ask">পিক্সেলে প্রস্থ</string>
+    <string name="shape_tall_ask">পিক্সেলে উচ্চতা</string>
+    <string name="pt_by_quick">সবচেয়ে দ্রুত আগে</string>
+    <string name="day_other_whole">সম্পন্ন অন্যান্য সূরা</string>
+    <string name="places_tab_today">আজকের পৃষ্ঠা</string>
+    <string name="places_tab_places">শেষ স্থান</string>
+    <string name="tajweed_legend">তাজবীদের রং</string>
+    <string name="tajweed_necessary">মাদ্দে লাযিম (৬ হরকত)</string>
+    <string name="tajweed_obligatory">মাদ্দে মুত্তাসিল (৪ বা ৫ হরকত)</string>
+    <string name="tajweed_permissible">মাদ্দে মুনফাসিল (২ / ৪ / ৬ হরকত)</string>
+    <string name="tajweed_natural">২ হরকতের মাদ্দ</string>
+    <string name="tajweed_ghunnah">গুন্নাহ / ইখফা</string>
+    <string name="tajweed_qalqalah">কলকলা</string>
+    <string name="tajweed_heavy">ভারী উচ্চারণ (তাফখীম)</string>
+    <string name="tajweed_silent">অনুচ্চারিত অক্ষর</string>
+    <string name="set_tajweed_legend">তাজবীদের রং</string>
+    <string name="tajweed_word_plain">এই শব্দে কোনো রঙিন নিয়ম নেই; স্বাভাবিকভাবে পড়া হয়।</string>
+
+    <string name="label_meaning">অর্থ</string>
+    <string name="meaning_name">অনুবাদ ও তাফসীর</string>
+    <string name="meaning_translation">অনুবাদ</string>
+    <string name="meaning_tafsir">তাফসীর</string>
+    <string name="meaning_of_translation">আয়াত %1$s-এর অনুবাদ</string>
+    <string name="meaning_of_tafsir">আয়াত %1$s-এর তাফসীর</string>
+    <string name="meaning_unreached">লোড করা যায়নি। সংযোগ দেখুন।</string>
+    <string name="meaning_source">উৎস: %1$s</string>
+    <string name="meaning_muyassar">আল-মুয়াস্সার · বাদশাহ ফাহাদ কমপ্লেক্স (আরবি)</string>
+    <string name="meaning_complex">বাদশাহ ফাহাদ কমপ্লেক্স</string>
+    <string name="source_quranenc">QuranEnc, পবিত্র কুরআনের বিশ্বকোষ</string>
+    <string name="source_tanzil">Tanzil</string>
+    <string name="translation_pick">ভাষা ও অনুবাদক</string>
+    <string name="set_word_tip">শব্দের উপরে উচ্চারণ ও অর্থ</string>
+    <string name="word_tip_on">দেখানো</string>
+    <string name="word_tip_off">লুকানো</string>
+    <string name="translation_search_hint">ভাষা বা অনুবাদক খুঁজুন</string>
+</resources>

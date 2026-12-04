@@ -109,6 +109,37 @@ def transformed(polys, scale, dx, dy):
     return [[(x * scale + dx, y * scale + dy) for x, y in p] for p in polys]
 
 
+def bounds(polys):
+    xs = [x for p in polys for x, _ in p]
+    ys = [y for p in polys for _, y in p]
+    return min(xs), max(xs), min(ys), max(ys)
+
+
+def word_lines(polys):
+    """The icon stacks the two words; marks overlap the lines, so split at the widest gap between contour centres."""
+    def centre(p):
+        return sum(y for _, y in p) / len(p)
+    cs = sorted(centre(p) for p in polys)
+    gap, cut = max((b - a, (a + b) / 2) for a, b in zip(cs, cs[1:]))
+    return [p for p in polys if centre(p) < cut], [p for p in polys if centre(p) >= cut]
+
+
+def side_by_side(first, second, width, height, max_w, max_h, gap_ratio=0.35):
+    """Right to left: the first word on the right, the second on its left, centred together."""
+    b1, b2 = bounds(first), bounds(second)
+    h = max(b1[3] - b1[2], b2[3] - b2[2])
+    w1, w2 = b1[1] - b1[0], b2[1] - b2[0]
+    gap = h * gap_ratio
+    scale = min(max_h / h, max_w / (w1 + w2 + gap))
+    total = (w1 + w2 + gap) * scale
+    left = (width - total) / 2
+    cy = height / 2
+    placed = transformed(second, scale, left - b2[0] * scale, cy - (b2[2] + b2[3]) / 2 * scale)
+    right = left + (w2 + gap) * scale
+    placed += transformed(first, scale, right - b1[0] * scale, cy - (b1[2] + b1[3]) / 2 * scale)
+    return placed
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     polys = glyph_paths()
@@ -136,18 +167,11 @@ def main():
     draw.text((x, 262), 'Madinah Mushaf · recitation', font=small, fill=(0xD6, 0xE6, 0xF1))
     art.save(os.path.join(OUT, 'feature-graphic-1024x500.png'))
 
-    # Developer page header: the name centred, since phones crop the sides
+    # Developer page header: desktop shows only a thin middle strip and phones crop the sides,
+    # so the two words sit on one line inside the area both keep
     W, H = 4096, 2304
-    scale = 1150 / (maxy - miny)
-    words_w = (maxx - minx) * scale
-    left = (W - words_w) / 2
-    top = 330
-    header = paint(W, H, transformed(polys, scale, left - minx * scale, top - miny * scale))
-    draw = ImageDraw.Draw(header)
-    big = ImageFont.truetype(os.path.join(MAIN, 'res', 'font', 'cairo.ttf'), 150)
-    line = 'Read Quran Today'
-    width = draw.textlength(line, font=big)
-    draw.text(((W - width) / 2, top + 1150 + 130), line, font=big, fill=(0xD6, 0xE6, 0xF1))
+    first, second = word_lines(polys)
+    header = paint(W, H, side_by_side(first, second, W, H, max_w=2000, max_h=520))
     header.save(os.path.join(OUT, 'developer-header-4096x2304.png'), optimize=True)
     print('wrote', os.listdir(OUT))
 

@@ -78,11 +78,6 @@
             android:name=".stats.MemorizedActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
-        <!-- Ayahs to copy or share as text, a picture or a video: a step further into settings or an ayah's meaning. -->
-        <activity
-            android:name=".share.ShareActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Quran.Index" />
         <activity
             android:name=".video.VideoActivity"
             android:exported="false"

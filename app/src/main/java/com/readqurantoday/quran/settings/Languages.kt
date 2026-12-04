@@ -2,6 +2,7 @@ package com.readqurantoday.quran.settings
 
 import android.app.Activity
 import com.readqurantoday.quran.R
+import com.readqurantoday.quran.data.loadWordTips
 import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.sheet
 
@@ -37,7 +38,14 @@ fun Activity.pickLanguage(done: () -> Unit = {}) {
     val now = Settings.readerLanguage(this)
     val choices = LANGUAGES.map { Choice(it.native, if (it.english == it.native) "" else it.english, it.tag == now) }
     sheet(getString(R.string.choose_language), choices) { i ->
-        Settings.setReaderLanguage(this, LANGUAGES[i].tag)
+        readIn(LANGUAGES[i].tag)
         done()
     }
+}
+
+/** Takes [tag] as the language to read in, and loads the word readings in its script when they are shown. */
+fun Activity.readIn(tag: String) {
+    Settings.setReaderLanguage(this, tag)
+    val app = applicationContext
+    if (Settings.translit(app)) Thread { loadWordTips(app) }.start()
 }

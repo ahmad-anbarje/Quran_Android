@@ -27,17 +27,23 @@ Native Kotlin and Android Views, no web view. The pages are drawn from the musha
 - Light and dark, or follow the phone.
 - Page colour, text colour, and the colour of the ayah and page numbers.
 - Text weight for the words, the numbers and the highlight.
-- Arabic and English interface.
+- The interface in fourteen languages, chosen at first start: Arabic, English, Urdu, Indonesian, Bengali, Turkish, French, Persian, Hindi, Malay, Spanish, Russian, German and Chinese.
+- Over the recited word, how it sounds and what it means: in Devanagari for Hindi readers, in Latin letters for everyone else.
 
 **Offline**
 - The whole mushaf is inside the app: no download on first open, and no network to read.
+- The translations of the app's fourteen languages (31 of them), the word meanings and the Tafsir al-Muyassar are inside it too; only recitations not yet downloaded, and translations in other languages, need a connection.
 - Recitations stream, or download for listening offline, and can be copied to the phone's Download folder to play anywhere.
 
 ## Built from
 
+The Quran data the app ships (mushaf layout and fonts, text, translations, meanings, word readings, timings, recitations) is made in [Quran_Data](../Quran_Data), kept once for the website and both apps, and copied in by `python ../Quran_Data/tools/sync.py android`. Never edit those copies here; `sync.py --check android` lists any that drifted.
+
 - **Text and glyph layout**: the KFGQPC Madinah Mushaf fonts, one per page, laid out line by line and fitted to the sheet.
 - **Ayah text and search**: the Tanzil Quran text (CC BY 3.0), used unmodified.
+- **Translations, word meanings and tafsir**: QuranEnc and Tanzil, credited under each text. Those of the app's languages ship in `assets/site/`; the rest are fetched from the website.
 - **Audio**: recitations served from the project's own CDN, with word timings per reciter.
+- **Word readings**: in Latin letters from Quran.com (`assets/data/translit.txt`); in Devanagari made from the pointed Tanzil text by fixed reading rules (`assets/data/translit-hi.txt`). The Devanagari was checked word by word against the Latin set's letters and against hand-written Hindi ayah readings; a Hindi reader who knows tajweed has not yet reviewed it.
 - **Libraries**: AndroidX, Media3 (ExoPlayer) for playback, and a colour picker. No analytics, no ads, no accounts.
 
 ## Recitation data

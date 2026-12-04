@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A language tile on the first start: outlined, and filled with the accent once chosen -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/accent_soft">
+    <item>
+        <selector>
+            <item android:state_selected="true" android:drawable="@drawable/choice_on" />
+            <item android:drawable="@drawable/choice_off" />
+        </selector>
+    </item>
+</ripple>

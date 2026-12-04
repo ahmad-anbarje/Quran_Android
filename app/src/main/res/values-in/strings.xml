@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian UI; the mushaf pages themselves are never translated -->
+<resources>
+    <string name="app_name">Al-Qur\'an yang Agung</string>
+    <string name="surah_named">Surah %1$s</string>
+    <string name="head_juz">Juz %1$s</string>
+    <string name="head_page">Halaman %1$s</string>
+    <string name="head_hizb">Hizb %1$s</string>
+    <string name="head_hizb_quarter">¼ Hizb %1$s</string>
+    <string name="head_hizb_half">½ Hizb %1$s</string>
+    <string name="head_hizb_three">¾ Hizb %1$s</string>
+    <string name="resume">Lanjutkan membaca</string>
+    <string name="resume_reciter">Ikuti qari</string>
+    <string name="to_menu">Menu</string>
+
+    <string name="search_jump">Buka</string>
+    <string name="search_surahs">Surah</string>
+    <string name="search_ayahs">Ayat</string>
+    <string name="search_none">Tidak ada hasil</string>
+    <string name="search_page">Halaman %1$s</string>
+    <string name="search_page_in">Surah %1$s</string>
+    <string name="search_ayah_ref">%1$s · ayat %2$s</string>
+
+    <string name="juz_range">Juz %1$s–%2$s</string>
+
+    <string name="tab_index">Daftar</string>
+    <string name="tab_search">Cari</string>
+    <string name="search_clear">Hapus pencarian</string>
+    <string name="search_empty">Cari dengan nama surah, nomor halaman, atau kata dari ayat</string>
+    <string name="list_surahs">Surah</string>
+    <string name="list_hizb">Hizb</string>
+    <string name="list_pages">Halaman</string>
+    <string name="tab_juz">Juz</string>
+    <string name="tab_marks">Penanda</string>
+    <string name="tab_settings">Pengaturan</string>
+    <string name="search_hint">Surah, halaman, atau ayat…</string>
+
+    <string name="reciter">Qari</string>
+    <string name="play">Putar</string>
+    <string name="stop">Berhenti</string>
+    <string name="loading">Memuat…</string>
+    <string name="repeat">Ulangi</string>
+    <string name="close">Tutup</string>
+    <string name="previous_ayah">Ayat sebelumnya</string>
+    <string name="next_ayah">Ayat berikutnya</string>
+    <string name="repeat_off">Tanpa pengulangan</string>
+    <string name="repeat_ayah">Ulangi ayat</string>
+    <string name="repeat_page">Ulangi halaman</string>
+    <string name="repeat_surah">Ulangi surah</string>
+    <string name="no_timing">Qari ini tidak memiliki penanda waktu untuk surah ini</string>
+
+    <string name="set_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="marks_col_saved">Penanda</string>
+    <string name="no_marks">Tidak ada halaman tersimpan</string>
+    <string name="no_recent">Belum ada yang dibaca</string>
+    <string name="ago_now">Baru saja</string>
+    <plurals name="ago_minutes">
+        <item quantity="other">%1$s menit lalu</item>
+    </plurals>
+    <plurals name="ago_hours">
+        <item quantity="other">%1$s jam lalu</item>
+    </plurals>
+    <plurals name="ago_days">
+        <item quantity="other">%1$s hari lalu</item>
+    </plurals>
+    <string name="place_progress">Halaman %1$s dari %2$s dalam surah</string>
+    <string name="remove_mark">Hapus dari simpanan</string>
+    <string name="mark_short">Simpan</string>
+    <string name="set_language">Bahasa</string>
+    <string name="set_ayah_color">Warna nomor ayat dan halaman</string>
+    <string name="set_highlight_color">Warna kata yang disorot</string>
+    <string name="reset">Atur ulang</string>
+    <string name="set_preview">Pratinjau</string>
+    <string name="set_group_general">Umum</string>
+    <string name="set_group_reading">Gaya baca</string>
+    <string name="set_group_word">Kata yang disorot</string>
+    <string name="set_group_ayah">Nomor</string>
+    <string name="set_group_page">Halaman</string>
+    <string name="set_paper_color">Warna halaman</string>
+    <string name="set_ink_color">Warna teks</string>
+    <string name="set_ink_weight">Ketebalan teks</string>
+    <string name="set_lit_weight">Ketebalan sorotan</string>
+    <string name="set_ayah_weight">Ketebalan nomor ayat</string>
+    <string name="set_label_weight">Ketebalan juz, hizb, dan halaman</string>
+    <string name="weight_regular">Biasa</string>
+    <string name="weight_light">Tipis</string>
+    <string name="weight_medium">Sedang</string>
+    <string name="weight_bold">Tebal</string>
+    <string name="reset_all">Kembalikan bawaan</string>
+    <string name="reset_all_ask">Kembalikan gaya baca tema %1$s ke bawaan?</string>
+    <string name="reset_all_do">Ya, atur ulang</string>
+    <string name="done">Selesai</string>
+    <string name="cancel">Batal</string>
+    <string name="color_in_use">Dipakai di tema ini</string>
+    <string name="color_hex">Kode warna</string>
+    <string name="set_downloads">Unduhan</string>
+    <string name="set_page_motion">Gerak halaman</string>
+    <string name="motion_turn">Balik</string>
+    <string name="motion_slide">Geser</string>
+    <string name="dl_group_space">Ruang</string>
+    <string name="dl_group_actions">Tindakan</string>
+    <string name="dl_kept">Terunduh</string>
+    <string name="dl_kept_value">%1$s dari %2$s · %3$s</string>
+    <string name="dl_kept_none">Belum ada yang diunduh</string>
+    <string name="dl_whole">Seluruh Al-Qur\'an</string>
+    <string name="dl_counting">%1$s+ …</string>
+    <string name="dl_get_all">Unduh semua</string>
+    <string name="dl_stop_all">Hentikan unduhan</string>
+    <string name="dl_save_all">Simpan semua ke ponsel</string>
+    <string name="dl_delete_all">Hapus unduhan</string>
+    <string name="dl_delete_all_ask">Hapus %1$s surah (%2$s) dari aplikasi? Salinan yang tersimpan di ponsel tetap ada.</string>
+    <string name="dl_delete_do">Hapus</string>
+    <string name="dl_size_unknown">…</string>
+    <string name="dl_waiting">Menunggu</string>
+    <string name="dl_progress">%1$s%% · %2$s</string>
+    <string name="dl_get_one">Unduh</string>
+    <string name="dl_stop_one">Berhenti</string>
+    <string name="dl_saved_one">Disimpan ke Download/⁠Quran di ponsel</string>
+    <string name="dl_saved_all">%1$s surah disimpan ke Download/⁠Quran di ponsel</string>
+    <string name="dl_save_done">Semua surah yang diunduh sudah tersimpan di ponsel</string>
+    <string name="dl_done_short">Terunduh</string>
+    <string name="dl_save_short">Ke ponsel</string>
+    <string name="dl_share">Bagikan</string>
+    <string name="dl_share_all">Bagikan semua unduhan</string>
+    <string name="dl_open_folder">Buka folder di ponsel</string>
+    <string name="dl_kept_saved">Tersimpan di ponsel · %1$s</string>
+    <string name="dl_folder_failed">Folder tidak dapat dibuka; buka pengelola file, lalu Download, lalu Quran</string>
+    <string name="dl_save_failed">Tidak dapat menyimpan ke ponsel</string>
+    <string name="dl_save_denied">Izin penyimpanan diperlukan untuk menyimpan ke ponsel</string>
+    <string name="label_tajweed">Tajwid</string>
+    <string name="label_repeat">Ulangi</string>
+    <string name="label_word">Kata</string>
+    <string name="word_play_name">Putar kata ini saja</string>
+    <string name="word_unheard">Kata ini tidak dapat diputar. Periksa koneksi internet</string>
+    <string name="word_missing">Kata ini tidak memiliki rekaman tersendiri</string>
+    <string name="recite_unheard">Bacaan tidak dapat diputar. Periksa koneksi internet, atau unduh surah untuk mendengarkan tanpa internet.</string>
+    <string name="speed_name">Kecepatan bacaan</string>
+    <string name="speed_slow">0.75×</string>
+    <string name="speed_normal">1×</string>
+    <string name="speed_fast">1.25×</string>
+    <string name="set_group_help">Bantuan</string>
+    <string name="set_report">Laporkan masalah atau beri saran</string>
+    <string name="report_subject">Masalah di %1$s</string>
+    <string name="report_details">\n\nJelaskan masalahnya di atas, dan lampirkan tangkapan layar jika memungkinkan.\n\n---\nVersi aplikasi: %1$s\nAndroid: %2$s (SDK %3$d)\nPonsel: %4$s\nBahasa: %5$s</string>
+    <string name="report_no_mail">Tidak ada aplikasi email di ponsel ini</string>
+    <string name="fb_kind">Jenis</string>
+    <string name="fb_kind_bug">Masalah</string>
+    <string name="fb_kind_suggestion">Saran</string>
+    <string name="fb_kind_feature">Permintaan fitur baru</string>
+    <string name="fb_kind_other">Lainnya</string>
+    <string name="fb_severity">Seberapa besar pengaruhnya? (opsional)</string>
+    <string name="fb_severity_none">Tidak yakin</string>
+    <string name="fb_severity_low">Rendah</string>
+    <string name="fb_severity_medium">Sedang</string>
+    <string name="fb_severity_high">Tinggi</string>
+    <string name="fb_message">Pesan</string>
+    <string name="fb_message_hint">Jelaskan apa yang terjadi, atau sebuah saran…</string>
+    <string name="fb_email">Email untuk balasan (opsional)</string>
+    <string name="fb_email_hint">name@example.com</string>
+    <string name="fb_details_note">Dikirim bersama pesan: versi aplikasi, versi Android, model ponsel, bahasa, tema, gerak halaman, qari, orientasi layar, dan halaman terakhir yang dibaca.</string>
+    <string name="fb_send">Kirim</string>
+    <string name="fb_by_email">Kirim lewat email saja</string>
+    <string name="fb_too_short">Mohon tulis sedikit lebih banyak</string>
+    <string name="fb_bad_email">Alamat email itu tidak valid</string>
+    <string name="fb_thanks">Terima kasih, pesan telah terkirim</string>
+    <string name="fb_too_many">Terlalu banyak pesan terkirim, coba lagi nanti</string>
+    <string name="fb_failed">Tidak dapat mengirim sekarang. Kirim lewat email?</string>
+    <string name="set_about">Tentang</string>
+    <string name="about_text">Al-Qur\'an sebagaimana tertulis dalam Mushaf Madinah (edisi kedua) dari Kompleks Percetakan Al-Qur\'an Raja Fahd, dengan bacaan yang mengikuti kata demi kata.\n\nGratis dan sumber terbuka.</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_links">Tautan</string>
+    <string name="about_source">Kode sumber di GitHub</string>
+    <string name="about_docker">Image Docker</string>
+    <string name="set_website">Situs web</string>
+    <string name="set_privacy">Kebijakan privasi</string>
+    <string name="set_credits">Sumber dan lisensi</string>
+    <string name="credits_text">Teks Al-Qur\'an untuk pencarian, penyalinan, dan berbagi: Tanzil Project, tanzil.net, di bawah Creative Commons Attribution 3.0, tanpa perubahan.\n\nFon halaman mushaf dan nama surah: Kompleks Percetakan Al-Qur\'an Raja Fahd.\n\nAudio bacaan: hak milik para qari dan penerbit rekamannya.\n\nBacaan kata demi kata: Tafsir Center for Quranic Studies, melalui Quran.com.\n\nTransliterasi: Quran.com.\n\nFon Cairo: SIL Open Font License 1.1, dengan angka nol yang diperbesar.\n\nPustaka AndroidX dan Media3 dari Google, serta ColorPicker dari Jared Rummler: Apache License 2.0.</string>
+
+    <string name="tab_achievements">Pencapaian</string>
+    <string name="stats_read_time">Waktu membaca</string>
+    <string name="stats_listen_time">Waktu mendengarkan hari ini</string>
+    <string name="stats_none_today">Belum ada yang dibaca hari ini</string>
+    <string name="stats_goal_reached">Target hari ini tercapai</string>
+    <string name="stats_goal_month">Khatam dalam sekitar sebulan</string>
+    <string name="stats_khatma_read">%1$s dari %2$s</string>
+    <string name="stats_finish_unknown">Baca selama beberapa hari untuk melihat tanggalnya.</string>
+    <string name="stats_new_khatma">Mulai khatam baru</string>
+    <string name="stats_new_khatma_ask">Khatam dimulai dari awal; khatam yang selesai tetap terhitung.</string>
+    <string name="stats_new_khatma_do">Mulai ulang</string>
+    <string name="stats_week">Mendengarkan, %1$s hari terakhir</string>
+    <string name="stats_chart_desc">Halaman yang dibaca setiap hari selama %1$s hari terakhir, paling banyak %2$s dalam sehari</string>
+    <string name="stats_private">Statistik membaca dan hafalan tetap di ponsel dan tidak pernah dikirim ke mana pun. Halaman dihitung terbaca setelah sepuluh detik di layar, atau lima detik untuk dua halaman pembuka yang pendek, Al-Fatihah dan awal Al-Baqarah.</string>
+    <string name="percent">%1$s%%</string>
+    <string name="time_under_minute">Kurang dari satu menit</string>
+    <plurals name="pages_count">
+        <item quantity="other">%1$s halaman</item>
+    </plurals>
+    <plurals name="minutes_count">
+        <item quantity="other">%1$s menit</item>
+    </plurals>
+    <string name="of_count">%1$s dari %2$s</string>
+    <string name="trend_by">%1$s dibanding minggu lalu</string>
+    <string name="trend_up">%1$s lebih banyak dari minggu lalu</string>
+    <string name="trend_down">%1$s lebih sedikit dari minggu lalu</string>
+    <string name="trend_same">Sama dengan minggu lalu</string>
+    <string name="trend_new">Lebih banyak dari minggu lalu</string>
+    <plurals name="pages_unit">
+        <item quantity="other">halaman</item>
+    </plurals>
+    <string name="sec_reading">Membaca</string>
+    <string name="sec_khatma">Khatam</string>
+    <string name="sec_listening">Mendengarkan</string>
+    <string name="stats_page_times">Waktu pada setiap halaman yang dibaca hari ini</string>
+    <string name="chart_today">Hari ini</string>
+    <string name="stats_read_month">Waktu membaca bulan ini</string>
+    <string name="cal_hijri">Hijriah</string>
+    <string name="cal_greg">Masehi</string>
+    <string name="stats_page_times_open">Waktu pada setiap halaman</string>
+    <string name="time_and">%1$s %2$s</string>
+    <string name="stats_per_hour_note">Muncul setelah beberapa halaman dibaca</string>
+    <string name="pt_sort">Urutan</string>
+    <string name="pt_by_page">Menurut halaman</string>
+    <string name="pt_by_time">Paling lambat dulu</string>
+    <string name="pt_fastest">Halaman tercepat</string>
+    <string name="pt_slowest">Halaman paling lambat</string>
+    <plurals name="hours_count">
+        <item quantity="other">%1$s jam</item>
+    </plurals>
+    <plurals name="seconds_count">
+        <item quantity="other">%1$s detik</item>
+    </plurals>
+    <string name="page_in_surah">%1$s, %2$s</string>
+    <string name="stats_khatma_none">Khatam ini belum dimulai</string>
+    <string name="about">sekitar %1$s</string>
+    <string name="and_half">%1$s setengah</string>
+    <plurals name="juz_count">
+        <item quantity="other">%1$s juz</item>
+    </plurals>
+    <string name="goal_custom_hint">Jumlah</string>
+    <string name="goal_keep">Simpan target</string>
+    <string name="goal_title">Target</string>
+    <string name="goal_none_today">Tidak ada target hari ini</string>
+    <string name="goal_every_day">setiap hari</string>
+    <string name="goal_plan">%1$s %2$s</string>
+    <string name="goal_plan_days">%1$s pada %2$s</string>
+    <string name="goal_with_kahf">%1$s, dengan Al-Kahfi pada hari Jumat</string>
+    <string name="list_join">", "</string>
+    <string name="goal_add_kahf">Dengan Al-Kahfi pada hari Jumat</string>
+    <string-array name="weekdays">
+        <item>Minggu</item>
+        <item>Senin</item>
+        <item>Selasa</item>
+        <item>Rabu</item>
+        <item>Kamis</item>
+        <item>Jumat</item>
+        <item>Sabtu</item>
+    </string-array>
+    <string name="and_join">" dan "</string>
+    <string name="under_quarter">kurang dari seperempat hizb</string>
+    <string-array name="hizb_parts">
+        <item>seperempat hizb</item>
+        <item>setengah hizb</item>
+        <item>tiga perempat hizb</item>
+        <item>satu hizb</item>
+        <item>satu seperempat hizb</item>
+        <item>satu setengah hizb</item>
+        <item>satu tiga perempat hizb</item>
+    </string-array>
+    <string name="goal_change">Ubah</string>
+    <string name="khatma_daily">%1$s sehari agar selesai pada %2$s</string>
+    <string name="goal_khatma_by">Khatam pada %1$s</string>
+
+    <string name="hifz_add">Tetapkan target hafalan</string>
+    <string name="hifz_goal_title">Target hafalan</string>
+    <string name="hifz_stop">Hapus target hafalan</string>
+    <string name="hifz_mine">Catatan hafalan</string>
+    <string name="hifz_mine_empty">Tambahkan surah dan halaman yang sudah dihafal</string>
+    <string name="hifz_keep">Selesai</string>
+    <string name="hifz_pages_ask">Pilih halaman yang sudah dihafal</string>
+    <string name="pages_all">Pilih semua</string>
+    <string name="pages_none">Hapus semua</string>
+    <string name="hifz_mine_add">Tambah</string>
+    <string name="sec_hifz">Hafalan</string>
+    <string name="khatma_goal">Selesai pada</string>
+    <string name="khatma_expected">Perkiraan selesai</string>
+    <string name="khatma_per_day">%1$s sehari</string>
+    <string name="khatma_by_pace">Menurut kecepatan terakhir; ketuk untuk menetapkan tanggal</string>
+    <string name="hifz_full">Hafal seluruhnya</string>
+    <string name="hifz_part">Hafal sebagian</string>
+    <string name="hifz_full_said">Surah %1$s hafal seluruhnya</string>
+    <string name="hifz_part_said">Pilih halaman Surah %1$s yang sudah dihafal</string>
+    <plurals name="khatmas_before">
+        <item quantity="other">%1$s khatam selesai sebelum ini</item>
+    </plurals>
+    <string name="goal_over">Target tercapai, dan %1$s lebih</string>
+    <string name="goal_left">%1$s lagi</string>
+    <string name="hifz_none_today">Belum ada hafalan hari ini</string>
+    <string name="paper_read">Target hari ini tercapai</string>
+    <string name="ring_today">Hari ini</string>
+    <string name="ring_week">Minggu ini</string>
+    <string name="ring_month">Bulan ini</string>
+    <string name="ring_of">dari %1$s</string>
+    <string name="set_calendar">Kalender</string>
+    <string name="about_privacy">Privasi</string>
+    <string name="stats_pages_month">Halaman bulan ini</string>
+    <string name="stats_last_days">Halaman, %1$s hari terakhir</string>
+    <string name="chart_total">Total</string>
+    <string name="ring_known">Dihafal</string>
+    <string name="ring_whole">Surah utuh</string>
+    <string name="stats_today">Bacaan hari ini</string>
+    <string-array name="weekdays_short">
+        <item>Min</item>
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
+    </string-array>
+    <string name="chart_read">Halaman dibaca</string>
+    <string name="day_done_by_hand">Termasuk target yang ditandai selesai secara manual</string>
+    <string name="chart_goal_word">Target</string>
+    <string name="chart_goal_of">Target %1$s</string>
+    <string name="ring_days_met">Hari target tercapai</string>
+    <string name="ring_pages_learned">Halaman dihafal</string>
+    <string name="ring_of_quran">dari Al-Qur\'an</string>
+    <string name="stats_speed_today">Kecepatan membaca</string>
+    <string name="speed_per_page">%1$s per halaman</string>
+    <string name="speed_per_hour">%1$s per jam, yaitu %2$s</string>
+    <string name="khatma_read_left">Dibaca %1$s, %2$s lagi</string>
+    <string name="goal_ready">Target siap pakai</string>
+    <string name="goal_own">Atau target sendiri</string>
+    <string name="kind_pages">Halaman</string>
+    <string name="kind_juz">Juz</string>
+    <string name="kind_surah">Surah</string>
+    <string name="kind_khatma">Khatam</string>
+    <string name="goal_amount_pages">Halaman</string>
+    <string name="goal_amount_juz">Juz</string>
+    <string name="goal_amount_surah">Surah</string>
+    <string name="goal_amount_days">Selesai dalam berapa hari</string>
+    <string name="goal_on_days">Pada hari apa</string>
+    <string name="goal_pick_day">Pilih setidaknya satu hari</string>
+    <string name="step_less">Kurangi</string>
+    <string name="step_more">Tambah</string>
+    <string name="no_recent_pages">Belum ada halaman dibaca hari ini</string>
+    <string name="heard_each">Mendengarkan, surah demi surah</string>
+    <string name="dl_about">Mengunduh menyimpan bacaan di aplikasi agar dapat didengarkan tanpa internet. Setelah diunduh, surah dapat dibagikan atau salinannya disimpan ke folder Download/Quran di ponsel.</string>
+    <string name="dl_get_first">Unduh surahnya dulu</string>
+    <string name="dl_saved_short">Tersimpan</string>
+    <string name="hizb_quarter_at">%1$s, halaman %2$s</string>
+    <string name="quarter_0">Awal hizb</string>
+    <string name="quarter_1">Seperempat hizb</string>
+    <string name="quarter_2">Setengah hizb</string>
+    <string name="quarter_3">Tiga perempat hizb</string>
+    <string name="pages_range">Halaman %1$s–%2$s</string>
+    <string name="words_title">Kata per kata</string>
+    <string name="words_about">Unduh rekaman setiap kata, untuk mendengar kata mana pun secara tersendiri dengan Kata, tanpa internet.</string>
+    <string name="words_get">Unduh semua kata</string>
+    <string name="words_resume">Lanjutkan unduhan</string>
+    <string name="words_remove">Hapus kata dari ponsel</string>
+    <string name="words_remove_ask">Hapus rekaman kata (%1$s)? Kata akan diambil lagi saat diputar.</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="marks_clear">Hapus semua halaman tersimpan</string>
+    <string name="marks_clear_ask">Hapus %1$s halaman tersimpan?</string>
+    <string name="remove_short">Hapus</string>
+    <string name="hifz_known_surahs">Surah yang dihafal</string>
+    <string name="volume_off">Volume paling rendah; naikkan untuk mendengarkan</string>
+    <string name="choose_language">Bahasa · اللغة</string>
+    <string name="language_continue">Lanjut · متابعة</string>
+    <string name="set_look">Tampilan</string>
+    <string name="look_classic">Klasik</string>
+    <string name="look_emerald">Zamrud</string>
+    <string name="set_advanced">Opsi lanjutan</string>
+    <string name="set_page_frame">Bingkai halaman</string>
+    <string name="video_title">Buat video bacaan</string>
+    <string name="video_surah">Surah</string>
+    <string name="video_from">Dari ayat</string>
+    <string name="video_to">Sampai ayat</string>
+    <string name="video_style">Tampilkan</string>
+    <string name="video_word">Kata</string>
+    <string name="video_line">Baris demi baris</string>
+    <string name="video_page">Halaman penuh</string>
+    <string name="video_make">Buat video</string>
+    <string name="video_making">Membuat… %1$s%%</string>
+    <string name="video_failed">Video tidak dapat dibuat. Periksa koneksi internet, atau unduh surahnya dulu.</string>
+    <string name="video_share">Bagikan</string>
+    <string name="video_saved">Video disimpan ke Movies/⁠Quran di ponsel</string>
+    <string name="video_colors">Warna</string>
+    <string name="look_reader">Seperti mushaf</string>
+    <string name="look_light">Terang</string>
+    <string name="look_dark">Gelap</string>
+    <string name="look_green">Hijau</string>
+    <string name="video_paper">Latar</string>
+    <string name="video_ink">Teks</string>
+    <string name="video_lit">Kata yang dibaca</string>
+    <string name="video_preview">Pratinjau</string>
+    <string name="video_shape">Bentuk</string>
+    <string name="shape_tall">Tegak</string>
+    <string name="shape_square">Persegi</string>
+    <string name="shape_wide">Lebar</string>
+    <string name="shape_post">Postingan</string>
+    <string name="video_saving">Menyimpan video ke ponsel…</string>
+    <string name="shape_strip">Satu baris</string>
+    <string name="video_highlight">Warnai kata yang dibaca</string>
+    <string name="video_phonetics">Tampilkan pelafalan di atas kata</string>
+    <string name="goal_surahs_today">Surah target yang dibaca hari ini</string>
+    <string name="surah_done">Selesai</string>
+    <string name="goal_met">Selesai</string>
+    <string name="surah_search_hint">Nama atau nomor surah, atau kata dari ayat</string>
+    <plurals name="ayahs_count">
+        <item quantity="other">%1$s ayat</item>
+    </plurals>
+    <string name="video_words">Kata sekaligus</string>
+    <string name="shape_custom">Kustom</string>
+    <string name="shape_wide_ask">Lebar dalam piksel</string>
+    <string name="shape_tall_ask">Tinggi dalam piksel</string>
+    <string name="pt_by_quick">Paling cepat dulu</string>
+    <string name="day_other_whole">Surah lain yang selesai</string>
+    <string name="places_tab_today">Halaman hari ini</string>
+    <string name="places_tab_places">Tempat terakhir</string>
+    <string name="tajweed_legend">Warna tajwid</string>
+    <string name="tajweed_necessary">Mad lazim (6 harakat)</string>
+    <string name="tajweed_obligatory">Mad wajib muttasil (4 atau 5 harakat)</string>
+    <string name="tajweed_permissible">Mad jaiz munfasil (2 / 4 / 6 harakat)</string>
+    <string name="tajweed_natural">Mad 2 harakat</string>
+    <string name="tajweed_ghunnah">Ghunnah / ikhfa</string>
+    <string name="tajweed_qalqalah">Qalqalah</string>
+    <string name="tajweed_heavy">Bunyi tebal (tafkhim)</string>
+    <string name="tajweed_silent">Huruf yang tidak dibaca</string>
+    <string name="set_tajweed_legend">Warna tajwid</string>
+    <string name="tajweed_word_plain">Tidak ada hukum berwarna pada kata ini; dibaca seperti biasa.</string>
+
+    <string name="label_meaning">Makna</string>
+    <string name="meaning_name">Terjemahan dan tafsir</string>
+    <string name="meaning_translation">Terjemahan</string>
+    <string name="meaning_tafsir">Tafsir</string>
+    <string name="meaning_of_translation">Terjemahan ayat %1$s</string>
+    <string name="meaning_of_tafsir">Tafsir ayat %1$s</string>
+    <string name="meaning_unreached">Tidak dapat memuat. Periksa koneksi.</string>
+    <string name="meaning_source">Sumber: %1$s</string>
+    <string name="meaning_muyassar">Al-Muyassar · Kompleks Raja Fahd (Arab)</string>
+    <string name="meaning_complex">Kompleks Raja Fahd</string>
+    <string name="source_quranenc">QuranEnc, Ensiklopedia Al-Qur\'an Al-Karim</string>
+    <string name="source_tanzil">Tanzil</string>
+    <string name="translation_pick">Bahasa dan penerjemah</string>
+    <string name="set_word_tip">Pelafalan dan makna di atas kata</string>
+    <string name="word_tip_on">Tampil</string>
+    <string name="word_tip_off">Tersembunyi</string>
+    <string name="translation_search_hint">Cari bahasa atau penerjemah</string>
+</resources>

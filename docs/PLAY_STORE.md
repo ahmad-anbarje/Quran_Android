@@ -117,7 +117,7 @@ ar:
 
 **Ads:** No ads.
 
-**App access:** All features available without login.
+**App access:** Choose *All or some functionality is restricted*, with: "Everything works without an account. Signing in with Quran ID (Settings → Quran ID) is optional and only syncs saved pages and the last page read; a free account can be made on its sign-in page at quran.com." Give a test account only if Play asks for one.
 
 **Target audience:** 13+ (not designed for children, so the Families policy does not apply). Religious text, suitable for everyone.
 
@@ -127,21 +127,24 @@ ar:
 
 ### Data safety
 
-Data collected: **Yes**. Shared with third parties: **No**. Encrypted in transit: **Yes** (HTTPS). Users can request deletion: **Yes** (by email).
+Data collected: **Yes**. Shared with third parties: **No** (see Quran ID below). Encrypted in transit: **Yes** (HTTPS). Users can request deletion: **Yes** (reports by email; Quran ID data in the reader's Quran.com account).
 
-Only collected when the user sends a report from *Settings → Report an issue*. Sending one is optional; purpose is **App functionality** only:
+Collected in two optional cases only, a report and a Quran ID sign-in; purpose **App functionality**, and **Account management** for Quran ID:
 
 | Data type (Play name) | Collected | Required? | Purpose |
 |---|---|---|---|
 | Personal info → Email address | Yes | Optional | Reply to the report |
 | App activity → Other user-generated content (the message) | Yes | Optional (only if user sends) | App functionality |
 | App info and performance → Diagnostics (app version, device model, Android version, theme, reciter, screen size, last page) | Yes | Optional (only if user sends) | App functionality |
+| Personal info → Name | Yes | Optional (only if user signs in with Quran ID) | Account management |
+| Personal info → User IDs (the Quran ID account identifier) | Yes | Optional (only if user signs in) | Account management |
+| App activity → Other actions (saved pages, last page read) | Yes | Optional (only if user signs in) | App functionality |
 | Device or other IDs | No | | |
 | Location, contacts, files, photos, financial, health | No | | |
 
 The IP address is kept with a report only to block spam and is not used to find location, so declare **No** for location.
 
-Reading position, bookmarks, settings and downloads stay on the device and are not "collected".
+Reading position, bookmarks, settings and downloads stay on the device and are not "collected", unless the reader signs in with Quran ID: then saved pages and the last page go to their own Quran Foundation account. That transfer is started by the reader signing in and is what they ask for, so under Play's user-initiated exemption it is not declared as **sharing**; the name and account ID come back from Quran Foundation to show who is signed in. The privacy policy (readqurantoday.com/privacy) says all of this.
 
 ### Foreground service declaration
 
@@ -153,7 +156,7 @@ Video of the feature (if asked): screen recording showing tapping play in the re
 
 ### Permissions
 
-- `INTERNET` — stream and download recitations, send reports
+- `INTERNET` — stream and download recitations, send reports, and sync with Quran ID when signed in
 - `POST_NOTIFICATIONS` — declared but never asked for: the player's lock-screen and quick-settings controls come from its media session, which needs no permission, and download progress is shown by Android's own downloads
 - `WRITE_EXTERNAL_STORAGE` (maxSdk 28) — save audio to Download on Android 9 and older
 

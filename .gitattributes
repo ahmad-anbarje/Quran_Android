@@ -1,0 +1,9 @@
+# Checked out with LF on every machine, so the data copied from Quran_Data stays byte for byte the same
+* text=auto eol=lf
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.aab binary
+*.jar binary

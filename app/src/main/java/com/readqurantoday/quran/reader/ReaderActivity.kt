@@ -90,6 +90,12 @@ class ReaderActivity : LanguageActivity() {
         if (Recite.wantsToPlay()) rc.follow()
         clock.listening(Recite.isPlaying())
         controls.say()
+        for (i in 0 until pager.childCount) (pager.getChildAt(i) as? MushafPageView)?.let(::closableAsNow)
+    }
+
+    // The close mark would ride over the text word by word; while sounding, the player's stop ends it instead
+    private fun closableAsNow(view: MushafPageView) {
+        view.tipClosable = !Recite.wantsToPlay()
     }
 
     private var chrome = false
@@ -299,7 +305,16 @@ class ReaderActivity : LanguageActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
-            v.setOnClickListener { showChrome(!chrome) }
+            // The close mark on the word's label lets the word go; anywhere else a tap brings or sends the controls
+            v.setOnClickListener { view ->
+                if ((view as MushafPageView).tipCloseAt(lastTouchX, lastTouchY)) {
+                    letGo()
+                    player.visibility = View.GONE
+                    showChrome(false)
+                } else {
+                    showChrome(!chrome)
+                }
+            }
             v.setOnLongClickListener { view ->
                 val page = view as MushafPageView
                 page.wordUnder(lastTouchX, lastTouchY)?.let {
@@ -344,6 +359,7 @@ class ReaderActivity : LanguageActivity() {
     private fun markAsNow(view: MushafPageView) {
         val w = shownWord
         if (w == null) view.light(-1, -1, -1) else view.light(w[0], w[1], w[2])
+        closableAsNow(view)
     }
 
     class Holder(v: View) : RecyclerView.ViewHolder(v)

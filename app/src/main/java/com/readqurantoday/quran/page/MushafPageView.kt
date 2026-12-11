@@ -861,6 +861,12 @@ class MushafPageView @JvmOverloads constructor(
 
     private val tip by lazy { WordTip(context) }
 
+    /** Whether the lit word's label carries its close mark; the reader drops it while a recitation sounds. */
+    var tipClosable = true
+        set(value) {
+            if (field != value) { field = value; invalidate() }
+        }
+
     // The lit word's transliteration, when the reader has it on; drawn last so it sits over the lines
     private fun tipLitWord(canvas: Canvas, top: Float) {
         if (litWord < 0) return
@@ -877,8 +883,20 @@ class MushafPageView @JvmOverloads constructor(
             canvas, said, means,
             left = w[0], top = w[2], right = w[1], bottom = w[3],
             minX = side, maxX = width - side, minY = maxOf(top, scrollTop),
-            ink = paint.color, paper = paperTrial ?: Settings.paperColor(context)
+            ink = paint.color, paper = paperTrial ?: Settings.paperColor(context),
+            closable = !video && tipClosable
         )
+    }
+
+    /** Whether a tap at ([x], [y]) on screen lands on the close mark of the lit word's label. */
+    fun tipCloseAt(x: Float, y: Float): Boolean {
+        if (litWord < 0 || tip.closeBox.isEmpty) return false
+        val cx = toCanvas(x, panX, width.toFloat())
+        val cy = toCanvas(y, panY, height.toFloat()) + scrollTop
+        // A little past the mark's edges, so a fingertip need not be exact
+        val slack = resources.getDimension(R.dimen.tip_close_slack) / zoom
+        val box = tip.closeBox
+        return cx >= box.left - slack && cx <= box.right + slack && cy >= box.top - slack && cy <= box.bottom + slack
     }
 
     /* Renders exactly one line (the first text line) centered vertically — used in settings preview. */

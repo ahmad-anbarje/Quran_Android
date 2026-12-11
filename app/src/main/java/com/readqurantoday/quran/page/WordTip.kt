@@ -8,7 +8,7 @@ import android.graphics.Typeface
 import androidx.core.graphics.ColorUtils
 import com.readqurantoday.quran.R
 
-// A small label over one word of the page: how the lit word sounds, and under a rule what it means
+// A small label over one word of the page: how the lit word sounds, under a rule what it means, and a close mark beside
 class WordTip(context: Context) {
 
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -21,22 +21,35 @@ class WordTip(context: Context) {
     private val rule = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ground = Paint(Paint.ANTI_ALIAS_FLAG)
     private val box = RectF()
+    private val cross = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+    }
 
-    /** Over the word bounded by [left]..[right], [top]..[bottom]; below it when there is no room above. */
+    /** Where the close mark was last drawn, in page coordinates; empty when the label had none. */
+    val closeBox = RectF()
+
+    /** Over the word bounded by [left]..[right], [top]..[bottom]; below it when there is no room above. With [closable], a close mark at its end. */
     fun draw(
         canvas: Canvas, said: String?, means: String?,
         left: Float, top: Float, right: Float, bottom: Float,
         minX: Float, maxX: Float, minY: Float,
-        ink: Int, paper: Int
+        ink: Int, paper: Int, closable: Boolean
     ) {
-        if (said == null && means == null) return
+        closeBox.setEmpty()
+        val worded = said != null || means != null
+        if (!worded && !closable) return
         val padX = text.textSize * 0.55f
         val padY = text.textSize * 0.32f
         val saidTall = if (said != null) text.textSize else 0f
         val meansTall = if (means != null) mean.textSize * LINE else 0f
         val between = if (said != null && means != null) padY * 2 else 0f
-        val w = maxOf(said?.let { text.measureText(it) } ?: 0f, means?.let { mean.measureText(it) } ?: 0f) + 2 * padX
-        val h = saidTall + between + meansTall + 2 * padY
+        val textW = if (worded) maxOf(said?.let { text.measureText(it) } ?: 0f, means?.let { mean.measureText(it) } ?: 0f) + 2 * padX else 0f
+        val textH = if (worded) saidTall + between + meansTall + 2 * padY else 0f
+        // Square and small; the tap around it is wider than it looks (see tipCloseAt)
+        val closeW = if (closable) text.textSize * CLOSE_SIDE else 0f
+        val w = textW + closeW
+        val h = maxOf(textH, closeW)
         // The word's box stops short of its marks above and below, so the label clears them too
         val gap = text.textSize * 0.25f + (bottom - top) * MARK_CLEARANCE
 
@@ -49,8 +62,8 @@ class WordTip(context: Context) {
         // Rounder as a pill on one line; a card's corners on two
         val round = if (between > 0f) text.textSize * 0.6f else h / 2f
         canvas.drawRoundRect(box, round, round, ground)
-        val textX = box.centerX()
-        var y = y0 + padY
+        val textX = box.left + textW / 2f
+        var y = y0 + (h - textH) / 2f + padY
         if (said != null) {
             text.color = paper
             canvas.drawText(said, textX, y + saidTall / 2f - (text.ascent() + text.descent()) / 2f, text)
@@ -58,12 +71,24 @@ class WordTip(context: Context) {
         }
         rule.color = ColorUtils.setAlphaComponent(paper, RULE_ALPHA)
         if (between > 0f) {
-            canvas.drawRect(box.left + padX, y + between / 2f - 0.5f, box.right - padX, y + between / 2f + 0.5f, rule)
+            canvas.drawRect(box.left + padX, y + between / 2f - 0.5f, box.left + textW - padX, y + between / 2f + 0.5f, rule)
             y += between
         }
         if (means != null) {
             mean.color = ColorUtils.setAlphaComponent(paper, MEANS_ALPHA)
             canvas.drawText(means, textX, y + meansTall / 2f - (mean.ascent() + mean.descent()) / 2f, mean)
+        }
+        if (closable) {
+            closeBox.set(box.right - closeW, y0, box.right, y0 + h)
+            // A hairline sets the close mark apart from the words
+            if (worded) canvas.drawRect(closeBox.left - 0.5f, y0 + padY, closeBox.left + 0.5f, y0 + h - padY, rule)
+            val arm = closeW * CROSS_ARM
+            val mx = closeBox.centerX()
+            val my = closeBox.centerY()
+            cross.color = ColorUtils.setAlphaComponent(paper, MEANS_ALPHA)
+            cross.strokeWidth = text.textSize * CROSS_STROKE
+            canvas.drawLine(mx - arm, my - arm, mx + arm, my + arm, cross)
+            canvas.drawLine(mx - arm, my + arm, mx + arm, my - arm, cross)
         }
     }
 
@@ -73,5 +98,9 @@ class WordTip(context: Context) {
         const val LINE = 1.25f
         const val MEANS_ALPHA = 0xE0
         const val RULE_ALPHA = 0x55
+        // The close mark: its square's side over the type size, its cross's arm over that side, its stroke over the type
+        const val CLOSE_SIDE = 1.5f
+        const val CROSS_ARM = 0.16f
+        const val CROSS_STROKE = 0.09f
     }
 }

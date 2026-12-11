@@ -117,7 +117,7 @@ ar:
 
 **Ads:** No ads.
 
-**App access:** Choose *All or some functionality is restricted*, with: "Everything works without an account. Signing in with Quran ID (Settings → Quran ID) is optional and only syncs saved pages and the last page read; a free account can be made on its sign-in page at quran.com." Give a test account only if Play asks for one.
+**Sign-in details** (formerly App access): **Yes**, restricted, since Quran ID is an SSO sign-in. Reviewers can't create accounts, so give a dedicated test Quran ID account (made on quran.com, used for nothing else), named "Quran ID test account (optional sync)", with: "Everything in the app works without an account. Signing in is optional and only syncs saved pages and the last page read. To test it: open Settings, tap "Sign in with Quran ID", and sign in on the Quran.com page that opens with the email and password above. Then save a page with the bookmark button; it appears in the account's bookmarks on quran.com." Keep its password current, or reviews of later updates fail.
 
 **Target audience:** 13+ (not designed for children, so the Families policy does not apply). Religious text, suitable for everyone.
 
@@ -127,7 +127,7 @@ ar:
 
 ### Data safety
 
-Data collected: **Yes**. Shared with third parties: **No** (see Quran ID below). Encrypted in transit: **Yes** (HTTPS). Users can request deletion: **Yes** (reports by email; Quran ID data in the reader's Quran.com account).
+Data collected: **Yes**. Shared with third parties: **No** (see Quran ID below). Encrypted in transit: **Yes** (HTTPS). Accounts: *My app does not allow users to create an account*; users **can** log in with accounts made outside the app → *Other*: "Optional Quran ID account, created by the user on quran.com (Quran Foundation)". Users can request deletion: **Yes**, link `https://readqurantoday.com/privacy/` (reports by email; Quran ID data in the reader's Quran.com account). None of the types below is processed ephemerally.
 
 Collected in two optional cases only, a report and a Quran ID sign-in; purpose **App functionality**, and **Account management** for Quran ID:
 

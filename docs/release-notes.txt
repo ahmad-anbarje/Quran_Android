@@ -1,16 +1,10 @@
 <ar>
-• التطبيق بأربع عشرة لغة، والترجمات ومعاني الكلمات والتفسير داخله فيعمل دون إنترنت
-• تسجيل دخول اختياري عبر Quran ID لمزامنة الصفحات المحفوظة وآخر صفحة مع Quran.com
-• مظهران: الأزرق الكلاسيكي، والزمردي على العاجي مع الذهبي
-• البحث بالمرجع: «البقرة 255» أو «2:255» يفتح الآية مباشرة
-• نطق الكلمات بالهندية لقرّاء الهندية
-• التكبير باللمس، والمشاركة من المشغّل، ودعم أحجام الخط الكبيرة
+• يمكن إرفاق حتى أربع لقطات شاشة مع الملاحظات
+• علامة الإغلاق على الكلمة المحددة لا تغطي الآيات أثناء التلاوة، وتقليب الصفحة يزيل التحديد
+• التكبير باللمس، والترجمات ومعاني الكلمات والتفسير داخل التطبيق بأربع عشرة لغة
 </ar>
 <en-US>
-• The app in fourteen languages, with translations, word meanings and tafsir built in, so it works offline
-• Optional sign-in with Quran ID: saved pages and the last page sync with Quran.com
-• Two looks: the classic blue, and emerald on ivory with gold
-• Search by reference: "Baqarah 255" or "2:255" opens the ayah
-• Word pronunciation in Hindi for Hindi readers
-• Pinch zoom, sharing from the player, and support for large font sizes
+• Feedback can carry up to four screenshots
+• The close mark on a highlighted word no longer covers the ayahs during recitation, and turning the page clears the highlight
+• Pinch zoom, with translations, word meanings and tafsir built in, in fourteen languages
 </en-US>

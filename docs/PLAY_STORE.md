@@ -152,7 +152,7 @@ Type **Media playback** (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`).
 
 > The app plays Quran recitation audio chosen by the user. Playback continues when the screen is off or the user leaves the app, with a media notification to pause, skip, or stop. Without the foreground service, audio would stop when the app goes to the background.
 
-Video of the feature (if asked): screen recording showing tapping play in the reader, going to the home screen, and the notification controls.
+Video: https://readqurantoday.com/review/android-background-playback.mp4 (16 s: play in the reader, go home while it plays, pause and resume from the notification). It lives in the website's `public/review/`; keep it there, since Play checks it again.
 
 ### Permissions
 

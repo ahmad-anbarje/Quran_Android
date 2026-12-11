@@ -164,6 +164,10 @@
     <string name="fb_email">उत्तर के लिए ईमेल (वैकल्पिक)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">संदेश के साथ भेजा जाता है: ऐप संस्करण, Android संस्करण, फ़ोन मॉडल, भाषा, थीम, पृष्ठ की गति, क़ारी, स्क्रीन की दिशा, और अंतिम पढ़ा गया पृष्ठ।</string>
+    <string name="fb_shots">स्क्रीनशॉट</string>
+    <string name="fb_shots_add">स्क्रीनशॉट जोड़ें</string>
+    <string name="fb_shots_note">वैकल्पिक, अधिकतम 4। पहले स्क्रीनशॉट लें, फिर यहाँ जोड़ें; हटाने के लिए उसे छुएँ। 90 दिन बाद हटा दिए जाते हैं।</string>
+    <string name="fb_shot_remove">स्क्रीनशॉट %1$d हटाएँ</string>
     <string name="fb_send">भेजें</string>
     <string name="fb_by_email">इसके बजाय ईमेल से भेजें</string>
     <string name="fb_too_short">कृपया थोड़ा और लिखें</string>

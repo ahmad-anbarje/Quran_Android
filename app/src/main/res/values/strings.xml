@@ -201,6 +201,10 @@
     <string name="fb_email">البريد الإلكتروني للرد (اختياري)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">يُرسل مع الرسالة: إصدار التطبيق، وإصدار أندرويد، ونوع الهاتف، واللغة، والمظهر، وطريقة تقليب الصفحات، والقارئ، واتجاه الشاشة، وآخر صفحة مقروءة.</string>
+    <string name="fb_shots">لقطات الشاشة</string>
+    <string name="fb_shots_add">إضافة لقطات شاشة</string>
+    <string name="fb_shots_note">اختياري، حتى ٤ لقطات. تُلتقط الشاشة أولًا ثم تُضاف هنا، ويُزال أي منها بلمسه. تُحذف اللقطات بعد ٩٠ يومًا.</string>
+    <string name="fb_shot_remove">إزالة اللقطة %1$d</string>
     <string name="fb_send">إرسال</string>
     <string name="fb_by_email">الإرسال بالبريد الإلكتروني بدلًا من ذلك</string>
     <string name="fb_too_short">اكتب رسالة أطول قليلًا</string>

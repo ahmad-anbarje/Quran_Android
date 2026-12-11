@@ -161,6 +161,10 @@
     <string name="fb_email">Email untuk balasan (opsional)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">Dikirim bersama pesan: versi aplikasi, versi Android, model ponsel, bahasa, tema, gerak halaman, qari, orientasi layar, dan halaman terakhir yang dibaca.</string>
+    <string name="fb_shots">Tangkapan layar</string>
+    <string name="fb_shots_add">Tambahkan tangkapan layar</string>
+    <string name="fb_shots_note">Opsional, hingga 4. Ambil tangkapan layar dahulu, lalu tambahkan di sini; ketuk untuk menghapusnya. Dihapus setelah 90 hari.</string>
+    <string name="fb_shot_remove">Hapus tangkapan layar %1$d</string>
     <string name="fb_send">Kirim</string>
     <string name="fb_by_email">Kirim lewat email saja</string>
     <string name="fb_too_short">Mohon tulis sedikit lebih banyak</string>

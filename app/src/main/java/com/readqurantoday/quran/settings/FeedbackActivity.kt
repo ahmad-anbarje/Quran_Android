@@ -1,12 +1,17 @@
 package com.readqurantoday.quran.settings
 
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.os.BundleCompat
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.offMain
@@ -15,6 +20,8 @@ import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.notice
 import com.readqurantoday.quran.ui.sheet
+
+private const val SHOTS = "shots"
 
 /** Report an issue or suggest something; sent to our own server, with email as the fallback. */
 class FeedbackActivity : CardsActivity(R.string.set_report) {
@@ -31,6 +38,15 @@ class FeedbackActivity : CardsActivity(R.string.set_report) {
     private val severityRows = HashMap<String?, View>()
     private lateinit var send: TextView
 
+    // Picked by the reader, shrunk only when the report goes
+    private val shots = ArrayList<Uri>()
+    private lateinit var shotsRow: LinearLayout
+    private lateinit var addShots: TextView
+    private val pickShots = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(Feedback.MOST_SHOTS)) { picked ->
+        shots.addAll(picked.filter { it !in shots }.take(Feedback.MOST_SHOTS - shots.size))
+        sayShots()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // The reciter list is read to name the chosen reciter in the report
@@ -38,6 +54,8 @@ class FeedbackActivity : CardsActivity(R.string.set_report) {
 
         into = cards
         build()
+        savedInstanceState?.let { BundleCompat.getParcelableArrayList(it, SHOTS, Uri::class.java) }?.let { shots.addAll(it) }
+        sayShots()
         sayBars()
     }
 
@@ -58,6 +76,13 @@ class FeedbackActivity : CardsActivity(R.string.set_report) {
         }
         blow.card(into, R.string.fb_message, listOf(message))
 
+        val row = blow.inflate(R.layout.row_feedback_shots, into, false)
+        shotsRow = row.findViewById(R.id.fb_shots)
+        addShots = action(R.string.fb_shots_add) {
+            pickShots.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+        blow.card(into, R.string.fb_shots, listOf(row, addShots, note(R.string.fb_shots_note)))
+
         email = input(R.string.fb_email_hint, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS).apply {
             // The one field the phone may fill: the reader's own address
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -71,6 +96,32 @@ class FeedbackActivity : CardsActivity(R.string.set_report) {
         blow.card(into, 0, listOf(send, action(R.string.fb_by_email) { byEmail() }))
 
         say()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putParcelableArrayList(SHOTS, shots)
+    }
+
+    // A thumbnail each, removed with a tap; the button goes once the report holds all it can
+    private fun sayShots() {
+        shotsRow.removeAllViews()
+        val side = resources.getDimensionPixelSize(R.dimen.feedback_shot)
+        val gap = resources.getDimensionPixelSize(R.dimen.feedback_shot_gap)
+        shots.forEachIndexed { i, uri ->
+            val thumb = ImageView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(side, side).apply { marginEnd = gap }
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                setBackgroundResource(R.drawable.chip_outline)
+                clipToOutline = true
+                contentDescription = getString(R.string.fb_shot_remove, i + 1)
+                setOnClickListener { shots.remove(uri); sayShots() }
+            }
+            shotsRow.addView(thumb)
+            offMain({ runCatching { picture(this, uri, side * 2) }.getOrNull() }) { it?.let(thumb::setImageBitmap) }
+        }
+        (shotsRow.parent as View).visibility = if (shots.isEmpty()) View.GONE else View.VISIBLE
+        addShots.visibility = if (shots.size < Feedback.MOST_SHOTS) View.VISIBLE else View.GONE
     }
 
     // Tick on the chosen rows; severity only matters for a problem
@@ -95,14 +146,20 @@ class FeedbackActivity : CardsActivity(R.string.set_report) {
         }
         sending = true
         say()
-        val report = Feedback.Report(kind, if (kind == Feedback.BUG) severity else null, text, address.ifEmpty { null })
-        offMain({ Feedback.send(this, report) }) { result ->
+        val picked = shots.toList()
+        offMain({
+            // A picture that cannot be read is left out rather than holding the report back
+            val images = picked.mapNotNull { shrinkShot(this, it) }
+            Feedback.send(this, Feedback.Report(kind, if (kind == Feedback.BUG) severity else null, text, address.ifEmpty { null }, images))
+        }) { result ->
             sending = false
             say()
             when (result) {
                 Feedback.Result.SENT -> {
                     notice(getString(R.string.fb_thanks))
                     message.setText("")
+                    shots.clear()
+                    sayShots()
                 }
                 Feedback.Result.TOO_MANY -> notice(getString(R.string.fb_too_many))
                 Feedback.Result.FAILED -> sheet(

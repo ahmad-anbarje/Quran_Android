@@ -165,6 +165,10 @@
     <string name="fb_email">Email for a reply (optional)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">Sent with the message: app version, Android version, phone model, language, theme, page motion, reciter, screen orientation, and the last page read.</string>
+    <string name="fb_shots">Screenshots</string>
+    <string name="fb_shots_add">Add screenshots</string>
+    <string name="fb_shots_note">Optional, up to 4. Take a screenshot first, then add it here; tap one to remove it. Screenshots are deleted after 90 days.</string>
+    <string name="fb_shot_remove">Remove screenshot %1$d</string>
     <string name="fb_send">Send</string>
     <string name="fb_by_email">Send by email instead</string>
     <string name="fb_too_short">Please write a little more</string>

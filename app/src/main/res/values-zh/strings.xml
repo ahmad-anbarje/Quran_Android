@@ -161,6 +161,10 @@
     <string name="fb_email">用于回复的邮箱（可选）</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">随消息发送：应用版本、Android 版本、手机型号、语言、主题、翻页效果、诵读者、屏幕方向以及最后阅读的页面。</string>
+    <string name="fb_shots">屏幕截图</string>
+    <string name="fb_shots_add">添加截图</string>
+    <string name="fb_shots_note">可选，最多 4 张。先截屏，再在此添加；点按截图即可移除。截图在 90 天后删除。</string>
+    <string name="fb_shot_remove">移除截图 %1$d</string>
     <string name="fb_send">发送</string>
     <string name="fb_by_email">改用电子邮件发送</string>
     <string name="fb_too_short">请再多写一些</string>

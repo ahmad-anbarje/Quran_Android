@@ -164,6 +164,10 @@
     <string name="fb_email">ایمیل برای پاسخ (اختیاری)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">همراه پیام فرستاده می‌شود: نسخهٔ برنامه، نسخهٔ اندروید، مدل گوشی، زبان، پوسته، حرکت صفحه، قاری، جهت صفحه‌نمایش و آخرین صفحهٔ خوانده‌شده.</string>
+    <string name="fb_shots">تصاویر صفحه</string>
+    <string name="fb_shots_add">افزودن تصویر صفحه</string>
+    <string name="fb_shots_note">اختیاری، حداکثر ۴. ابتدا از صفحه تصویر گرفته شود، سپس اینجا افزوده شود؛ برای حذف، روی آن ضربه بزنید. پس از ۹۰ روز حذف می‌شوند.</string>
+    <string name="fb_shot_remove">حذف تصویر %1$d</string>
     <string name="fb_send">ارسال</string>
     <string name="fb_by_email">ارسال با ایمیل به‌جای آن</string>
     <string name="fb_too_short">لطفاً کمی بیشتر بنویسید</string>

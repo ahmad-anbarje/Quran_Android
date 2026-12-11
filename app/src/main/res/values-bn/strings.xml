@@ -164,6 +164,10 @@
     <string name="fb_email">উত্তরের জন্য ইমেইল (ঐচ্ছিক)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">বার্তার সাথে পাঠানো হয়: অ্যাপ সংস্করণ, Android সংস্করণ, ফোনের মডেল, ভাষা, থিম, পৃষ্ঠার গতি, কারী, স্ক্রিনের দিক, এবং সর্বশেষ পড়া পৃষ্ঠা।</string>
+    <string name="fb_shots">স্ক্রিনশট</string>
+    <string name="fb_shots_add">স্ক্রিনশট যোগ করুন</string>
+    <string name="fb_shots_note">ঐচ্ছিক, সর্বোচ্চ ৪টি। আগে স্ক্রিনশট নিন, তারপর এখানে যোগ করুন; সরাতে সেটিতে চাপুন। ৯০ দিন পরে মুছে ফেলা হয়।</string>
+    <string name="fb_shot_remove">স্ক্রিনশট %1$d সরান</string>
     <string name="fb_send">পাঠান</string>
     <string name="fb_by_email">বরং ইমেইলে পাঠান</string>
     <string name="fb_too_short">অনুগ্রহ করে আরেকটু লিখুন</string>

@@ -3,9 +3,11 @@ package com.readqurantoday.quran.settings
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import android.util.Base64
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.data.Mushaf
+import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -15,6 +17,8 @@ object Feedback {
 
     private const val ENDPOINT = "https://readqurantoday.com/api/feedback"
     const val MIN_MESSAGE = 5
+    // The server takes no more with one report
+    const val MOST_SHOTS = 4
 
     const val BUG = "bug"
 
@@ -34,7 +38,8 @@ object Feedback {
         "high" to R.string.fb_severity_high
     )
 
-    data class Report(val kind: String, val severity: String?, val message: String, val email: String?)
+    /** [shots] are JPEGs already shrunk to send. */
+    data class Report(val kind: String, val severity: String?, val message: String, val email: String?, val shots: List<ByteArray> = emptyList())
 
     enum class Result { SENT, TOO_MANY, FAILED }
 
@@ -75,6 +80,7 @@ object Feedback {
             .apply {
                 report.severity?.let { put("severity", it) }
                 report.email?.let { put("email", it) }
+                if (report.shots.isNotEmpty()) put("shots", JSONArray(report.shots.map { Base64.encodeToString(it, Base64.NO_WRAP) }))
             }
             .put("app", JSONObject()
                 .put("version", d.version)
@@ -98,7 +104,8 @@ object Feedback {
             try {
                 c.requestMethod = "POST"
                 c.connectTimeout = 8000
-                c.readTimeout = 8000
+                // Pictures take a while to go up on a slow connection
+                c.readTimeout = if (report.shots.isEmpty()) 8000 else 30000
                 c.doOutput = true
                 c.setRequestProperty("Content-Type", "application/json")
                 c.setFixedLengthStreamingMode(body.size)

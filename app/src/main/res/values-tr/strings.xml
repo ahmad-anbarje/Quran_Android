@@ -164,6 +164,10 @@
     <string name="fb_email">Yanıt için e-posta (isteğe bağlı)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">Mesajla birlikte gönderilir: uygulama sürümü, Android sürümü, telefon modeli, dil, tema, sayfa hareketi, kari, ekran yönü ve son okunan sayfa.</string>
+    <string name="fb_shots">Ekran görüntüleri</string>
+    <string name="fb_shots_add">Ekran görüntüsü ekle</string>
+    <string name="fb_shots_note">İsteğe bağlı, en fazla 4. Önce ekran görüntüsü alınır, sonra buraya eklenir; kaldırmak için üzerine dokunulur. 90 gün sonra silinir.</string>
+    <string name="fb_shot_remove">Ekran görüntüsü %1$d kaldır</string>
     <string name="fb_send">Gönder</string>
     <string name="fb_by_email">Bunun yerine e-postayla gönder</string>
     <string name="fb_too_short">Lütfen biraz daha yazın</string>

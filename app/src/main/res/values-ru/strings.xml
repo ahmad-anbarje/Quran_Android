@@ -170,6 +170,10 @@
     <string name="fb_email">Email для ответа (необязательно)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">Вместе с сообщением отправляются: версия приложения, версия Android, модель телефона, язык, тема, перелистывание, чтец, ориентация экрана и последняя прочитанная страница.</string>
+    <string name="fb_shots">Снимки экрана</string>
+    <string name="fb_shots_add">Добавить снимки экрана</string>
+    <string name="fb_shots_note">Необязательно, до 4. Сначала сделайте снимок экрана, затем добавьте его здесь; нажмите на снимок, чтобы убрать его. Удаляются через 90 дней.</string>
+    <string name="fb_shot_remove">Убрать снимок %1$d</string>
     <string name="fb_send">Отправить</string>
     <string name="fb_by_email">Отправить по почте</string>
     <string name="fb_too_short">Пожалуйста, напишите немного больше</string>

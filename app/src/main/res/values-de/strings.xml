@@ -164,6 +164,10 @@
     <string name="fb_email">E-Mail für eine Antwort (optional)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">Mit der Nachricht gesendet: App-Version, Android-Version, Telefonmodell, Sprache, Design, Seitenbewegung, Rezitator, Bildschirmausrichtung und die zuletzt gelesene Seite.</string>
+    <string name="fb_shots">Bildschirmfotos</string>
+    <string name="fb_shots_add">Bildschirmfotos hinzufügen</string>
+    <string name="fb_shots_note">Optional, bis zu 4. Zuerst ein Bildschirmfoto aufnehmen, dann hier hinzufügen; zum Entfernen antippen. Wird nach 90 Tagen gelöscht.</string>
+    <string name="fb_shot_remove">Bildschirmfoto %1$d entfernen</string>
     <string name="fb_send">Senden</string>
     <string name="fb_by_email">Stattdessen per E-Mail senden</string>
     <string name="fb_too_short">Bitte etwas mehr schreiben</string>

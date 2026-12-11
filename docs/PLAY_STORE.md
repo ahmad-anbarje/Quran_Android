@@ -135,12 +135,13 @@ Collected in two optional cases only, a report and a Quran ID sign-in; purpose *
 |---|---|---|---|
 | Personal info → Email address | Yes | Optional | Reply to the report |
 | App activity → Other user-generated content (the message) | Yes | Optional (only if user sends) | App functionality |
+| Photos and videos → Photos (screenshots added to a report, deleted after 90 days) | Yes | Optional (only if user adds them) | App functionality |
 | App info and performance → Diagnostics (app version, device model, Android version, theme, reciter, screen size, last page) | Yes | Optional (only if user sends) | App functionality |
 | Personal info → Name | Yes | Optional (only if user signs in with Quran ID) | Account management |
 | Personal info → User IDs (the Quran ID account identifier) | Yes | Optional (only if user signs in) | Account management |
 | App activity → Other actions (saved pages, last page read) | Yes | Optional (only if user signs in) | App functionality |
 | Device or other IDs | No | | |
-| Location, contacts, files, photos, financial, health | No | | |
+| Location, contacts, files, videos, financial, health | No | | |
 
 The IP address is kept with a report only to block spam and is not used to find location, so declare **No** for location.
 

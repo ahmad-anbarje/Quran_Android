@@ -164,6 +164,10 @@
     <string name="fb_email">جواب کے لیے ای میل (اختیاری)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">پیغام کے ساتھ بھیجا جاتا ہے: ایپ ورژن، اینڈرائیڈ ورژن، فون ماڈل، زبان، تھیم، صفحے کی حرکت، قاری، اسکرین کا رخ، اور آخری پڑھا گیا صفحہ۔</string>
+    <string name="fb_shots">اسکرین شاٹس</string>
+    <string name="fb_shots_add">اسکرین شاٹ شامل کریں</string>
+    <string name="fb_shots_note">اختیاری، زیادہ سے زیادہ 4۔ پہلے اسکرین شاٹ لیں، پھر یہاں شامل کریں؛ ہٹانے کے لیے اسے چھوئیں۔ 90 دن بعد حذف ہو جاتے ہیں۔</string>
+    <string name="fb_shot_remove">اسکرین شاٹ %1$d ہٹائیں</string>
     <string name="fb_send">بھیجیں</string>
     <string name="fb_by_email">اس کے بجائے ای میل سے بھیجیں</string>
     <string name="fb_too_short">براہ کرم تھوڑا اور لکھیں</string>

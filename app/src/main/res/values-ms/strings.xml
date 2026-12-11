@@ -161,6 +161,10 @@
     <string name="fb_email">E-mel untuk balasan (pilihan)</string>
     <string name="fb_email_hint">name@example.com</string>
     <string name="fb_details_note">Dihantar bersama mesej: versi aplikasi, versi Android, model telefon, bahasa, tema, gerakan halaman, qari, orientasi skrin, dan halaman terakhir dibaca.</string>
+    <string name="fb_shots">Tangkapan skrin</string>
+    <string name="fb_shots_add">Tambah tangkapan skrin</string>
+    <string name="fb_shots_note">Pilihan, sehingga 4. Ambil tangkapan skrin dahulu, kemudian tambah di sini; ketik untuk membuangnya. Dipadam selepas 90 hari.</string>
+    <string name="fb_shot_remove">Buang tangkapan skrin %1$d</string>
     <string name="fb_send">Hantar</string>
     <string name="fb_by_email">Hantar melalui e-mel sahaja</string>
     <string name="fb_too_short">Sila tulis sedikit lagi</string>

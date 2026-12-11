@@ -1,16 +1,16 @@
 <ar>
-• الترجمة والتفسير لكل آية: التفسير الميسر وأكثر من ١٢٠ ترجمة بلغات العالم، تتبع التلاوة آيةً آية
-• معنى الكلمة تحت نطقها عند تحديدها
-• أرقام الآيات بزخرفة المصحف، في الوضع الفاتح والداكن
-• ألوان التجويد في الوضع الداكن كما في المصحف المطبوع ليلًا
-• بحث أذكى عن السور: «سورة البقرة» أو «بقرة» أو Al-Baqarah
-• التكبير باللمس، وصانع مقاطع التلاوة، وأيقونات أوضح
+• التطبيق بأربع عشرة لغة، والترجمات ومعاني الكلمات والتفسير داخله فيعمل دون إنترنت
+• تسجيل دخول اختياري عبر Quran ID لمزامنة الصفحات المحفوظة وآخر صفحة مع Quran.com
+• مظهران: الأزرق الكلاسيكي، والزمردي على العاجي مع الذهبي
+• البحث بالمرجع: «البقرة 255» أو «2:255» يفتح الآية مباشرة
+• نطق الكلمات بالهندية لقرّاء الهندية
+• التكبير باللمس، والمشاركة من المشغّل، ودعم أحجام الخط الكبيرة
 </ar>
 <en-US>
-• Translation and tafsir for every ayah: Tafsir al-Muyassar and 120+ translations, following the recitation ayah by ayah
-• Each word's meaning under its pronunciation when marked
-• Ornamented ayah numbers, in light and dark mode
-• Tajweed colours made for dark mode
-• Smarter surah search: "Surah Al-Baqarah", "baqara" or «سورة البقرة»
-• Pinch zoom, the recitation video maker, and clearer icons
+• The app in fourteen languages, with translations, word meanings and tafsir built in, so it works offline
+• Optional sign-in with Quran ID: saved pages and the last page sync with Quran.com
+• Two looks: the classic blue, and emerald on ivory with gold
+• Search by reference: "Baqarah 255" or "2:255" opens the ayah
+• Word pronunciation in Hindi for Hindi readers
+• Pinch zoom, sharing from the player, and support for large font sizes
 </en-US>

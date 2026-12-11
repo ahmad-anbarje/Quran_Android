@@ -21,6 +21,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.readqurantoday.quran.R
+import com.readqurantoday.quran.account.Sync
 import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.audio.warnIfMuted
 import com.readqurantoday.quran.data.Ayat
@@ -213,6 +214,7 @@ class SurahListActivity : LanguageActivity() {
 
     override fun onResume() {
         super.onResume()
+        Sync.resumed(this)
         Recite.onChange = heard
         // Also refreshes the resume card, in case the last page changed while in the reader
         refreshLists()

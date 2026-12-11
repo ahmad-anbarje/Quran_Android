@@ -463,4 +463,14 @@
     <string name="word_tip_on">Angezeigt</string>
     <string name="word_tip_off">Ausgeblendet</string>
     <string name="translation_search_hint">Sprache oder Übersetzer suchen</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Mit Quran ID anmelden</string>
+    <string name="quran_id_account">Konto</string>
+    <string name="quran_id_connected">Angemeldet</string>
+    <string name="quran_id_sign_out">Abmelden</string>
+    <string name="quran_id_sign_out_ask">Von Quran ID abmelden? Gespeicherte Seiten bleiben auf diesem Telefon.</string>
+    <string name="quran_id_signed_in">Mit Quran ID angemeldet. Gespeicherte Seiten und die letzte Seite werden jetzt abgeglichen.</string>
+    <string name="quran_id_failed">Die Anmeldung wurde nicht abgeschlossen.</string>
+    <string name="marks_clear_ask_synced">%1$s gespeicherte Seiten hier und im Quran-ID-Konto entfernen?</string>
 </resources>

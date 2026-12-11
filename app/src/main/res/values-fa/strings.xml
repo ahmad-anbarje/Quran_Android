@@ -463,4 +463,14 @@
     <string name="word_tip_on">نمایان</string>
     <string name="word_tip_off">پنهان</string>
     <string name="translation_search_hint">جستجوی زبان یا مترجم</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">ورود با Quran ID</string>
+    <string name="quran_id_account">حساب</string>
+    <string name="quran_id_connected">وارد شده</string>
+    <string name="quran_id_sign_out">خروج</string>
+    <string name="quran_id_sign_out_ask">از Quran ID خارج شوید؟ صفحه‌های ذخیره‌شده روی این گوشی می‌مانند.</string>
+    <string name="quran_id_signed_in">با Quran ID وارد شدید. صفحه‌های ذخیره‌شده و آخرین صفحه همگام می‌شوند.</string>
+    <string name="quran_id_failed">ورود کامل نشد.</string>
+    <string name="marks_clear_ask_synced">%1$s صفحهٔ ذخیره‌شده از اینجا و از حساب Quran ID حذف شود؟</string>
 </resources>

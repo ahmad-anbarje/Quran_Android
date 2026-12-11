@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
 import com.readqurantoday.quran.R
+import com.readqurantoday.quran.account.Sync
 import com.readqurantoday.quran.data.Mushaf
 import java.util.Locale
 
@@ -93,7 +94,10 @@ object Settings {
             .mapNotNull { it.toIntOrNull() }
             .sorted()
 
-    fun clearMarks(context: Context) = store(context).edit { remove(MARKS) }
+    fun clearMarks(context: Context) {
+        store(context).edit { remove(MARKS) }
+        Sync.marksChanged(context)
+    }
 
     fun marked(context: Context, page: Int) = marks(context).contains(page)
 
@@ -101,9 +105,14 @@ object Settings {
         val kept = marks(context).toMutableSet()
         val on = kept.add(page)
         if (!on) kept.remove(page)
-        store(context).edit { putStringSet(MARKS, kept.map { it.toString() }.toSet()) }
+        storeMarks(context, kept)
+        Sync.marksChanged(context)
         return on
     }
+
+    /** The saved pages as given, without telling the sync: it is the sync that calls this. */
+    fun storeMarks(context: Context, pages: Set<Int>) =
+        store(context).edit { putStringSet(MARKS, pages.map { it.toString() }.toSet()) }
 
     // --- language ---
 
@@ -155,8 +164,12 @@ object Settings {
     fun lastPage(context: Context) = store(context).getInt(LAST_PAGE, 0)
 
     fun setLastPage(context: Context, page: Int) {
-        store(context).edit { putInt(LAST_PAGE, page) }
+        storeLastPage(context, page)
+        Sync.read(context)
     }
+
+    /** The last page as given, without telling the sync: it is the sync that calls this. */
+    fun storeLastPage(context: Context, page: Int) = store(context).edit { putInt(LAST_PAGE, page) }
 
     // --- page motion ---
 

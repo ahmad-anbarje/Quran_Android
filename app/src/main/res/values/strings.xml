@@ -549,4 +549,15 @@
     <string name="word_tip_on">ظاهر</string>
     <string name="word_tip_off">مخفي</string>
     <string name="translation_search_hint">ابحث عن لغة أو مترجم</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id" translatable="false">Quran ID</string>
+    <string name="quran_id_sign_in">تسجيل الدخول عبر Quran ID</string>
+    <string name="quran_id_account">الحساب</string>
+    <string name="quran_id_connected">تم تسجيل الدخول</string>
+    <string name="quran_id_sign_out">تسجيل الخروج</string>
+    <string name="quran_id_sign_out_ask">تسجيل الخروج من Quran ID؟ تبقى الصفحات المحفوظة على هذا الجهاز.</string>
+    <string name="quran_id_signed_in">تم تسجيل الدخول عبر Quran ID. تتزامن الصفحات المحفوظة وآخر صفحة.</string>
+    <string name="quran_id_failed">لم يكتمل تسجيل الدخول.</string>
+    <string name="marks_clear_ask_synced">حذف %1$s صفحة محفوظة من هذا الجهاز ومن حساب Quran ID؟</string>
 </resources>

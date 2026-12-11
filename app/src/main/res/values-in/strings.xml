@@ -452,4 +452,14 @@
     <string name="word_tip_on">Tampil</string>
     <string name="word_tip_off">Tersembunyi</string>
     <string name="translation_search_hint">Cari bahasa atau penerjemah</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Masuk dengan Quran ID</string>
+    <string name="quran_id_account">Akun</string>
+    <string name="quran_id_connected">Sudah masuk</string>
+    <string name="quran_id_sign_out">Keluar</string>
+    <string name="quran_id_sign_out_ask">Keluar dari Quran ID? Halaman tersimpan tetap ada di ponsel ini.</string>
+    <string name="quran_id_signed_in">Masuk dengan Quran ID. Halaman tersimpan dan halaman terakhir kini tersinkron.</string>
+    <string name="quran_id_failed">Proses masuk tidak selesai.</string>
+    <string name="marks_clear_ask_synced">Hapus %1$s halaman tersimpan di sini dan dari akun Quran ID?</string>
 </resources>

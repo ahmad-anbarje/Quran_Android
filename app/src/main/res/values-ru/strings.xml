@@ -485,4 +485,14 @@
     <string name="word_tip_on">Показаны</string>
     <string name="word_tip_off">Скрыты</string>
     <string name="translation_search_hint">Поиск языка или переводчика</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Войти через Quran ID</string>
+    <string name="quran_id_account">Аккаунт</string>
+    <string name="quran_id_connected">Вход выполнен</string>
+    <string name="quran_id_sign_out">Выйти</string>
+    <string name="quran_id_sign_out_ask">Выйти из Quran ID? Сохранённые страницы останутся на этом телефоне.</string>
+    <string name="quran_id_signed_in">Вход через Quran ID выполнен. Сохранённые страницы и последняя страница синхронизируются.</string>
+    <string name="quran_id_failed">Вход не завершён.</string>
+    <string name="marks_clear_ask_synced">Удалить сохранённые страницы (%1$s) здесь и в аккаунте Quran ID?</string>
 </resources>

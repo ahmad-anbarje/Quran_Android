@@ -463,4 +463,14 @@
     <string name="word_tip_on">दिखाया गया</string>
     <string name="word_tip_off">छिपा हुआ</string>
     <string name="translation_search_hint">भाषा या अनुवादक खोजें</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Quran ID से साइन इन</string>
+    <string name="quran_id_account">खाता</string>
+    <string name="quran_id_connected">साइन इन है</string>
+    <string name="quran_id_sign_out">साइन आउट</string>
+    <string name="quran_id_sign_out_ask">Quran ID से साइन आउट करें? सहेजे गए पृष्ठ इसी फ़ोन पर रहेंगे।</string>
+    <string name="quran_id_signed_in">Quran ID से साइन इन हुआ। सहेजे गए पृष्ठ और अंतिम पृष्ठ अब सिंक होते हैं।</string>
+    <string name="quran_id_failed">साइन इन पूरा नहीं हुआ।</string>
+    <string name="marks_clear_ask_synced">%1$s सहेजे गए पृष्ठ यहाँ से और Quran ID खाते से हटाएँ?</string>
 </resources>

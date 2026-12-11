@@ -105,6 +105,8 @@ dependencies {
     implementation("androidx.media:media:1.8.0")
     // HSV colour picker with a hex field
     implementation("com.jaredrummler:colorpicker:1.1.0")
+    // Quran ID's sign-in page in a browser tab over the app
+    implementation("androidx.browser:browser:1.10.0")
 }
 
 // --- before a release: the data ---

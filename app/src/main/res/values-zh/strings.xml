@@ -452,4 +452,14 @@
     <string name="word_tip_on">显示</string>
     <string name="word_tip_off">隐藏</string>
     <string name="translation_search_hint">搜索语言或译者</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">使用 Quran ID 登录</string>
+    <string name="quran_id_account">账户</string>
+    <string name="quran_id_connected">已登录</string>
+    <string name="quran_id_sign_out">退出登录</string>
+    <string name="quran_id_sign_out_ask">退出 Quran ID？已保存的页面会留在这部手机上。</string>
+    <string name="quran_id_signed_in">已使用 Quran ID 登录。已保存的页面和最后一页现在会同步。</string>
+    <string name="quran_id_failed">登录未完成。</string>
+    <string name="marks_clear_ask_synced">从这里和 Quran ID 账户中移除%1$s个已保存页面？</string>
 </resources>

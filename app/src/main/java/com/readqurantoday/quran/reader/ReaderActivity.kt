@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.readqurantoday.quran.R
+import com.readqurantoday.quran.account.Sync
 import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.audio.WordVoice
 import com.readqurantoday.quran.data.Ayat
@@ -636,6 +637,7 @@ class ReaderActivity : LanguageActivity() {
 
     override fun onResume() {
         super.onResume()
+        Sync.resumed(this)
         clock.resume()
         delegate.applyDayNight()
         sayMotion()

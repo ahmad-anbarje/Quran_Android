@@ -18,6 +18,7 @@
   - `settings` — preferences and the settings, downloads, about and feedback screens
   - `video` — the recitation video maker
   - `ui` — parts every screen shares: sheets, cards, bars, formatting, motion
+  - `account` — the optional Quran ID sign-in, and syncing saved pages and the last page with it
 - `ReaderActivity` is launched through the `.ReaderActivity` alias in the manifest: the alias keeps the launcher entry's old name, so do not rename or remove it.
 - Work off the main thread with a result for the screen goes through `offMain` (`Background.kt`), not a bare `Thread`.
 - The Quran data in `assets/data`, `assets/site`, `assets/surah`, `fonts-qcf4` and `fonts-tajweed` is copied from `../Quran_Data` by its `tools/sync.py android`: change it there, never here.

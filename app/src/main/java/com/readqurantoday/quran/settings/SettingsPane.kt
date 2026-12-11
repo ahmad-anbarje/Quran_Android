@@ -11,6 +11,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.readqurantoday.quran.R
+import com.readqurantoday.quran.account.Session
+import com.readqurantoday.quran.account.SignIn
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.loadWordTips
 import com.readqurantoday.quran.page.MushafPageView
@@ -78,6 +80,10 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
                 listOf(host.getColor(R.color.tajweed_ghunnah), host.getColor(R.color.tajweed_obligatory))))
             rows.add(linkRow(R.string.set_downloads, openDownloads, emptyList()))
             rows.add(linkRow(R.string.video_title, { host.startActivity(Intent(host, VideoActivity::class.java)) }, emptyList()))
+        }
+
+        group(R.string.quran_id) { rows ->
+            rows.add(quranIdRow { general(openStyle, openDownloads) })
         }
 
         group(R.string.set_group_help) { rows ->
@@ -220,6 +226,21 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
             preview?.invalidate()
         }
         return row
+    }
+
+    // Signed out, it signs in; signed in, it names the account and offers to sign out
+    private fun quranIdRow(rebuild: () -> Unit): View {
+        if (!Session.signedIn(host)) return actionRow(R.string.quran_id_sign_in) { SignIn.start(host) }
+        return blow.inflate(R.layout.row_setting, into, false).apply {
+            findViewById<TextView>(R.id.set_label).setText(R.string.quran_id_account)
+            findViewById<TextView>(R.id.set_value).text = Session.name(host) ?: host.getString(R.string.quran_id_connected)
+            setOnClickListener {
+                host.sheet(host.getString(R.string.quran_id_sign_out_ask), listOf(Choice(host.getString(R.string.quran_id_sign_out)))) {
+                    Session.signOut(host)
+                    rebuild()
+                }
+            }
+        }
     }
 
     // Colour dots are read fresh on every build

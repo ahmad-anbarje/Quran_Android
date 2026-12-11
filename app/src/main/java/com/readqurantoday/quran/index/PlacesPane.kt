@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.readqurantoday.quran.R
+import com.readqurantoday.quran.account.Session
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.settings.Settings
@@ -64,7 +65,9 @@ class PlacesPane(
     // Every saved page goes at once, after a yes: the one delete that asks first
     private fun askClear() {
         val count = Settings.marks(host).size
-        host.sheet(host.getString(R.string.marks_clear_ask, figures(count, host.resources)), listOf(Choice(host.getString(R.string.dl_delete_do)))) {
+        // Signed in, the account loses them too, and the question says so
+        val ask = if (Session.signedIn(host)) R.string.marks_clear_ask_synced else R.string.marks_clear_ask
+        host.sheet(host.getString(ask, figures(count, host.resources)), listOf(Choice(host.getString(R.string.dl_delete_do)))) {
             Settings.clearMarks(host)
             build()
         }

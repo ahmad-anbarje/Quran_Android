@@ -474,4 +474,14 @@
     <string name="word_tip_on">Affichés</string>
     <string name="word_tip_off">Masqués</string>
     <string name="translation_search_hint">Rechercher une langue ou un traducteur</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Se connecter avec Quran ID</string>
+    <string name="quran_id_account">Compte</string>
+    <string name="quran_id_connected">Connecté</string>
+    <string name="quran_id_sign_out">Se déconnecter</string>
+    <string name="quran_id_sign_out_ask">Se déconnecter de Quran ID ? Les pages enregistrées restent sur ce téléphone.</string>
+    <string name="quran_id_signed_in">Connecté avec Quran ID. Les pages enregistrées et la dernière page sont synchronisées.</string>
+    <string name="quran_id_failed">La connexion n\'a pas abouti.</string>
+    <string name="marks_clear_ask_synced">Retirer %1$s pages enregistrées, ici et du compte Quran ID ?</string>
 </resources>

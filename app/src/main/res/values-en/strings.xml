@@ -470,4 +470,14 @@
     <string name="word_tip_on">Shown</string>
     <string name="word_tip_off">Hidden</string>
     <string name="translation_search_hint">Search a language or translator</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Sign in with Quran ID</string>
+    <string name="quran_id_account">Account</string>
+    <string name="quran_id_connected">Signed in</string>
+    <string name="quran_id_sign_out">Sign out</string>
+    <string name="quran_id_sign_out_ask">Sign out of Quran ID? Saved pages stay on this phone.</string>
+    <string name="quran_id_signed_in">Signed in with Quran ID. Saved pages and the last page now sync.</string>
+    <string name="quran_id_failed">Sign-in did not finish.</string>
+    <string name="marks_clear_ask_synced">Remove %1$s saved pages, here and from the Quran ID account?</string>
 </resources>

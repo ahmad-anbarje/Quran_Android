@@ -44,7 +44,8 @@ The Quran data the app ships (mushaf layout and fonts, text, translations, meani
 - **Translations, word meanings and tafsir**: QuranEnc and Tanzil, credited under each text. Those of the app's languages ship in `assets/site/`; the rest are fetched from the website.
 - **Audio**: recitations served from the project's own CDN, with word timings per reciter.
 - **Word readings**: in Latin letters from Quran.com (`assets/data/translit.txt`); in Devanagari made from the pointed Tanzil text by fixed reading rules (`assets/data/translit-hi.txt`). The Devanagari was checked word by word against the Latin set's letters and against hand-written Hindi ayah readings; a Hindi reader who knows tajweed has not yet reviewed it.
-- **Libraries**: AndroidX, Media3 (ExoPlayer) for playback, and a colour picker. No analytics, no ads, no accounts.
+- **Quran ID (optional)**: signing in with Quran Foundation's account syncs saved pages and the last page read, through its User APIs. Reading needs no account. The client secret stays on a small Cloudflare helper at `readqurantoday.com/quran-id/` (the website repo's `quran-id/`), never in the app; the sign-in is sealed with the phone's keystore and left out of backups.
+- **Libraries**: AndroidX, Media3 (ExoPlayer) for playback, a colour picker, and Custom Tabs for the Quran ID page. No analytics, no ads; an account only for those who sign in.
 
 ## Recitation data
 

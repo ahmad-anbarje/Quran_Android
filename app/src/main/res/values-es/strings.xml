@@ -474,4 +474,14 @@
     <string name="word_tip_on">Visibles</string>
     <string name="word_tip_off">Ocultos</string>
     <string name="translation_search_hint">Buscar un idioma o traductor</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Iniciar sesión con Quran ID</string>
+    <string name="quran_id_account">Cuenta</string>
+    <string name="quran_id_connected">Sesión iniciada</string>
+    <string name="quran_id_sign_out">Cerrar sesión</string>
+    <string name="quran_id_sign_out_ask">¿Cerrar sesión en Quran ID? Las páginas guardadas se quedan en este teléfono.</string>
+    <string name="quran_id_signed_in">Sesión iniciada con Quran ID. Las páginas guardadas y la última página se sincronizan.</string>
+    <string name="quran_id_failed">El inicio de sesión no terminó.</string>
+    <string name="marks_clear_ask_synced">¿Quitar %1$s páginas guardadas aquí y en la cuenta de Quran ID?</string>
 </resources>

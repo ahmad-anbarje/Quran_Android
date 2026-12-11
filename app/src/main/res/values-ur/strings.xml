@@ -463,4 +463,14 @@
     <string name="word_tip_on">ظاہر</string>
     <string name="word_tip_off">پوشیدہ</string>
     <string name="translation_search_hint">زبان یا مترجم تلاش کریں</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Quran ID سے سائن اِن</string>
+    <string name="quran_id_account">اکاؤنٹ</string>
+    <string name="quran_id_connected">سائن اِن ہے</string>
+    <string name="quran_id_sign_out">سائن آؤٹ</string>
+    <string name="quran_id_sign_out_ask">Quran ID سے سائن آؤٹ کریں؟ محفوظ صفحات اسی فون پر رہیں گے۔</string>
+    <string name="quran_id_signed_in">Quran ID سے سائن اِن ہو گیا۔ محفوظ صفحات اور آخری صفحہ اب ہم آہنگ ہوتے ہیں۔</string>
+    <string name="quran_id_failed">سائن اِن مکمل نہیں ہوا۔</string>
+    <string name="marks_clear_ask_synced">%1$s محفوظ صفحات یہاں سے اور Quran ID اکاؤنٹ سے ہٹائیں؟</string>
 </resources>

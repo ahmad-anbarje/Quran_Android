@@ -17,6 +17,8 @@
     <application
         android:name=".App"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/backup_rules"
+        android:fullBackupContent="@xml/backup_legacy"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -88,6 +90,21 @@
             android:name=".settings.ReadingStyleActivity"
             android:exported="false"
             android:theme="@style/Theme.Quran.Index" />
+
+        <!-- Quran ID's sign-in comes back here through our helper, at this app's own address; unseen -->
+        <activity
+            android:name=".account.SignInReturn"
+            android:exported="true"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${applicationId}" />
+            </intent-filter>
+        </activity>
 
         <!-- Downloaded recitations handed to other apps from the app's own storage -->
         <provider

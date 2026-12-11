@@ -463,4 +463,14 @@
     <string name="word_tip_on">দেখানো</string>
     <string name="word_tip_off">লুকানো</string>
     <string name="translation_search_hint">ভাষা বা অনুবাদক খুঁজুন</string>
+
+    <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
+    <string name="quran_id_sign_in">Quran ID দিয়ে সাইন ইন</string>
+    <string name="quran_id_account">অ্যাকাউন্ট</string>
+    <string name="quran_id_connected">সাইন ইন করা হয়েছে</string>
+    <string name="quran_id_sign_out">সাইন আউট</string>
+    <string name="quran_id_sign_out_ask">Quran ID থেকে সাইন আউট করবেন? সংরক্ষিত পৃষ্ঠা এই ফোনে থাকবে।</string>
+    <string name="quran_id_signed_in">Quran ID দিয়ে সাইন ইন হয়েছে। সংরক্ষিত পৃষ্ঠা ও শেষ পৃষ্ঠা এখন সিঙ্ক হয়।</string>
+    <string name="quran_id_failed">সাইন ইন সম্পন্ন হয়নি।</string>
+    <string name="marks_clear_ask_synced">%1$sটি সংরক্ষিত পৃষ্ঠা এখান থেকে ও Quran ID অ্যাকাউন্ট থেকে সরাবেন?</string>
 </resources>

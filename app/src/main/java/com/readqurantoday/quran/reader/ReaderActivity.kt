@@ -299,10 +299,7 @@ class ReaderActivity : LanguageActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
-            // The close mark on the word's label lets the word go; anywhere else a tap brings or sends the controls
-            v.setOnClickListener { view ->
-                if ((view as MushafPageView).tipCloseAt(lastTouchX, lastTouchY)) closeMark() else showChrome(!chrome)
-            }
+            v.setOnClickListener { showChrome(!chrome) }
             v.setOnLongClickListener { view ->
                 val page = view as MushafPageView
                 page.wordUnder(lastTouchX, lastTouchY)?.let {
@@ -372,6 +369,9 @@ class ReaderActivity : LanguageActivity() {
             return
         }
         if (page !in 1..pages) return
+        // A word marked by hand belongs to its page; a recitation sounding turns pages itself and keeps its own
+        if (current in 1..pages && page != current && !Recite.wantsToPlay() &&
+            (shownWord != null || controls.hasPending || Recite.playing != 0)) letGo()
         current = page
         clock.show(page)
         sayPage(page)
@@ -597,8 +597,8 @@ class ReaderActivity : LanguageActivity() {
         (meaning ?: MeaningSheet(this) { meaning = null }.also { meaning = it }).show(surah, ayah)
     }
 
-    // The marked word let go: a recitation, sounding or paused, ends with it, and the controls leave
-    private fun closeMark() {
+    // The marked word let go: a paused recitation ends with it, so Play starts again from the page in view
+    private fun letGo() {
         card?.close()
         WordVoice.stop()
         if (Recite.playing != 0) {
@@ -607,8 +607,6 @@ class ReaderActivity : LanguageActivity() {
         }
         controls.clearPending()
         lit(-1, -1, -1)
-        player.visibility = View.GONE
-        showChrome(false)
     }
 
     /* The Tajweed card open over the page, if any. */

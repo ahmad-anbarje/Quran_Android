@@ -191,6 +191,4 @@
     <!-- Half the gap between two language tiles on the first start -->
     <dimen name="language_tile_gap">5dp</dimen>
 
-    <!-- How far past the close mark on a word's label a tap still counts as on it -->
-    <dimen name="tip_close_slack">14dp</dimen>
 </resources>

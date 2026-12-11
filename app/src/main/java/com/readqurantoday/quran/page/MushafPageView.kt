@@ -877,20 +877,8 @@ class MushafPageView @JvmOverloads constructor(
             canvas, said, means,
             left = w[0], top = w[2], right = w[1], bottom = w[3],
             minX = side, maxX = width - side, minY = maxOf(top, scrollTop),
-            ink = paint.color, paper = paperTrial ?: Settings.paperColor(context),
-            closable = !video
+            ink = paint.color, paper = paperTrial ?: Settings.paperColor(context)
         )
-    }
-
-    /** Whether a tap at ([x], [y]) on screen lands on the close mark of the lit word's label. */
-    fun tipCloseAt(x: Float, y: Float): Boolean {
-        if (litWord < 0 || tip.closeBox.isEmpty) return false
-        val cx = toCanvas(x, panX, width.toFloat())
-        val cy = toCanvas(y, panY, height.toFloat()) + scrollTop
-        // A little past the mark's edges, so a fingertip need not be exact
-        val slack = resources.getDimension(R.dimen.tip_close_slack) / zoom
-        val box = tip.closeBox
-        return cx >= box.left - slack && cx <= box.right + slack && cy >= box.top - slack && cy <= box.bottom + slack
     }
 
     /* Renders exactly one line (the first text line) centered vertically — used in settings preview. */

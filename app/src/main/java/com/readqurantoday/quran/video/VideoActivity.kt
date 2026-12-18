@@ -122,12 +122,12 @@ class VideoActivity : CardsActivity(R.string.video_title) {
                 }
             }
         ))
-        // The full page can carry the lit word's pronunciation over it, as the reader does
+        // Every style can carry the lit word's pronunciation over it, as the reader does
         val phonetics = layoutInflater.switchRow(cards, getString(R.string.video_phonetics), ask.phonetics) {
             ask = ask.copy(phonetics = it)
             build()
         }
-        // And the word's meaning under it, as the reader shows both
+        // And the word's translation, on its own switch: with the pronunciation it goes under it, as the reader shows both
         val meaning = layoutInflater.switchRow(cards, getString(R.string.video_meaning), ask.meaning) {
             ask = ask.copy(meaning = it)
             build()
@@ -139,8 +139,8 @@ class VideoActivity : CardsActivity(R.string.video_title) {
         }
         layoutInflater.card(cards, R.string.video_style, listOf(styles()) + when (ask.style) {
             VideoFrames.Style.PAGE -> shapeRows() + phonetics + meaning
-            VideoFrames.Style.WORD -> listOf(words) + shapeRows()
-            VideoFrames.Style.LINE -> shapeRows()
+            VideoFrames.Style.WORD -> listOf(words) + shapeRows() + phonetics + meaning
+            VideoFrames.Style.LINE -> shapeRows() + phonetics + meaning
         })
         val highlight = layoutInflater.switchRow(cards, getString(R.string.video_highlight), ask.highlight) {
             ask = ask.copy(highlight = it)

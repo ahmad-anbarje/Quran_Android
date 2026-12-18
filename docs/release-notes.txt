@@ -1,6 +1,6 @@
 <ar>
-• صانع الفيديو يعرض معنى الكلمة تحت نطقها في نمط الصفحة الكاملة
+• صانع الفيديو يعرض نطق الكلمة المقروءة وترجمتها فوقها في كل الأنماط، كما في شاشة القراءة، ولكل منهما خيار مستقل
 </ar>
 <en-US>
-• The video maker shows each word's meaning under its pronunciation in the full-page style
+• The video maker shows the recited word's pronunciation and translation over it in every style, as the reading screen does, each with its own switch
 </en-US>

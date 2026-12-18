@@ -432,7 +432,7 @@
     <string name="shape_strip">Une ligne</string>
     <string name="video_highlight">Colorer le mot récité</string>
     <string name="video_phonetics">Afficher la prononciation au-dessus du mot</string>
-    <string name="video_meaning">Afficher le sens du mot sous la prononciation</string>
+    <string name="video_meaning">Afficher la traduction du mot au-dessus</string>
     <string name="goal_surahs_today">Sourates de l\'objectif lues aujourd\'hui</string>
     <string name="surah_done">Terminée</string>
     <string name="goal_met">Fait</string>

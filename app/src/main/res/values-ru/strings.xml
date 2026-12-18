@@ -442,7 +442,7 @@
     <string name="shape_strip">Одна строка</string>
     <string name="video_highlight">Выделять читаемое слово цветом</string>
     <string name="video_phonetics">Показывать произношение над словом</string>
-    <string name="video_meaning">Показывать значение слова под произношением</string>
+    <string name="video_meaning">Показывать перевод слова над ним</string>
     <string name="goal_surahs_today">Суры цели, прочитанные сегодня</string>
     <string name="surah_done">Завершена</string>
     <string name="goal_met">Готово</string>

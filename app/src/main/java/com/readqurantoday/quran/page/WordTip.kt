@@ -9,15 +9,18 @@ import androidx.core.graphics.ColorUtils
 import com.readqurantoday.quran.R
 
 // A small label over one word of the page: how the lit word sounds, under a rule what it means, and a close mark beside
-class WordTip(context: Context) {
+// A video gives its own [body] size for the pronunciation, fitted to its picture; the meaning keeps the same proportion
+class WordTip(context: Context, body: Float = context.resources.getDimension(R.dimen.text_body)) {
 
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         // The system face: it carries the dotted and macroned Latin letters, and the scripts of the meanings
         typeface = Typeface.DEFAULT
-        textSize = context.resources.getDimension(R.dimen.text_body)
+        textSize = body
     }
-    private val mean = Paint(text).apply { textSize = context.resources.getDimension(R.dimen.text_meta) }
+    private val mean = Paint(text).apply {
+        textSize = body * context.resources.getDimension(R.dimen.text_meta) / context.resources.getDimension(R.dimen.text_body)
+    }
     private val rule = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ground = Paint(Paint.ANTI_ALIAS_FLAG)
     private val box = RectF()
@@ -45,7 +48,7 @@ class WordTip(context: Context) {
         val meansTall = if (means != null) mean.textSize * LINE else 0f
         val between = if (said != null && means != null) padY * 2 else 0f
         val textW = if (worded) maxOf(said?.let { text.measureText(it) } ?: 0f, means?.let { mean.measureText(it) } ?: 0f) + 2 * padX else 0f
-        val textH = if (worded) saidTall + between + meansTall + 2 * padY else 0f
+        val textH = tall(said, means)
         // Square and small; the tap around it is wider than it looks (see tipCloseAt)
         val closeW = if (closable) text.textSize * CLOSE_SIDE else 0f
         val w = textW + closeW
@@ -90,6 +93,14 @@ class WordTip(context: Context) {
             canvas.drawLine(mx - arm, my - arm, mx + arm, my + arm, cross)
             canvas.drawLine(mx - arm, my + arm, mx + arm, my - arm, cross)
         }
+    }
+
+    /** How tall the label is with [said] and [means], without the gap to its word; 0 with neither. */
+    fun tall(said: String?, means: String?): Float {
+        if (said == null && means == null) return 0f
+        val padY = text.textSize * 0.32f
+        val between = if (said != null && means != null) padY * 2 else 0f
+        return (if (said != null) text.textSize else 0f) + between + (if (means != null) mean.textSize * LINE else 0f) + 2 * padY
     }
 
     private companion object {

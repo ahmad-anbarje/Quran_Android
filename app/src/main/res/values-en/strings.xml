@@ -428,7 +428,7 @@
     <string name="shape_strip">One line</string>
     <string name="video_highlight">Colour the recited word</string>
     <string name="video_phonetics">Show pronunciation over the word</string>
-    <string name="video_meaning">Show the word\'s meaning under the pronunciation</string>
+    <string name="video_meaning">Show the word\'s translation over it</string>
     <string name="goal_surahs_today">Goal surahs read today</string>
     <string name="surah_done">Completed</string>
     <string name="goal_met">Done</string>

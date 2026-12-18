@@ -14,7 +14,10 @@ import android.view.View
 import androidx.core.graphics.createBitmap
 import com.readqurantoday.quran.data.Ayat
 import com.readqurantoday.quran.data.Surahs
+import com.readqurantoday.quran.data.WordMeaning
+import com.readqurantoday.quran.data.wordReading
 import com.readqurantoday.quran.page.MushafPageView
+import com.readqurantoday.quran.page.WordTip
 import com.readqurantoday.quran.settings.Settings
 
 /**
@@ -35,6 +38,11 @@ class VideoFrames(context: Context, private val style: Style, look: VideoLook, p
         override val phonetics = phonetics && style == Style.PAGE
         override val meaning = meaning && style == Style.PAGE
     }
+    // A page draws the lit word's label itself; a line or words alone get the same label drawn over them here
+    private val sayOver = phonetics && style != Style.PAGE
+    private val meanOver = meaning && style != Style.PAGE
+    private var tip: WordTip? = null
+    private var tipBody = 0f
     private val paper = look.paper
     private val ink = look.ink
     private val lit = look.lit
@@ -121,12 +129,17 @@ class VideoFrames(context: Context, private val style: Style, look: VideoLook, p
         if (style == Style.LINE) area.inset(-box.height() * MARK_ROOM, -box.height() * BREATH)
         else area.inset(-box.height() * BREATH, -box.height() * BREATH)
 
+        // The label's room is kept above, and the line set in what is left
+        val said = saidOf(surah, ayah, word)
+        val means = meansOf(surah, ayah, word)
+        val room = roomOver(out, said, means)
+        val free = out.height - room
         // In a strip the line is the whole picture; elsewhere it keeps to a band across the middle
         val lineTall = if (out.width > out.height * STRIP_FROM) STRIP_TALL else LINE_TALL
-        val fit = if (style == Style.LINE) minOf(out.width * LINE_WIDE / area.width(), out.height * lineTall / area.height())
-                  else minOf(out.width * WORD_WIDE / area.width(), out.height * WORD_TALL / area.height())
+        val fit = if (style == Style.LINE) minOf(out.width * LINE_WIDE / area.width(), free * lineTall / area.height())
+                  else minOf(out.width * WORD_WIDE / area.width(), free * WORD_TALL / area.height())
         val left = (out.width - area.width() * fit) / 2f
-        val top = (out.height - area.height() * fit) / 2f
+        val top = room + (free - area.height() * fit) / 2f
         fun place(r: RectF) = RectF(left + (r.left - area.left) * fit, top + (r.top - area.top) * fit,
             left + (r.right - area.left) * fit, top + (r.bottom - area.top) * fit)
 
@@ -135,6 +148,7 @@ class VideoFrames(context: Context, private val style: Style, look: VideoLook, p
             if (cut.intersect(0, 0, pageW, pageH)) paint(canvas, lineMarks(at, cut, box), null, place(RectF(cut)), ink)
         }
         words.forEach { (k, word) -> paint(canvas, word.mask, null, place(word.ink), if (k == litKey) lit else ink) }
+        tipOver(canvas, out, said, means, place(words.getValue(litKey).ink))
     }
 
     /** [words], each page, surah, ayah and word, side by side as they are read, the one at [lit] lit. */
@@ -149,6 +163,10 @@ class VideoFrames(context: Context, private val style: Style, look: VideoLook, p
             Triple(i, aloneOf(at, k, box), box)
         }
         if (parts.isEmpty()) return
+        val said = words.getOrNull(lit)?.let { (_, s, a, w) -> saidOf(s, a, w) }
+        val means = words.getOrNull(lit)?.let { (_, s, a, w) -> meansOf(s, a, w) }
+        val room = roomOver(out, said, means)
+        val free = out.height - room
         val line = parts.maxOf { it.third.height() }
         val gap = line * WORD_GAP
         val breath = line * BREATH
@@ -156,17 +174,49 @@ class VideoFrames(context: Context, private val style: Style, look: VideoLook, p
         val bottom = parts.maxOf { (_, word, box) -> word.ink.bottom - box.top }
         val wide = parts.sumOf { it.second.ink.width().toDouble() }.toFloat() + gap * (parts.size - 1) + 2 * breath
         val tall = bottom - top + 2 * breath
-        val fit = minOf(out.width * WORD_WIDE / wide, out.height * WORD_TALL / tall)
+        val fit = minOf(out.width * WORD_WIDE / wide, free * WORD_TALL / tall)
         val left = (out.width - wide * fit) / 2f
-        val up = (out.height - tall * fit) / 2f
+        val up = room + (free - tall * fit) / 2f
         // Read right to left: the first word at the right
         var right = left + (wide - breath) * fit
+        var litAt: RectF? = null
         for ((i, word, box) in parts) {
             val w = word.ink.width() * fit
             val y = up + (breath + word.ink.top - box.top - top) * fit
-            paint(canvas, word.mask, null, RectF(right - w, y, right, y + word.ink.height() * fit), if (i == lit) this.lit else ink)
+            val at = RectF(right - w, y, right, y + word.ink.height() * fit)
+            if (i == lit) litAt = at
+            paint(canvas, word.mask, null, at, if (i == lit) this.lit else ink)
             right -= w + gap * fit
         }
+        litAt?.let { tipOver(canvas, out, said, means, it) }
+    }
+
+    private fun saidOf(surah: Int, ayah: Int, word: Int) = if (sayOver) wordReading(context).of(surah, ayah, word) else null
+
+    private fun meansOf(surah: Int, ayah: Int, word: Int) = if (meanOver) WordMeaning.of(context, surah, ayah, word) else null
+
+    // The label's type follows the picture: a strip is short, so there it follows the height alone
+    private fun tipFor(out: Bitmap): WordTip {
+        val body = if (out.width > out.height * STRIP_FROM) out.height * TIP_STRIP else minOf(out.width, out.height) * TIP_TYPE
+        return tip?.takeIf { body == tipBody } ?: WordTip(context, body).also { tip = it; tipBody = body }
+    }
+
+    // The height kept clear above the words for the label, with a breath under it
+    private fun roomOver(out: Bitmap, said: String?, means: String?): Float {
+        if (said == null && means == null) return 0f
+        val tip = tipFor(out)
+        return tip.tall(said, means) + tipBody * TIP_ROOM
+    }
+
+    // The reader's own label over the lit word; the word's ink is measured, so no room for its marks is added
+    private fun tipOver(canvas: Canvas, out: Bitmap, said: String?, means: String?, word: RectF) {
+        if (said == null && means == null) return
+        tipFor(out).draw(
+            canvas, said, means,
+            left = word.left, top = word.top, right = word.right, bottom = word.top,
+            minX = 0f, maxX = out.width.toFloat(), minY = 0f,
+            ink = ink, paper = paper, closable = false
+        )
     }
 
     // The page drawn with only this word, in white, all else clear; its ink is measured, not guessed, so no mark is cut
@@ -275,5 +325,10 @@ class VideoFrames(context: Context, private val style: Style, look: VideoLook, p
         private const val WORD_TALL = 0.4f
         // Between words shown together, as a share of a line's height
         private const val WORD_GAP = 0.35f
+        // The label's pronunciation type, as a share of the picture's shorter side, or of a strip's height
+        private const val TIP_TYPE = 0.04f
+        private const val TIP_STRIP = 0.09f
+        // Room under the label, over the words, as a share of its type size
+        private const val TIP_ROOM = 0.5f
     }
 }

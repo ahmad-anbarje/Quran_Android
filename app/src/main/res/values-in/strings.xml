@@ -412,7 +412,7 @@
     <string name="shape_strip">Satu baris</string>
     <string name="video_highlight">Warnai kata yang dibaca</string>
     <string name="video_phonetics">Tampilkan pelafalan di atas kata</string>
-    <string name="video_meaning">Tampilkan arti kata di bawah pelafalan</string>
+    <string name="video_meaning">Tampilkan terjemahan kata di atasnya</string>
     <string name="goal_surahs_today">Surah target yang dibaca hari ini</string>
     <string name="surah_done">Selesai</string>
     <string name="goal_met">Selesai</string>

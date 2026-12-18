@@ -502,6 +502,7 @@
     <string name="shape_strip">سطر واحد</string>
     <string name="video_highlight">تلوين الكلمة المقروءة</string>
     <string name="video_phonetics">إظهار النطق فوق الكلمة</string>
+    <string name="video_meaning">إظهار معنى الكلمة تحت النطق</string>
     <string name="goal_surahs_today">قراءة سور الهدف اليوم</string>
     <string name="surah_done">مكتملة</string>
     <string name="goal_met">تم</string>

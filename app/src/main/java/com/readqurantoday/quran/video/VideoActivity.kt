@@ -71,7 +71,8 @@ class VideoActivity : CardsActivity(R.string.video_title) {
         ask = RecitationVideo.Ask(surah.id, from, to, reciterFor(surah.id, last?.reciter ?: Recite.chosen(this)?.id),
             style, VideoLook.of(this),
             last?.shape?.takeIf { it in shapesFor(style) } ?: RecitationVideo.shapeFor(this, style),
-            last?.phonetics ?: Settings.translit(this))
+            last?.phonetics ?: Settings.translit(this),
+            meaning = last?.meaning ?: Settings.translit(this))
         build()
         sayBars()
     }
@@ -126,13 +127,18 @@ class VideoActivity : CardsActivity(R.string.video_title) {
             ask = ask.copy(phonetics = it)
             build()
         }
+        // And the word's meaning under it, as the reader shows both
+        val meaning = layoutInflater.switchRow(cards, getString(R.string.video_meaning), ask.meaning) {
+            ask = ask.copy(meaning = it)
+            build()
+        }
         // The words style shows as many words together as asked
         val words = stepperRow(cards, R.string.video_words, ask.words, 1..MOST_WORDS) {
             ask = ask.copy(words = it)
             build()
         }
         layoutInflater.card(cards, R.string.video_style, listOf(styles()) + when (ask.style) {
-            VideoFrames.Style.PAGE -> shapeRows() + phonetics
+            VideoFrames.Style.PAGE -> shapeRows() + phonetics + meaning
             VideoFrames.Style.WORD -> listOf(words) + shapeRows()
             VideoFrames.Style.LINE -> shapeRows()
         })

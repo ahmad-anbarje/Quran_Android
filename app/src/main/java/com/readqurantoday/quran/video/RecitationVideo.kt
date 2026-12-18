@@ -25,6 +25,7 @@ import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.audio.Timing
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
+import com.readqurantoday.quran.data.WordMeaning
 import com.readqurantoday.quran.data.wordReading
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
@@ -43,7 +44,9 @@ object RecitationVideo {
         // How many words are shown together in the words style
         val words: Int = 1,
         // The recited word in its own colour, or every word alike
-        val highlight: Boolean = true
+        val highlight: Boolean = true,
+        // The lit word's meaning under its pronunciation, for the full page
+        val meaning: Boolean = false
     ) {
         val drawnLook get() = if (highlight) look else look.copy(lit = look.ink)
         val wide get() = if (shape == Shape.CUSTOM) customWide else shape.wide
@@ -70,7 +73,7 @@ object RecitationVideo {
         val worker = HandlerThread(FRAMES).apply { start() }
         Handler(worker.looper).post {
             // The screen's own context draws the pages, so their heads are in the app's chosen language
-            val made = runCatching { pictures(app, VideoFrames(context, ask.style, ask.drawnLook, ask.phonetics), ask) { main.post { progress(it * DRAWN / 100) } } }.getOrNull()
+            val made = runCatching { pictures(app, VideoFrames(context, ask.style, ask.drawnLook, phonetics = ask.phonetics, meaning = ask.meaning), ask) { main.post { progress(it * DRAWN / 100) } } }.getOrNull()
             worker.quitSafely()
             if (made == null || stopped.get()) main.post { done(null) }
             else main.post { join(app, ask, made, progress, done) }
@@ -86,8 +89,8 @@ object RecitationVideo {
                 Surahs.load(context)
                 val timing = Timing.of(context, ask.surah, ask.reciter) ?: return@runCatching null
                 val lit = lits(timing, ask).first()
-                if (ask.phonetics) wordReading(context).load(context)
-                val frames = VideoFrames(context, ask.style, ask.drawnLook, ask.phonetics)
+                loadTips(context, ask)
+                val frames = VideoFrames(context, ask.style, ask.drawnLook, phonetics = ask.phonetics, meaning = ask.meaning)
                 val page = frames.pageOf(ask.surah, lit.ayah, lit.word)
                 val out = createBitmap(ask.wide, ask.tall)
                 if (ask.style == VideoFrames.Style.WORD) frames.drawWords(group(lits(timing, ask), 0, ask.words, frames, ask.surah), 0, out)
@@ -108,7 +111,8 @@ object RecitationVideo {
         val shape = Shape.entries.getOrNull(kept.getInt(SHAPE, -1)) ?: Shape.TALL
         return Ask(kept.getInt(SURAH, 1), kept.getInt(FROM, 1), kept.getInt(TO, 1), kept.getString(VOICE, "").orEmpty(), style,
             VideoLook.of(context), shape, kept.getBoolean(PHONETICS, false),
-            kept.getInt(WIDE, Shape.TALL.wide), kept.getInt(TALL, Shape.TALL.tall), kept.getInt(WORDS, 1), kept.getBoolean(HIGHLIGHT, true))
+            kept.getInt(WIDE, Shape.TALL.wide), kept.getInt(TALL, Shape.TALL.tall), kept.getInt(WORDS, 1), kept.getBoolean(HIGHLIGHT, true),
+            kept.getBoolean(MEANING, kept.getBoolean(PHONETICS, false)))
     }
 
     /** The shape last used with [style]; at first the best for it: the one-line strip for lines, upright for the rest. */
@@ -129,6 +133,7 @@ object RecitationVideo {
         putInt(TALL, ask.customTall)
         putInt(WORDS, ask.words)
         putBoolean(HIGHLIGHT, ask.highlight)
+        putBoolean(MEANING, ask.meaning)
     }
 
     fun stop() {
@@ -149,12 +154,21 @@ object RecitationVideo {
         return lits.subList(from, minOf(from + size, lits.size)).map { intArrayOf(frames.pageOf(surah, it.ayah, it.word), surah, it.ayah, it.word) }
     }
 
+    // The lit word's label: how it sounds and what it means, each read in only when the video shows it
+    private fun loadTips(context: Context, ask: Ask) {
+        if (ask.phonetics) wordReading(context).load(context)
+        if (ask.meaning) {
+            WordMeaning.english.load(context)
+            WordMeaning.prepare(context, ask.surah)
+        }
+    }
+
     private class Pictures(val files: List<File>, val heldMs: List<Long>, val audio: Uri, val fromMs: Long, val toMs: Long)
 
     private fun pictures(app: Context, frames: VideoFrames, ask: Ask, drawn: (Int) -> Unit): Pictures? {
         Mushaf.load(app)
         Surahs.load(app)
-        if (ask.phonetics) wordReading(app).load(app)
+        loadTips(app, ask)
         val timing = Timing.of(app, ask.surah, ask.reciter) ?: return null
         val lits = lits(timing, ask)
         val fromMs = timing.startOf(ask.from).toLong()
@@ -263,6 +277,7 @@ object RecitationVideo {
     private const val TALL = "custom-tall"
     private const val WORDS = "words"
     private const val HIGHLIGHT = "highlight"
+    private const val MEANING = "meaning"
     private const val FRAMES = "video_frames"
     private const val FRAME_RATE = 30
     private const val QUALITY = 92

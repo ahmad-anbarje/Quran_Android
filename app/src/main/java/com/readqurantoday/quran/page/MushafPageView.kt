@@ -870,12 +870,13 @@ class MushafPageView @JvmOverloads constructor(
     // The lit word's transliteration, when the reader has it on; drawn last so it sits over the lines
     private fun tipLitWord(canvas: Canvas, top: Float) {
         if (litWord < 0) return
-        // A video's frames carry the sound of the words only, and nothing to tap
-        val video = context is Settings.OwnPhonetics
+        // A video's frames carry what the video asked for, the sound and the meaning each on its own, and nothing to tap
+        val own = context as? Settings.OwnPhonetics
+        val video = own != null
         val worded = Settings.translit(context)
         val said = if (worded) wordReading(context).of(litSurah, litAyah, litWord) else null
-        val means = if (worded && !video) WordMeaning.of(context, litSurah, litAyah, litWord) else null
-        if (video && said == null) return
+        val means = if (own?.meaning ?: worded) WordMeaning.of(context, litSurah, litAyah, litWord) else null
+        if (video && said == null && means == null) return
         val w = placed.firstOrNull {
             it[4].toInt() == litSurah && it[5].toInt() == litAyah && it[6].toInt() == litWord
         } ?: return

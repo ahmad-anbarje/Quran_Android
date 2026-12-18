@@ -68,6 +68,23 @@ python tools/play_upload.py --track internal --notes docs/release-notes.txt
 It uploads the bundle with the notes in `docs/release-notes.txt` and leaves the release as a draft on the track,
 to be checked and sent from Play Console. `--publish` sends it straight away. Needs `pip install google-api-python-client google-auth`.
 
+### Or from GitHub, with no computer
+
+**Actions → Release to Google Play → Run workflow** builds the signed bundle on GitHub and uploads it with
+`tools/play_upload.py`. It takes the version and the notes from the repo, so steps 1 and the notes come first, pushed
+to `main`. By default it goes to the internal track as a draft; tick **publish** to send it straight away.
+The Quran data checks are skipped there, since `Quran_Data` isn't beside the app.
+
+It needs four secrets in **Settings → Secrets and variables → Actions** (each pasted as text):
+
+- `UPLOAD_KEYSTORE_BASE64`: the upload key's `.jks` file in base64 (PowerShell:
+  `[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\Users\ahmad\AndroidKeys\readqurantoday-upload.jks")) | Set-Clipboard`).
+- `UPLOAD_STORE_PASSWORD`: its store password.
+- `UPLOAD_KEY_PASSWORD`: its key password (leave it out if it's the same as the store password).
+- `PLAY_SERVICE_ACCOUNT_JSON`: the whole text of `play-publisher.json`.
+
+The run stops if the bundle isn't signed with the upload key below.
+
 ## Testing on the phone before a release
 
 Debug builds install as a separate app, `com.readqurantoday.quran.dev`, next to the Play version,

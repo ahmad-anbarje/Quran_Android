@@ -21,7 +21,7 @@ import com.readqurantoday.quran.settings.Settings
  * Draws a recitation video's pictures. The page is drawn whole as the reader shows it; for a line or a word, each
  * word is drawn alone, every other ink clear, so nothing of the lines above and below or of the next word shows.
  */
-class VideoFrames(context: Context, private val style: Style, look: VideoLook, phonetics: Boolean) {
+class VideoFrames(context: Context, private val style: Style, look: VideoLook, phonetics: Boolean, meaning: Boolean) {
 
     enum class Style { WORD, LINE, PAGE }
 
@@ -33,6 +33,7 @@ class VideoFrames(context: Context, private val style: Style, look: VideoLook, p
     // The pages are drawn with the video's own choice of pronunciation, whatever the reader's
     private val context = object : ContextWrapper(context), Settings.OwnPhonetics {
         override val phonetics = phonetics && style == Style.PAGE
+        override val meaning = meaning && style == Style.PAGE
     }
     private val paper = look.paper
     private val ink = look.ink

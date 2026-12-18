@@ -1,10 +1,6 @@
 <ar>
-• يمكن إرفاق حتى أربع لقطات شاشة مع الملاحظات
-• علامة الإغلاق على الكلمة المحددة لا تغطي الآيات أثناء التلاوة، وتقليب الصفحة يزيل التحديد
-• التكبير باللمس، والترجمات ومعاني الكلمات والتفسير داخل التطبيق بأربع عشرة لغة
+• صانع الفيديو يعرض معنى الكلمة تحت نطقها في نمط الصفحة الكاملة
 </ar>
 <en-US>
-• Feedback can carry up to four screenshots
-• The close mark on a highlighted word no longer covers the ayahs during recitation, and turning the page clears the highlight
-• Pinch zoom, with translations, word meanings and tafsir built in, in fourteen languages
+• The video maker shows each word's meaning under its pronunciation in the full-page style
 </en-US>

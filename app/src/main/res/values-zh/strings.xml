@@ -412,6 +412,7 @@
     <string name="shape_strip">单行</string>
     <string name="video_highlight">为正在诵读的词着色</string>
     <string name="video_phonetics">在词上方显示读音</string>
+    <string name="video_meaning">在读音下方显示词义</string>
     <string name="goal_surahs_today">今日已读的目标章</string>
     <string name="surah_done">已完成</string>
     <string name="goal_met">完成</string>

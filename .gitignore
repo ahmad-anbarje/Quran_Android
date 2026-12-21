@@ -79,3 +79,4 @@ google-services.json
 .env
 .env.*
 secrets.properties
+__pycache__/

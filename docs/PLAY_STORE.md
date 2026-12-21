@@ -53,61 +53,7 @@ Play takes a YouTube link, not a file: **Grow users → Store presence → Main 
 
 Play search reads the name, the short description and the full description, in that order of weight. The name alone ("The Great Quran") is words thousands of apps share, so each field also carries what people type: «القرآن الكريم», Holy Quran, mushaf, Tajweed, tafsir, translation, word by word. Said once each, in sentences; repeated keywords are against Play's policy.
 
-**App name (≤ 30 chars)**
-
-- en: The Great Quran: Word by Word
-- ar: القرآن العظيم: مصحف المدينة
-
-**Short description (≤ 80 chars)**
-
-- en: Madinah Mushaf with word-by-word recitation, Tajweed, tafsir and translations.
-- ar: القرآن الكريم بمصحف المدينة: تلاوة تُضيء كل كلمة، مع التجويد والتفسير والترجمات
-
-**Full description**
-
-en:
-
-> The Great Quran is the Holy Quran (Al-Quran Al-Kareem) in the Madinah Mushaf, exactly as printed, page by page, in clear sharp type on any screen.
->
-> - Pinch to zoom up to three times, and the text stays sharp at every size
-> - Tajweed mushaf: every rule in its colour, and a card naming the rules of any word
-> - Tafsir al-Muyassar and 120+ translations of the Quran, following the recitation ayah by ayah
-> - Word by word: each word's meaning under its pronunciation
-> - A daily reading goal, khatma progress and reading statistics, and the surahs memorised (hifz)
-> - Each word lights up as it is recited, with its pronunciation in Latin letters above it
-> - Hear any word on its own to learn how it is said
-> - Hold any word to start the recitation from it
-> - Repeat an ayah, a page or a surah to memorise, and set the recitation speed
-> - Five recitations: Maher al-Muaiqly (two), Mishari al-Afasy, Yasser Ad-Dussary, Saad al-Ghamdi
-> - Download for offline listening, or save the recitation to your phone
-> - Keeps playing with the screen off, with controls on the lock screen and in quick settings
-> - Search the Quran by word, surah or page
-> - Save pages and continue where you left off
-> - Light, dark or follow the phone, with your own colours and text weight
-> - Turn pages by sliding or with a paper page-turn
-> - Arabic and English interface
-
-ar:
-
-> «القرآن العظيم» هو القرآن الكريم بمصحف المدينة المنورة كما هو مطبوع، صفحةً صفحة، بخط واضح على كل الشاشات.
->
-> - كبّر الصفحة بإصبعين حتى ثلاثة أضعاف، ويبقى الخط واضحًا حادًّا في كل حجم
-> - مصحف التجويد الملوّن: كل حكم بلونه، وبطاقة تسمّي أحكام أي كلمة
-> - التفسير الميسّر وأكثر من ١٢٠ ترجمة لمعاني القرآن، تتبع التلاوة آيةً آية
-> - كلمة بكلمة: معنى كل كلمة تحت نطقها
-> - ورد يومي للقراءة، ومتابعة الختمة وإحصاءات القراءة، والسور المحفوظة
-> - تُضاء كل كلمة لحظة تلاوتها، ويظهر نطقها بالحروف اللاتينية فوقها
-> - استمع إلى أي كلمة وحدها لتتعلّم نطقها
-> - اضغط مطوّلًا على أي كلمة لتبدأ التلاوة منها
-> - تكرار الآية أو الصفحة أو السورة للحفظ، مع التحكّم في سرعة التلاوة
-> - خمس تلاوات: ماهر المعيقلي (تلاوتان)، مشاري العفاسي، ياسر الدوسري، سعد الغامدي
-> - التنزيل للاستماع دون إنترنت، أو حفظ التلاوة في الهاتف
-> - تستمر التلاوة والشاشة مغلقة، مع أزرار التحكّم في شاشة القفل ولوحة الإعدادات السريعة
-> - البحث في القرآن بالكلمة أو السورة أو الصفحة
-> - حفظ الصفحات والمتابعة من حيث توقفت
-> - مظهر فاتح وداكن وحسب النظام، مع تخصيص الألوان وسماكة الخط
-> - تقليب الصفحات بالسحب أو بحركة تقليب الورق
-> - واجهة عربية وإنجليزية
+The listing itself (name, short and full description, per language) lives in `metadata/android/<language>/` and goes to Play with `python tools/play_listing.py push` (docs/RELEASE.md). Play's tags: Books & reference, Education, Religious text.
 
 **Category:** Books & Reference  **Contact email:** readqurantoday@outlook.com  **Website:** https://readqurantoday.com
 

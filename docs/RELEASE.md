@@ -85,6 +85,21 @@ It needs four secrets in **Settings → Secrets and variables → Actions** (eac
 
 The run stops if the bundle isn't signed with the upload key below.
 
+## Play from the terminal
+
+The same key gives three more tools, each a plain command (`pip install google-api-python-client google-auth`):
+
+- `python tools/play_vitals.py [--days 28]`: crash and ANR rates by day, against Play's limits, and the most frequent errors. Play shows nothing until enough people use the app.
+- `python tools/play_reviews.py`: the last 7 days' reviews (all Play gives), with any translation to English and the reply.
+  `--reply REVIEW_ID "text"` answers one.
+- `python tools/play_listing.py pull|push`: the store listing (name, short and full description) per language, in
+  `metadata/android/<language>/` as fastlane keeps it. `pull` writes Play's text there; `push` sends the languages
+  that differ, after checking Play's length limits. Change the listing in those files and push, never in Play Console,
+  or the next push undoes it.
+
+The key's Play Console rights for this: the three release permissions, view app information, manage store presence and
+reply to reviews. Vitals also need the Play Developer Reporting API on in Cloud project `read-quran-today-518410`.
+
 ## Testing on the phone before a release
 
 Debug builds install as a separate app, `com.readqurantoday.quran.dev`, next to the Play version,
@@ -128,5 +143,6 @@ A Google Cloud service account lets `tools/play_upload.py` upload releases. Its 
 
 - Kept beside the upload key: `C:\Users\ahmad\AndroidKeys\play-publisher.json`, with a copy in personal cloud storage
 - Named in the gitignored `keystore.properties`: `playKey=C:/Users/ahmad/AndroidKeys/play-publisher.json`
+- Cloud project `read-quran-today-518410`, account `play-publisher@read-quran-today-518410.iam.gserviceaccount.com`
 - Made once: Google Cloud Console → IAM → Service accounts → create one, then Keys → Add key → JSON; in Play Console →
   Users and permissions → Invite new users → the service account's email, with the app's release permissions

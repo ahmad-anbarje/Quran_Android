@@ -111,7 +111,7 @@ The mushaf prints بَعْدَ مَا (2:181, 8:6, 13:37) as one slot, but it is
 Open the project in Android Studio and run. Everything the app reads is in `app/src/main/assets`, so there is nothing to fetch first.
 
 - minSdk 24, target 36.
-- Release steps, signing and versioning: [docs/RELEASE.md](docs/RELEASE.md).
+- Release steps, signing and versioning, and the Play tools (upload, vitals, reviews, store listing in `metadata/android/`): [docs/RELEASE.md](docs/RELEASE.md).
 - Play Console answers and store text: [docs/PLAY_STORE.md](docs/PLAY_STORE.md).
 - House rules for the code and the design: [CLAUDE.md](CLAUDE.md).
 

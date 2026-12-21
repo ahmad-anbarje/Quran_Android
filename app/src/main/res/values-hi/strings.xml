@@ -182,7 +182,7 @@
     <string name="set_website">वेबसाइट</string>
     <string name="set_privacy">गोपनीयता नीति</string>
     <string name="set_credits">स्रोत और लाइसेंस</string>
-    <string name="credits_text">खोज, कॉपी और साझा करने के लिए क़ुरआन का पाठ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 के अंतर्गत, बिना बदलाव के।\n\nमुसहफ़ के पृष्ठों और सूरहों के नामों के फ़ॉन्ट: किंग फ़हद क़ुरआन मुद्रण परिसर।\n\nतिलावत की ऑडियो: अधिकार क़ारियों और उनके रिकॉर्डिंग प्रकाशकों के हैं।\n\nशब्द-दर-शब्द तिलावत: Tafsir Center for Quranic Studies, Quran.com के माध्यम से।\n\nलिप्यंतरण: Quran.com।\n\nCairo फ़ॉन्ट: SIL Open Font License 1.1, बड़े शून्य के साथ।\n\nGoogle की AndroidX और Media3 लाइब्रेरी, और Jared Rummler का ColorPicker: Apache License 2.0।</string>
+    <string name="credits_text">खोज, कॉपी और साझा करने के लिए क़ुरआन का पाठ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 के अंतर्गत, बिना बदलाव के।\n\nमुसहफ़ के पृष्ठों और सूरहों के नामों के फ़ॉन्ट: किंग फ़हद क़ुरआन मुद्रण परिसर।\n\nअर्थों के अनुवाद: पवित्र क़ुरआन का विश्वकोश, QuranEnc.com, हर एक अपने नाम और संस्करण के साथ; जिन भाषाओं में यह नहीं है उनके लिए Tanzil Project; और अंग्रेज़ी में Saheeh International।\n\nतफ़सीर अल-मुयस्सर: किंग फ़हद क़ुरआन मुद्रण परिसर।\n\nतिलावत की ऑडियो: अधिकार क़ारियों और उनके रिकॉर्डिंग प्रकाशकों के हैं।\n\nशब्द-दर-शब्द तिलावत: Tafsir Center for Quranic Studies, Quran.com के माध्यम से।\n\nलिप्यंतरण: Quran.com।\n\nCairo फ़ॉन्ट: SIL Open Font License 1.1, बड़े शून्य के साथ।\n\nGoogle की AndroidX और Media3 लाइब्रेरी, और Jared Rummler का ColorPicker: Apache License 2.0।</string>
 
     <string name="tab_achievements">उपलब्धियाँ</string>
     <string name="stats_read_time">पढ़ने का समय</string>

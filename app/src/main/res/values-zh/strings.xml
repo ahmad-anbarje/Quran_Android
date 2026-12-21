@@ -179,7 +179,7 @@
     <string name="set_website">网站</string>
     <string name="set_privacy">隐私政策</string>
     <string name="set_credits">来源与许可</string>
-    <string name="credits_text">用于搜索、复制和分享的古兰经文本：Tanzil Project，tanzil.net，依 Creative Commons Attribution 3.0 许可，未经修改。\n\n经页与章名字体：法赫德国王古兰经印刷厂。\n\n诵读音频：版权归诵读者及其录音发行方所有。\n\n逐词诵读：Tafsir Center for Quranic Studies，经由 Quran.com。\n\n音译：Quran.com。\n\nCairo 字体：SIL Open Font License 1.1，零已放大。\n\nGoogle 的 AndroidX 与 Media3 库，以及 Jared Rummler 的 ColorPicker：Apache License 2.0。</string>
+    <string name="credits_text">用于搜索、复制和分享的古兰经文本：Tanzil Project，tanzil.net，依 Creative Commons Attribution 3.0 许可，未经修改。\n\n经页与章名字体：法赫德国王古兰经印刷厂。\n\n经义译文：《尊贵古兰经百科》，QuranEnc.com，各附译本名称与版本；其未涵盖的语言取自 Tanzil Project；英文另有 Saheeh International。\n\n《简明经注》（al-Muyassar）：法赫德国王古兰经印刷厂。\n\n诵读音频：版权归诵读者及其录音发行方所有。\n\n逐词诵读：Tafsir Center for Quranic Studies，经由 Quran.com。\n\n音译：Quran.com。\n\nCairo 字体：SIL Open Font License 1.1，零已放大。\n\nGoogle 的 AndroidX 与 Media3 库，以及 Jared Rummler 的 ColorPicker：Apache License 2.0。</string>
 
     <string name="tab_achievements">成就</string>
     <string name="stats_read_time">阅读时间</string>

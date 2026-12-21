@@ -188,7 +188,7 @@
     <string name="set_website">Сайт</string>
     <string name="set_privacy">Политика конфиденциальности</string>
     <string name="set_credits">Источники и лицензии</string>
-    <string name="credits_text">Текст Корана для поиска, копирования и отправки: Tanzil Project, tanzil.net, по лицензии Creative Commons Attribution 3.0, без изменений.\n\nШрифты страниц мусхафа и названий сур: Комплекс короля Фахда по изданию Священного Корана.\n\nАудиозаписи чтения: права принадлежат чтецам и издателям записей.\n\nПословное чтение: Tafsir Center for Quranic Studies, через Quran.com.\n\nТранслитерация: Quran.com.\n\nШрифт Cairo: SIL Open Font License 1.1, с увеличенным нулём.\n\nБиблиотеки AndroidX и Media3 от Google и ColorPicker от Jared Rummler: Apache License 2.0.</string>
+    <string name="credits_text">Текст Корана для поиска, копирования и отправки: Tanzil Project, tanzil.net, по лицензии Creative Commons Attribution 3.0, без изменений.\n\nШрифты страниц мусхафа и названий сур: Комплекс короля Фахда по изданию Священного Корана.\n\nПереводы смыслов: Энциклопедия Священного Корана, QuranEnc.com, каждый с названием и версией; Tanzil Project для языков, которых там нет; и Saheeh International на английском.\n\nТафсир аль-Муяссар: Комплекс короля Фахда по изданию Священного Корана.\n\nАудиозаписи чтения: права принадлежат чтецам и издателям записей.\n\nПословное чтение: Tafsir Center for Quranic Studies, через Quran.com.\n\nТранслитерация: Quran.com.\n\nШрифт Cairo: SIL Open Font License 1.1, с увеличенным нулём.\n\nБиблиотеки AndroidX и Media3 от Google и ColorPicker от Jared Rummler: Apache License 2.0.</string>
 
     <string name="tab_achievements">Достижения</string>
     <string name="stats_read_time">Время чтения</string>

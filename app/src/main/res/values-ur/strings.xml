@@ -182,7 +182,7 @@
     <string name="set_website">ویب سائٹ</string>
     <string name="set_privacy">رازداری کی پالیسی</string>
     <string name="set_credits">ماخذ اور لائسنس</string>
-    <string name="credits_text">تلاش، نقل اور شیئر کے لیے قرآنی متن: Tanzil Project، tanzil.net، Creative Commons Attribution 3.0 کے تحت، بغیر تبدیلی کے۔\n\nمصحف کے صفحات اور سورتوں کے ناموں کے فونٹ: شاہ فہد قرآن پرنٹنگ کمپلیکس۔\n\nتلاوت کی آواز: حقوق قاریوں اور ان کے ریکارڈنگ ناشرین کے ہیں۔\n\nلفظ بہ لفظ تلاوت: Tafsir Center for Quranic Studies، بذریعہ Quran.com۔\n\nنقلِ حرفی: Quran.com۔\n\nCairo فونٹ: SIL Open Font License 1.1، بڑے صفر کے ساتھ۔\n\nGoogle کی AndroidX اور Media3 لائبریریاں، اور Jared Rummler کا ColorPicker: Apache License 2.0۔</string>
+    <string name="credits_text">تلاش، نقل اور شیئر کے لیے قرآنی متن: Tanzil Project، tanzil.net، Creative Commons Attribution 3.0 کے تحت، بغیر تبدیلی کے۔\n\nمصحف کے صفحات اور سورتوں کے ناموں کے فونٹ: شاہ فہد قرآن پرنٹنگ کمپلیکس۔\n\nمعانی کے تراجم: موسوعۃ القرآن الکریم، QuranEnc.com، ہر ترجمہ اپنے نام اور ورژن کے ساتھ؛ جن زبانوں کا وہ احاطہ نہیں کرتا ان کے لیے Tanzil Project؛ اور انگریزی میں Saheeh International۔\n\nالتفسیر المیسر: شاہ فہد قرآن پرنٹنگ کمپلیکس۔\n\nتلاوت کی آواز: حقوق قاریوں اور ان کے ریکارڈنگ ناشرین کے ہیں۔\n\nلفظ بہ لفظ تلاوت: Tafsir Center for Quranic Studies، بذریعہ Quran.com۔\n\nنقلِ حرفی: Quran.com۔\n\nCairo فونٹ: SIL Open Font License 1.1، بڑے صفر کے ساتھ۔\n\nGoogle کی AndroidX اور Media3 لائبریریاں، اور Jared Rummler کا ColorPicker: Apache License 2.0۔</string>
 
     <string name="tab_achievements">کامیابیاں</string>
     <string name="stats_read_time">پڑھنے کا وقت</string>

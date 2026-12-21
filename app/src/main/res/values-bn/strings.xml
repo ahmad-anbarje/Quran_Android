@@ -182,7 +182,7 @@
     <string name="set_website">ওয়েবসাইট</string>
     <string name="set_privacy">গোপনীয়তা নীতি</string>
     <string name="set_credits">উৎস ও লাইসেন্স</string>
-    <string name="credits_text">খোঁজা, কপি ও শেয়ারের জন্য কুরআনের পাঠ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0-এর অধীনে, অপরিবর্তিত।\n\nমুসহাফের পৃষ্ঠা ও সূরার নামের ফন্ট: বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স।\n\nতিলাওয়াতের অডিও: স্বত্ব কারী ও তাঁদের রেকর্ডিং প্রকাশকদের।\n\nশব্দে শব্দে তিলাওয়াত: Tafsir Center for Quranic Studies, Quran.com-এর মাধ্যমে।\n\nপ্রতিবর্ণীকরণ: Quran.com।\n\nCairo ফন্ট: SIL Open Font License 1.1, বড় করা শূন্যসহ।\n\nGoogle-এর AndroidX ও Media3 লাইব্রেরি, এবং Jared Rummler-এর ColorPicker: Apache License 2.0।</string>
+    <string name="credits_text">খোঁজা, কপি ও শেয়ারের জন্য কুরআনের পাঠ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0-এর অধীনে, অপরিবর্তিত।\n\nমুসহাফের পৃষ্ঠা ও সূরার নামের ফন্ট: বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স।\n\nঅর্থের অনুবাদ: পবিত্র কুরআনের বিশ্বকোষ, QuranEnc.com, প্রতিটির নাম ও সংস্করণসহ; যে ভাষাগুলো এতে নেই সেগুলোর জন্য Tanzil Project; এবং ইংরেজিতে Saheeh International।\n\nতাফসীর আল-মুয়াসসার: বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স।\n\nতিলাওয়াতের অডিও: স্বত্ব কারী ও তাঁদের রেকর্ডিং প্রকাশকদের।\n\nশব্দে শব্দে তিলাওয়াত: Tafsir Center for Quranic Studies, Quran.com-এর মাধ্যমে।\n\nপ্রতিবর্ণীকরণ: Quran.com।\n\nCairo ফন্ট: SIL Open Font License 1.1, বড় করা শূন্যসহ।\n\nGoogle-এর AndroidX ও Media3 লাইব্রেরি, এবং Jared Rummler-এর ColorPicker: Apache License 2.0।</string>
 
     <string name="tab_achievements">অর্জন</string>
     <string name="stats_read_time">পড়ার সময়</string>

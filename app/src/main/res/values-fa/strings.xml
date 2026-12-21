@@ -182,7 +182,7 @@
     <string name="set_website">وب‌سایت</string>
     <string name="set_privacy">سیاست حریم خصوصی</string>
     <string name="set_credits">منابع و مجوزها</string>
-    <string name="credits_text">متن قرآن برای جستجو، رونوشت و هم‌رسانی: Tanzil Project، tanzil.net، تحت Creative Commons Attribution 3.0، بدون تغییر.\n\nقلم‌های صفحات مصحف و نام سوره‌ها: مجتمع ملک فهد برای چاپ قرآن کریم.\n\nصدای تلاوت‌ها: حقوق از آنِ قاریان و ناشران ضبط آنان است.\n\nتلاوت واژه‌به‌واژه: Tafsir Center for Quranic Studies، از طریق Quran.com.\n\nآوانگاری: Quran.com.\n\nقلم Cairo: SIL Open Font License 1.1، با صفر بزرگ‌شده.\n\nکتابخانه‌های AndroidX و Media3 از Google و ColorPicker از Jared Rummler: Apache License 2.0.</string>
+    <string name="credits_text">متن قرآن برای جستجو، رونوشت و هم‌رسانی: Tanzil Project، tanzil.net، تحت Creative Commons Attribution 3.0، بدون تغییر.\n\nقلم‌های صفحات مصحف و نام سوره‌ها: مجتمع ملک فهد برای چاپ قرآن کریم.\n\nترجمه‌های معانی: دانشنامهٔ قرآن کریم، QuranEnc.com، هر یک با نام و نسخهٔ خود؛ Tanzil Project برای زبان‌هایی که پوشش نمی‌دهد؛ و Saheeh International به انگلیسی.\n\nالتفسیر المیسر: مجتمع ملک فهد برای چاپ قرآن کریم.\n\nصدای تلاوت‌ها: حقوق از آنِ قاریان و ناشران ضبط آنان است.\n\nتلاوت واژه‌به‌واژه: Tafsir Center for Quranic Studies، از طریق Quran.com.\n\nآوانگاری: Quran.com.\n\nقلم Cairo: SIL Open Font License 1.1، با صفر بزرگ‌شده.\n\nکتابخانه‌های AndroidX و Media3 از Google و ColorPicker از Jared Rummler: Apache License 2.0.</string>
 
     <string name="tab_achievements">دستاوردها</string>
     <string name="stats_read_time">زمان خواندن</string>

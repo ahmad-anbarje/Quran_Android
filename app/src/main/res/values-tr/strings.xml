@@ -182,7 +182,7 @@
     <string name="set_website">Web sitesi</string>
     <string name="set_privacy">Gizlilik politikası</string>
     <string name="set_credits">Kaynaklar ve lisanslar</string>
-    <string name="credits_text">Arama, kopyalama ve paylaşma için Kur\'an metni: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 kapsamında, değiştirilmeden.\n\nMushaf sayfası ve sure adı yazı tipleri: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi.\n\nTilavet sesleri: haklar karilere ve kayıt yayıncılarına aittir.\n\nKelime kelime tilavet: Tafsir Center for Quranic Studies, Quran.com aracılığıyla.\n\nTransliterasyon: Quran.com.\n\nCairo yazı tipi: SIL Open Font License 1.1, büyütülmüş sıfırla.\n\nGoogle\'ın AndroidX ve Media3 kütüphaneleri ile Jared Rummler\'ın ColorPicker\'ı: Apache License 2.0.</string>
+    <string name="credits_text">Arama, kopyalama ve paylaşma için Kur\'an metni: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 kapsamında, değiştirilmeden.\n\nMushaf sayfası ve sure adı yazı tipleri: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi.\n\nMeal çevirileri: Kur\'an-ı Kerim Ansiklopedisi, QuranEnc.com, her biri adı ve sürümüyle; kapsamadığı diller için Tanzil Project; ve İngilizce Saheeh International.\n\nTefsir el-Müyesser: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi.\n\nTilavet sesleri: haklar karilere ve kayıt yayıncılarına aittir.\n\nKelime kelime tilavet: Tafsir Center for Quranic Studies, Quran.com aracılığıyla.\n\nTransliterasyon: Quran.com.\n\nCairo yazı tipi: SIL Open Font License 1.1, büyütülmüş sıfırla.\n\nGoogle\'ın AndroidX ve Media3 kütüphaneleri ile Jared Rummler\'ın ColorPicker\'ı: Apache License 2.0.</string>
 
     <string name="tab_achievements">Başarılar</string>
     <string name="stats_read_time">Okuma süresi</string>

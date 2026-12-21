@@ -4,6 +4,7 @@
 # Usage: python tools/play_upload.py --track internal|alpha|production --notes docs/release-notes.txt [--publish]
 #   notes file: one block per language, as Play Console takes them: <ar>…</ar> <en-US>…</en-US>
 import argparse, os, re
+import google_auth_httplib2, httplib2
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
@@ -30,7 +31,11 @@ if not notes:
     raise SystemExit('no <language>…</language> blocks in ' + args.notes)
 
 creds = service_account.Credentials.from_service_account_file(key, scopes=['https://www.googleapis.com/auth/androidpublisher'])
-play = build('androidpublisher', 'v3', credentials=creds, cache_discovery=False)
+# Play answers the last chunk only once the whole bundle is processed, well past the default 60 s
+raw = httplib2.Http(timeout=600)
+raw.redirect_codes = raw.redirect_codes - {308}  # 308 means "send the next chunk", as googleapiclient's build_http sets
+http = google_auth_httplib2.AuthorizedHttp(creds, http=raw)
+play = build('androidpublisher', 'v3', http=http, cache_discovery=False)
 edits = play.edits()
 
 edit = edits.insert(packageName=PACKAGE, body={}).execute()['id']
@@ -39,7 +44,7 @@ media = MediaFileUpload(BUNDLE, mimetype='application/octet-stream', resumable=T
 upload = edits.bundles().upload(packageName=PACKAGE, editId=edit, media_body=media)
 done = None
 while done is None:
-    sent, done = upload.next_chunk()
+    sent, done = upload.next_chunk(num_retries=5)
     if sent:
         print(f'  {int(sent.progress() * 100)}%')
 code = done['versionCode']

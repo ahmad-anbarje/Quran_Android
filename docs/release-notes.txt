@@ -1,6 +1,16 @@
 <ar>
-• صانع الفيديو يعرض نطق الكلمة المقروءة وترجمتها فوقها في كل الأنماط، كما في شاشة القراءة، ولكل منهما خيار مستقل
+• صانع الفيديو يعرض نطق الكلمة المقروءة وترجمتها فوقها في كل الأنماط
+• إطار جديد للصفحة، ورقم الصفحة في خرطوشة أسفلها
+• المظهر الزمردي يظهر في كل الشاشات
+• ترجمات المعاني محدّثة، ومنها الكتالانية، ومع كل ترجمة اسمها ورقم إصدارها ومصدرها
+• المصادر والتراخيص تذكر مصادر الترجمات والتفسير
+• إصلاحات في البحث والعلامات
 </ar>
 <en-US>
-• The video maker shows the recited word's pronunciation and translation over it in every style, as the reading screen does, each with its own switch
+• The video maker shows the recited word's pronunciation and translation over it in every style
+• A new page frame, with the page number in a cartouche at its foot
+• The emerald look now shows on every screen
+• Updated translations of the meanings, Catalan among them, each with its name, version and source
+• Sources and licences name the sources of the translations and the tafsir
+• Fixes in search and bookmarks
 </en-US>

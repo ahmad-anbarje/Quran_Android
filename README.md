@@ -113,6 +113,7 @@ Open the project in Android Studio and run. Everything the app reads is in `app/
 - minSdk 24, target 36.
 - Release steps, signing and versioning, and the Play tools (upload, vitals, reviews, store listing in `metadata/android/`): [docs/RELEASE.md](docs/RELEASE.md).
 - Play Console answers and store text: [docs/PLAY_STORE.md](docs/PLAY_STORE.md).
+- The social accounts, their bios, links and what to post: [docs/SOCIAL.md](docs/SOCIAL.md).
 - House rules for the code and the design: [CLAUDE.md](CLAUDE.md).
 
 Store art is generated from the app's own icon paths:

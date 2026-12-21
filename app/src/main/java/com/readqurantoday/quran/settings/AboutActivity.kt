@@ -7,8 +7,12 @@ import android.widget.TextView
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.ui.CardsActivity
 import com.readqurantoday.quran.ui.DOCKER_URL
+import com.readqurantoday.quran.ui.FACEBOOK_URL
+import com.readqurantoday.quran.ui.INSTAGRAM_URL
 import com.readqurantoday.quran.ui.SITE_URL
 import com.readqurantoday.quran.ui.SOURCE_URL
+import com.readqurantoday.quran.ui.THREADS_URL
+import com.readqurantoday.quran.ui.TIKTOK_URL
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.openLink
 
@@ -24,6 +28,10 @@ class AboutActivity : CardsActivity(R.string.set_about) {
         layoutInflater.card(into, R.string.about_privacy, listOf(note(into, R.string.stats_private)))
         layoutInflater.card(into, R.string.about_links, listOf(
             link(into, R.string.set_website, R.string.site_host, SITE_URL),
+            link(into, R.string.instagram, R.string.instagram_host, INSTAGRAM_URL),
+            link(into, R.string.facebook, R.string.facebook_host, FACEBOOK_URL),
+            link(into, R.string.threads, R.string.threads_host, THREADS_URL),
+            link(into, R.string.tiktok, R.string.tiktok_host, TIKTOK_URL),
             link(into, R.string.about_source, R.string.source_host, SOURCE_URL),
             link(into, R.string.about_docker, R.string.docker_host, DOCKER_URL)
         ))

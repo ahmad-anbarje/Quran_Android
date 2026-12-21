@@ -1,6 +1,7 @@
 package com.readqurantoday.quran.settings
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
@@ -71,12 +72,15 @@ object Settings {
 
     fun setLook(context: Context, look: Int) = store(context).edit { putInt(LOOK, look) }
 
-    /** [base] in the look chosen. The emerald look's resources are filed under the desk UI mode, which no phone is in, so a screen put in that mode draws from them. */
-    fun inLook(base: Context): Context {
-        if (look(base) != LOOK_EMERALD) return base
-        val config = Configuration(base.resources.configuration)
-        config.uiMode = (config.uiMode and Configuration.UI_MODE_TYPE_MASK.inv()) or Configuration.UI_MODE_TYPE_DESK
-        return base.createConfigurationContext(config)
+    /**
+     * The override that puts a screen now in [uiMode] into the look chosen, null for the classic one. The emerald look's
+     * resources are filed under the desk UI mode, which no phone is in, so a screen put in that mode draws from them.
+     */
+    fun lookOverride(context: Context, uiMode: Int): Configuration? {
+        if (look(context) != LOOK_EMERALD) return null
+        return Configuration().apply {
+            this.uiMode = (uiMode and Configuration.UI_MODE_TYPE_MASK.inv()) or Configuration.UI_MODE_TYPE_DESK
+        }
     }
 
     private const val STYLE_ADVANCED = "style-advanced"
@@ -249,7 +253,7 @@ object Settings {
     private const val PAGES_KEPT = Mushaf.PAGES
 
     /** Surahs read lately, newest first, each at the page it was left on. */
-    fun recent(ctx: Context): List<Read> = reads(ctx, RECENT)
+    private fun recent(ctx: Context): List<Read> = reads(ctx, RECENT)
 
     /** Pages read lately, newest first, each once. Until any were kept, the surahs' last pages stand in. */
     fun recentPages(ctx: Context): List<Read> =
@@ -286,12 +290,76 @@ object Settings {
     private fun restyled() { styleVersion++ }
 
     private const val PAGE_FRAME = "page-frame"
+    private const val HEAD_GUIDES = "head-guides"
 
-    /** Whether the page wears its band, almonds and rule; the labels' cartouches stay either way. Day and night each keep their own. */
-    fun pageFrame(ctx: Context) = store(ctx).getBoolean(themed(ctx, PAGE_FRAME), true)
+    /** Test builds only: red lines where the status band, the border and the camera end. */
+    fun headGuides(ctx: Context) = pageTuning(ctx) && store(ctx).getBoolean(HEAD_GUIDES, false)
+
+    /** Whether this is a debuggable test build, not the Play one. */
+    fun testBuild(ctx: Context) = ctx.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+
+    /** Whether a test build offers the page tuning switches; off until the page is tuned again. */
+    fun pageTuning(ctx: Context) = PAGE_TUNING && testBuild(ctx)
+
+    private const val PAGE_TUNING = false
+
+    private const val TUNE = "tune-"
+    private const val TUNE_ON = "tune-on-"
+    private const val TUNE_PANEL = "tune-panel"
+
+    /** Test builds only: the page measures' steppers shown over the reader. */
+    fun tunePanel(ctx: Context) = pageTuning(ctx) && store(ctx).getBoolean(TUNE_PANEL, false)
+
+    /** While the tuning panel shows: a page switch set by hand, else [default]. */
+    fun tuneOn(ctx: Context, key: String, default: Boolean) =
+        if (tunePanel(ctx)) store(ctx).getBoolean(TUNE_ON + key, default) else default
+
+    fun setTuneOn(ctx: Context, key: String, on: Boolean) {
+        store(ctx).edit { putBoolean(TUNE_ON + key, on) }
+        restyled()
+    }
+
+    fun resetTune(ctx: Context, keys: List<String>) {
+        store(ctx).edit { keys.forEach { remove(TUNE + it); remove(TUNE_ON + it) } }
+        restyled()
+    }
+
+    fun setTunePanel(ctx: Context, on: Boolean) = store(ctx).edit { putBoolean(TUNE_PANEL, on) }
+
+    /** While the tuning panel shows: a page measure set by hand, else [default]. */
+    fun tune(ctx: Context, key: String, default: Int) =
+        if (tunePanel(ctx)) store(ctx).getInt(TUNE + key, default) else default
+
+    // Keys an earlier test build kept as another kind, dropped so they read as their default
+    fun dropStaleTune(ctx: Context) {
+        val all = store(ctx).all
+        store(ctx).edit {
+            all.forEach { (k, v) -> if (k.startsWith(TUNE) && !k.startsWith(TUNE_ON) && v !is Int && k != TUNE_PANEL) remove(k) }
+        }
+    }
+
+    fun setTune(ctx: Context, key: String, value: Int) {
+        store(ctx).edit { putInt(TUNE + key, value) }
+        restyled()
+    }
+
+    fun setHeadGuides(ctx: Context, on: Boolean) {
+        store(ctx).edit { putBoolean(HEAD_GUIDES, on) }
+        restyled()
+    }
+
+    /** Whether the page wears its band, almonds and rule, by day and by night alike; the labels' cartouches stay either way. */
+    fun pageFrame(ctx: Context) = store(ctx).run {
+        // Before one switch, day and night each kept their own; the day's choice carries over
+        if (contains(PAGE_FRAME)) getBoolean(PAGE_FRAME, true) else getBoolean("$PAGE_FRAME-day", true)
+    }
 
     fun setPageFrame(ctx: Context, on: Boolean) {
-        store(ctx).edit { putBoolean(themed(ctx, PAGE_FRAME), on) }
+        store(ctx).edit {
+            putBoolean(PAGE_FRAME, on)
+            remove("$PAGE_FRAME-day")
+            remove("$PAGE_FRAME-night")
+        }
         restyled()
     }
 

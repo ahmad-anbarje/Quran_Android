@@ -55,7 +55,6 @@
     <string name="theme_dark">Sombre</string>
     <string name="marks_col_saved">Signets</string>
     <string name="no_marks">Aucune page enregistrée</string>
-    <string name="no_recent">Rien n\'a encore été lu</string>
     <string name="ago_now">À l\'instant</string>
     <plurals name="ago_minutes">
         <item quantity="one">il y a %1$s min</item>
@@ -72,7 +71,6 @@
         <item quantity="many">il y a %1$s jours</item>
         <item quantity="other">il y a %1$s jours</item>
     </plurals>
-    <string name="place_progress">Page %1$s sur %2$s de la sourate</string>
     <string name="remove_mark">Retirer des signets</string>
     <string name="mark_short">Enregistrer</string>
     <string name="set_language">Langue</string>
@@ -179,7 +177,7 @@
     <string name="fb_too_many">Trop de messages envoyés, réessayez plus tard</string>
     <string name="fb_failed">Envoi impossible pour le moment. L\'envoyer par e-mail ?</string>
     <string name="set_about">À propos</string>
-    <string name="about_text">Le Coran tel qu\'écrit dans le Mushaf de Médine (deuxième édition) du Complexe du Roi Fahd pour l\'impression du Noble Coran, avec une récitation qui suit les mots.\n\nGratuit et open source.</string>
+    <string name="about_text">Le Coran tel qu\'écrit dans le Mushaf de Médine (quatrième édition) du Complexe du Roi Fahd pour l\'impression du Noble Coran, avec une récitation qui suit les mots.\n\nGratuit et open source.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_links">Liens</string>
     <string name="about_source">Code source sur GitHub</string>
@@ -449,7 +447,6 @@
     <string name="pt_by_quick">La plus rapide d\'abord</string>
     <string name="day_other_whole">Autres sourates terminées</string>
     <string name="places_tab_today">Pages du jour</string>
-    <string name="places_tab_places">Derniers endroits</string>
     <string name="tajweed_legend">Couleurs du tajwid</string>
     <string name="tajweed_necessary">Madd nécessaire (6 temps)</string>
     <string name="tajweed_obligatory">Madd lié (4 ou 5 temps)</string>
@@ -472,7 +469,7 @@
     <string name="meaning_source">Source : %1$s</string>
     <string name="meaning_muyassar">Al-Muyassar · Complexe du Roi Fahd (arabe)</string>
     <string name="meaning_complex">Complexe du Roi Fahd</string>
-    <string name="source_quranenc">QuranEnc, Encyclopédie du Noble Coran</string>
+    <string name="meaning_version">version %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Langue et traducteur</string>
     <string name="set_word_tip">Prononciation et sens au-dessus du mot</string>

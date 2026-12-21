@@ -55,7 +55,6 @@
     <string name="theme_dark">গাঢ়</string>
     <string name="marks_col_saved">বুকমার্ক</string>
     <string name="no_marks">কোনো সংরক্ষিত পৃষ্ঠা নেই</string>
-    <string name="no_recent">এখনো কিছু পড়া হয়নি</string>
     <string name="ago_now">এইমাত্র</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s মিনিট আগে</item>
@@ -69,7 +68,6 @@
         <item quantity="one">গতকাল</item>
         <item quantity="other">%1$s দিন আগে</item>
     </plurals>
-    <string name="place_progress">সূরার %2$s পৃষ্ঠার মধ্যে %1$s</string>
     <string name="remove_mark">সংরক্ষিত থেকে সরান</string>
     <string name="mark_short">সংরক্ষণ</string>
     <string name="set_language">ভাষা</string>
@@ -176,7 +174,7 @@
     <string name="fb_too_many">অনেক বেশি বার্তা পাঠানো হয়েছে, পরে চেষ্টা করুন</string>
     <string name="fb_failed">এখন পাঠানো যায়নি। ইমেইলে পাঠাবেন?</string>
     <string name="set_about">পরিচিতি</string>
-    <string name="about_text">বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্সের মদীনা মুসহাফ (দ্বিতীয় সংস্করণ) অনুযায়ী লেখা কুরআন, শব্দের সাথে সাথে চলা তিলাওয়াতসহ।\n\nবিনামূল্যে ও ওপেন সোর্স।</string>
+    <string name="about_text">বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্সের মদীনা মুসহাফ (চতুর্থ সংস্করণ) অনুযায়ী লেখা কুরআন, শব্দের সাথে সাথে চলা তিলাওয়াতসহ।\n\nবিনামূল্যে ও ওপেন সোর্স।</string>
     <string name="about_version">সংস্করণ %1$s</string>
     <string name="about_links">লিংক</string>
     <string name="about_source">GitHub-এ সোর্স কোড</string>
@@ -438,7 +436,6 @@
     <string name="pt_by_quick">সবচেয়ে দ্রুত আগে</string>
     <string name="day_other_whole">সম্পন্ন অন্যান্য সূরা</string>
     <string name="places_tab_today">আজকের পৃষ্ঠা</string>
-    <string name="places_tab_places">শেষ স্থান</string>
     <string name="tajweed_legend">তাজবীদের রং</string>
     <string name="tajweed_necessary">মাদ্দে লাযিম (৬ হরকত)</string>
     <string name="tajweed_obligatory">মাদ্দে মুত্তাসিল (৪ বা ৫ হরকত)</string>
@@ -461,7 +458,7 @@
     <string name="meaning_source">উৎস: %1$s</string>
     <string name="meaning_muyassar">আল-মুয়াস্সার · বাদশাহ ফাহাদ কমপ্লেক্স (আরবি)</string>
     <string name="meaning_complex">বাদশাহ ফাহাদ কমপ্লেক্স</string>
-    <string name="source_quranenc">QuranEnc, পবিত্র কুরআনের বিশ্বকোষ</string>
+    <string name="meaning_version">সংস্করণ %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">ভাষা ও অনুবাদক</string>
     <string name="set_word_tip">শব্দের উপরে উচ্চারণ ও অর্থ</string>

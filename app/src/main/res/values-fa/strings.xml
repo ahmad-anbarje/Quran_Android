@@ -55,7 +55,6 @@
     <string name="theme_dark">تیره</string>
     <string name="marks_col_saved">نشانه‌ها</string>
     <string name="no_marks">صفحهٔ ذخیره‌شده‌ای نیست</string>
-    <string name="no_recent">هنوز چیزی خوانده نشده</string>
     <string name="ago_now">همین الان</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s دقیقه پیش</item>
@@ -69,7 +68,6 @@
         <item quantity="one">دیروز</item>
         <item quantity="other">%1$s روز پیش</item>
     </plurals>
-    <string name="place_progress">صفحهٔ %1$s از %2$s در سوره</string>
     <string name="remove_mark">حذف از ذخیره‌ها</string>
     <string name="mark_short">ذخیره</string>
     <string name="set_language">زبان</string>
@@ -176,7 +174,7 @@
     <string name="fb_too_many">پیام‌های زیادی فرستاده شده، لطفاً بعداً تلاش کنید</string>
     <string name="fb_failed">اکنون فرستاده نشد. با ایمیل فرستاده شود؟</string>
     <string name="set_about">درباره</string>
-    <string name="about_text">قرآن به رسم مصحف مدینه (ویرایش دوم) از مجتمع ملک فهد برای چاپ قرآن کریم، با تلاوتی که واژه‌به‌واژه همراه می‌شود.\n\nرایگان و متن‌باز.</string>
+    <string name="about_text">قرآن به رسم مصحف مدینه (ویرایش چهارم) از مجتمع ملک فهد برای چاپ قرآن کریم، با تلاوتی که واژه‌به‌واژه همراه می‌شود.\n\nرایگان و متن‌باز.</string>
     <string name="about_version">نسخهٔ %1$s</string>
     <string name="about_links">پیوندها</string>
     <string name="about_source">کد منبع در GitHub</string>
@@ -438,7 +436,6 @@
     <string name="pt_by_quick">تندترین نخست</string>
     <string name="day_other_whole">سوره‌های دیگر پایان‌یافته</string>
     <string name="places_tab_today">صفحات امروز</string>
-    <string name="places_tab_places">جاهای اخیر</string>
     <string name="tajweed_legend">رنگ‌های تجوید</string>
     <string name="tajweed_necessary">مد لازم (۶ حرکت)</string>
     <string name="tajweed_obligatory">مد متصل (۴ یا ۵ حرکت)</string>
@@ -461,7 +458,7 @@
     <string name="meaning_source">منبع: %1$s</string>
     <string name="meaning_muyassar">المیسر · مجتمع ملک فهد (عربی)</string>
     <string name="meaning_complex">مجتمع ملک فهد</string>
-    <string name="source_quranenc">QuranEnc، دانشنامهٔ قرآن کریم</string>
+    <string name="meaning_version">نسخهٔ %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">زبان و مترجم</string>
     <string name="set_word_tip">تلفظ و معنا بالای واژه</string>

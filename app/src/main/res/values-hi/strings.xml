@@ -55,7 +55,6 @@
     <string name="theme_dark">गहरी</string>
     <string name="marks_col_saved">बुकमार्क</string>
     <string name="no_marks">कोई सहेजा गया पृष्ठ नहीं</string>
-    <string name="no_recent">अभी कुछ नहीं पढ़ा गया</string>
     <string name="ago_now">अभी</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s मिनट पहले</item>
@@ -69,7 +68,6 @@
         <item quantity="one">कल</item>
         <item quantity="other">%1$s दिन पहले</item>
     </plurals>
-    <string name="place_progress">सूरह में पृष्ठ %1$s / %2$s</string>
     <string name="remove_mark">सहेजे गए से हटाएँ</string>
     <string name="mark_short">सहेजें</string>
     <string name="set_language">भाषा</string>
@@ -176,7 +174,7 @@
     <string name="fb_too_many">बहुत अधिक संदेश भेजे गए, कृपया बाद में प्रयास करें</string>
     <string name="fb_failed">अभी भेजा नहीं जा सका। ईमेल से भेजें?</string>
     <string name="set_about">परिचय</string>
-    <string name="about_text">क़ुरआन, किंग फ़हद क़ुरआन मुद्रण परिसर के मदीना मुसहफ़ (दूसरा संस्करण) के अनुसार लिखा हुआ, शब्दों के साथ चलने वाली तिलावत सहित।\n\nनिःशुल्क और ओपन सोर्स।</string>
+    <string name="about_text">क़ुरआन, किंग फ़हद क़ुरआन मुद्रण परिसर के मदीना मुसहफ़ (चौथा संस्करण) के अनुसार लिखा हुआ, शब्दों के साथ चलने वाली तिलावत सहित।\n\nनिःशुल्क और ओपन सोर्स।</string>
     <string name="about_version">संस्करण %1$s</string>
     <string name="about_links">लिंक</string>
     <string name="about_source">GitHub पर सोर्स कोड</string>
@@ -438,7 +436,6 @@
     <string name="pt_by_quick">सबसे तेज़ पहले</string>
     <string name="day_other_whole">पूरी की गई अन्य सूरहें</string>
     <string name="places_tab_today">आज के पृष्ठ</string>
-    <string name="places_tab_places">पिछले स्थान</string>
     <string name="tajweed_legend">तजवीद के रंग</string>
     <string name="tajweed_necessary">मद्द-ए-लाज़िम (6 हरकतें)</string>
     <string name="tajweed_obligatory">मद्द-ए-मुत्तसिल (4 या 5 हरकतें)</string>
@@ -461,7 +458,7 @@
     <string name="meaning_source">स्रोत: %1$s</string>
     <string name="meaning_muyassar">अल-मुयस्सर · किंग फ़हद परिसर (अरबी)</string>
     <string name="meaning_complex">किंग फ़हद परिसर</string>
-    <string name="source_quranenc">QuranEnc, पवित्र क़ुरआन का विश्वकोश</string>
+    <string name="meaning_version">संस्करण %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">भाषा और अनुवादक</string>
     <string name="set_word_tip">शब्द के ऊपर उच्चारण और अर्थ</string>

@@ -56,7 +56,6 @@
     <string name="theme_dark">Dark</string>
     <string name="marks_col_saved">Bookmarks</string>
     <string name="no_marks">No saved pages</string>
-    <string name="no_recent">Nothing read yet</string>
     <string name="ago_now">Just now</string>
     <plurals name="ago_minutes">
         <item quantity="one">1 min ago</item>
@@ -70,7 +69,6 @@
         <item quantity="one">Yesterday</item>
         <item quantity="other">%1$s days ago</item>
     </plurals>
-    <string name="place_progress">Page %1$s of %2$s in the surah</string>
     <string name="remove_mark">Remove from saved</string>
     <string name="mark_short">Save</string>
     <string name="set_language">Language</string>
@@ -177,7 +175,7 @@
     <string name="fb_too_many">Too many messages sent, please try later</string>
     <string name="fb_failed">Could not send right now. Send it by email instead?</string>
     <string name="set_about">About</string>
-    <string name="about_text">The Quran as written in the Madinah Mushaf (second edition) from the King Fahd Glorious Quran Printing Complex, with recitation that follows the words.\n\nFree and open source.</string>
+    <string name="about_text">The Quran as written in the Madinah Mushaf (fourth edition) from the King Fahd Glorious Quran Printing Complex, with recitation that follows the words.\n\nFree and open source.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_links">Links</string>
     <string name="about_source">Source code on GitHub</string>
@@ -444,7 +442,6 @@
     <string name="pt_by_quick">Quickest first</string>
     <string name="day_other_whole">Other surahs completed</string>
     <string name="places_tab_today">Pages today</string>
-    <string name="places_tab_places">Last places</string>
     <string name="tajweed_legend">Tajweed colours</string>
     <string name="tajweed_necessary">Necessary madd (6 counts)</string>
     <string name="tajweed_obligatory">Connected madd (4 or 5 counts)</string>
@@ -468,7 +465,7 @@
     <string name="meaning_source">Source: %1$s</string>
     <string name="meaning_muyassar">Al-Muyassar · King Fahd Complex (Arabic)</string>
     <string name="meaning_complex">King Fahd Complex</string>
-    <string name="source_quranenc">QuranEnc, Encyclopedia of the Noble Quran</string>
+    <string name="meaning_version">version %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Language and translator</string>
     <string name="set_word_tip">Pronunciation and meaning over the word</string>

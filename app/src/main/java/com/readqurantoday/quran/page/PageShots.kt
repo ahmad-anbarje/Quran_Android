@@ -33,6 +33,19 @@ class PageShots(private val context: Context, private val landed: (Int) -> Unit)
             field = value
             shots.clear()
         }
+    /** The camera's span and the screen's corner radius, as the reader's pages have them. */
+    var camera: ClosedFloatingPointRange<Float>? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            shots.clear()
+        }
+    var corner = 0f
+        set(value) {
+            if (field == value) return
+            field = value
+            shots.clear()
+        }
     private val main = Handler(Looper.getMainLooper())
     private val raster = Executors.newSingleThreadExecutor { r -> Thread(r, "page-shots") }
 
@@ -106,6 +119,8 @@ class PageShots(private val context: Context, private val landed: (Int) -> Unit)
     /* The page as the reader draws it at rest: unzoomed, unscrolled, no word lit. */
     private fun record(page: Int, width: Int, height: Int): Picture {
         painter.headroom = headroom
+        painter.camera = camera
+        painter.corner = corner
         painter.show(page)
         painter.measure(
             View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),

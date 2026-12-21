@@ -21,5 +21,7 @@
     <color name="medal_ornament">#C9A24A</color>
     <color name="medal_disc">#17302A</color>
     <color name="gold">#B8954A</color>
+    <color name="num_edge">@color/gold</color>
     <color name="num_ground">#1F7A69</color>
+    <color name="frame_night">#5C605D</color>
 </resources>

@@ -55,7 +55,6 @@
     <string name="theme_dark">Dunkel</string>
     <string name="marks_col_saved">Lesezeichen</string>
     <string name="no_marks">Keine gespeicherten Seiten</string>
-    <string name="no_recent">Noch nichts gelesen</string>
     <string name="ago_now">Gerade eben</string>
     <plurals name="ago_minutes">
         <item quantity="one">vor %1$s Min.</item>
@@ -69,7 +68,6 @@
         <item quantity="one">Gestern</item>
         <item quantity="other">vor %1$s Tagen</item>
     </plurals>
-    <string name="place_progress">Seite %1$s von %2$s der Sure</string>
     <string name="remove_mark">Aus Gespeicherten entfernen</string>
     <string name="mark_short">Speichern</string>
     <string name="set_language">Sprache</string>
@@ -176,7 +174,7 @@
     <string name="fb_too_many">Zu viele Nachrichten gesendet, bitte später erneut versuchen</string>
     <string name="fb_failed">Senden gerade nicht möglich. Per E-Mail senden?</string>
     <string name="set_about">Über</string>
-    <string name="about_text">Der Koran, wie er im Medina-Mushaf (zweite Ausgabe) des König-Fahd-Komplexes zum Druck des edlen Korans geschrieben ist, mit einer Rezitation, die den Wörtern folgt.\n\nKostenlos und quelloffen.</string>
+    <string name="about_text">Der Koran, wie er im Medina-Mushaf (vierte Ausgabe) des König-Fahd-Komplexes zum Druck des edlen Korans geschrieben ist, mit einer Rezitation, die den Wörtern folgt.\n\nKostenlos und quelloffen.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_links">Links</string>
     <string name="about_source">Quellcode auf GitHub</string>
@@ -438,7 +436,6 @@
     <string name="pt_by_quick">Schnellste zuerst</string>
     <string name="day_other_whole">Weitere abgeschlossene Suren</string>
     <string name="places_tab_today">Seiten heute</string>
-    <string name="places_tab_places">Letzte Stellen</string>
     <string name="tajweed_legend">Tadschwid-Farben</string>
     <string name="tajweed_necessary">Notwendige Dehnung (6 Zählzeiten)</string>
     <string name="tajweed_obligatory">Verbundene Dehnung (4 oder 5 Zählzeiten)</string>
@@ -461,7 +458,7 @@
     <string name="meaning_source">Quelle: %1$s</string>
     <string name="meaning_muyassar">Al-Muyassar · König-Fahd-Komplex (Arabisch)</string>
     <string name="meaning_complex">König-Fahd-Komplex</string>
-    <string name="source_quranenc">QuranEnc, Enzyklopädie des edlen Korans</string>
+    <string name="meaning_version">Version %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Sprache und Übersetzer</string>
     <string name="set_word_tip">Aussprache und Bedeutung über dem Wort</string>

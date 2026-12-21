@@ -33,6 +33,7 @@
     <color name="tip_mute">#A7BACB</color>
     <!-- The disc a list row's number sits in: deep enough that its light figure reads plainly -->
     <color name="num_ground">#2B78AB</color>
+    <color name="num_edge">#8CC8EE</color>
     <!-- The Tajweed font's night palette, as its pages are painted by night, for its legend -->
     <color name="tajweed_necessary">#E30000</color>
     <color name="tajweed_obligatory">#FF5E8E</color>

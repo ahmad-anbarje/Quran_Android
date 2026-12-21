@@ -10,12 +10,12 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
-import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.addCallback
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsAnimationCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -39,8 +39,6 @@ import com.readqurantoday.quran.ui.fillSurahTitle
 import com.readqurantoday.quran.ui.groundOf
 import com.readqurantoday.quran.ui.keepToColumn
 import com.readqurantoday.quran.ui.pageNamed
-import com.readqurantoday.quran.ui.riseChildren
-import com.readqurantoday.quran.ui.riseWhole
 import com.readqurantoday.quran.ui.sheet
 import com.readqurantoday.quran.ui.showBars
 import com.readqurantoday.quran.ui.topOf
@@ -132,7 +130,9 @@ class SurahListActivity : LanguageActivity() {
     private fun watchKeyboard() {
         val root = findViewById<View>(R.id.index_root)
         val seen = Rect()
-        root.viewTreeObserver.addOnGlobalLayoutListener {
+        // They come back only once the keyboard has gone, not over it as it slides away
+        var sliding = false
+        val check = {
             val whole = root.rootView.height
             if (whole > 0) {
                 val insets = ViewCompat.getRootWindowInsets(root)
@@ -143,12 +143,25 @@ class SurahListActivity : LanguageActivity() {
                     // System bars never reach a fifth of the screen; a keyboard always does
                     whole - seen.height() > whole / 5
                 }
-                if (up != typing) {
+                if (up != typing && (up || !sliding)) {
                     typing = up
                     sayFooters()
                 }
             }
         }
+        root.viewTreeObserver.addOnGlobalLayoutListener { check() }
+        ViewCompat.setWindowInsetsAnimationCallback(root,
+            object : WindowInsetsAnimationCompat.Callback(WindowInsetsAnimationCompat.Callback.DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+                override fun onPrepare(animation: WindowInsetsAnimationCompat) {
+                    if (animation.typeMask and WindowInsetsCompat.Type.ime() != 0) sliding = true
+                }
+                override fun onProgress(insets: WindowInsetsCompat, running: List<WindowInsetsAnimationCompat>) = insets
+                override fun onEnd(animation: WindowInsetsAnimationCompat) {
+                    if (animation.typeMask and WindowInsetsCompat.Type.ime() == 0) return
+                    sliding = false
+                    check()
+                }
+            })
     }
 
     private fun sayFooters() {
@@ -185,17 +198,11 @@ class SurahListActivity : LanguageActivity() {
     // Only the tab in view is built, as it is chosen and on every return, so the menu opens without making the other four
     private fun fillPane(entering: Boolean) {
         when (paneIds[tab]) {
-            // Achievements also fills its rings, so it brings itself in
+            // Opening achievements fills its rings from nothing; a return moves them from where they stood
             R.id.pane_stats -> statsPane.build(if (entering) StatsPane.Motion.OPEN else StatsPane.Motion.UPDATE)
-            R.id.pane_marks -> {
-                placesPane.build()
-                if (entering) placesPane.rise()
-            }
-            R.id.pane_settings -> {
-                settings()
-                if (entering) findViewById<ViewGroup>(R.id.settings_groups).riseChildren()
-            }
-            else -> if (entering) panes[tab].riseWhole()
+            R.id.pane_marks -> placesPane.build()
+            R.id.pane_settings -> settings()
+            else -> Unit
         }
     }
 

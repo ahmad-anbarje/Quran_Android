@@ -10,7 +10,6 @@ import com.readqurantoday.quran.stats.StatCards.Companion.WEEK
 import com.readqurantoday.quran.ui.SwipeTabs
 import com.readqurantoday.quran.ui.ViewPages
 import com.readqurantoday.quran.ui.keepToColumn
-import com.readqurantoday.quran.ui.riseChildren
 
 // Achievements: reading, memorising, khatma and listening, a swipe apart
 class StatsPane(private val host: Activity, strip: View, pager: ViewPager2) {
@@ -53,10 +52,7 @@ class StatsPane(private val host: Activity, strip: View, pager: ViewPager2) {
         khatma.fill(columns[KHATMA])
         listening.fill(columns[LISTENING], today, week, fortnight.take(WEEK))
 
-        if (motion == Motion.OPEN) {
-            columns[tabs.current].riseChildren()
-            celebrateOnce()
-        }
+        if (motion == Motion.OPEN) celebrateOnce()
     }
 
     // The first look at the day's reached goal is met with a celebration; later looks are quiet

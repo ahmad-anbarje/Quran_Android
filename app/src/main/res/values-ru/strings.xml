@@ -55,7 +55,6 @@
     <string name="theme_dark">Тёмная</string>
     <string name="marks_col_saved">Закладки</string>
     <string name="no_marks">Нет сохранённых страниц</string>
-    <string name="no_recent">Пока ничего не прочитано</string>
     <string name="ago_now">Только что</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s мин назад</item>
@@ -75,7 +74,6 @@
         <item quantity="many">%1$s дней назад</item>
         <item quantity="other">%1$s дня назад</item>
     </plurals>
-    <string name="place_progress">Страница %1$s из %2$s в суре</string>
     <string name="remove_mark">Убрать из сохранённых</string>
     <string name="mark_short">Сохранить</string>
     <string name="set_language">Язык</string>
@@ -182,7 +180,7 @@
     <string name="fb_too_many">Слишком много сообщений, попробуйте позже</string>
     <string name="fb_failed">Сейчас отправить не удалось. Отправить по почте?</string>
     <string name="set_about">О приложении</string>
-    <string name="about_text">Коран в написании Мединского мусхафа (второе издание) Комплекса короля Фахда по изданию Священного Корана, с чтением, которое следует за словами.\n\nБесплатно и с открытым исходным кодом.</string>
+    <string name="about_text">Коран в написании Мединского мусхафа (четвёртое издание) Комплекса короля Фахда по изданию Священного Корана, с чтением, которое следует за словами.\n\nБесплатно и с открытым исходным кодом.</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_links">Ссылки</string>
     <string name="about_source">Исходный код на GitHub</string>
@@ -460,7 +458,6 @@
     <string name="pt_by_quick">Сначала самые быстрые</string>
     <string name="day_other_whole">Другие завершённые суры</string>
     <string name="places_tab_today">Страницы за сегодня</string>
-    <string name="places_tab_places">Последние места</string>
     <string name="tajweed_legend">Цвета таджвида</string>
     <string name="tajweed_necessary">Обязательный мадд (6 долей)</string>
     <string name="tajweed_obligatory">Связанный мадд (4 или 5 долей)</string>
@@ -483,7 +480,7 @@
     <string name="meaning_source">Источник: %1$s</string>
     <string name="meaning_muyassar">Аль-Муяссар · Комплекс короля Фахда (арабский)</string>
     <string name="meaning_complex">Комплекс короля Фахда</string>
-    <string name="source_quranenc">QuranEnc, Энциклопедия Священного Корана</string>
+    <string name="meaning_version">версия %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Язык и переводчик</string>
     <string name="set_word_tip">Произношение и смысл над словом</string>

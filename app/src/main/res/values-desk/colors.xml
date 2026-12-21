@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The emerald look by day: emerald on warm ivory, gold for ornament. Filed under the desk UI mode, which no phone is in; Settings.inLook puts a screen in it -->
+<!-- The emerald look by day: emerald on warm ivory, gold for ornament. Filed under the desk UI mode, which no phone is in; Settings.lookOverride puts a screen in it -->
 <resources>
     <color name="accent">#0F6B5C</color>
     <color name="accent_soft">#330F6B5C</color>
@@ -19,4 +19,6 @@
     <color name="medal_ornament">#C9A24A</color>
     <color name="medal_disc">#EDF5F0</color>
     <color name="gold">#C9A24A</color>
+    <color name="num_edge">@color/gold</color>
+    <color name="frame_night">#5C605D</color>
 </resources>

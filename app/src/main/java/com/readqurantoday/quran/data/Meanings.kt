@@ -28,10 +28,11 @@ object Meanings {
     /** The English offered before a reader picks a translation, and the one used before the list has come. */
     val first = Translation(
         id = "sahih", lang = "en", rtl = false, languageAr = "الإنجليزية", languageEn = "English", native = "English",
-        nameAr = "صحيح إنترناشيونال", nameEn = "Saheeh International", source = "tanzil", key = "", complex = false
+        nameAr = "صحيح إنترناشيونال", nameEn = "Saheeh International", source = "tanzil", key = "", complex = false,
+        titleAr = "", titleEn = "", version = ""
     )
 
-    /** One translation in the list: its language in Arabic, English and its own name, and its translator. */
+    /** One translation in the list: its language in Arabic, English and its own name, its translator, and QuranEnc's title and version for it. */
     data class Translation(
         val id: String,
         val lang: String,
@@ -43,10 +44,16 @@ object Meanings {
         val nameEn: String,
         val source: String,
         val key: String,
-        val complex: Boolean
+        val complex: Boolean,
+        val titleAr: String,
+        val titleEn: String,
+        val version: String
     ) {
         /** The translator's name in the app's language. */
         fun name(arabic: Boolean) = (if (arabic) nameAr else nameEn).ifEmpty { nameEn }
+
+        /** The title its publisher gives it, in Arabic or else English; empty where none is listed. */
+        fun title(arabic: Boolean) = (if (arabic) titleAr else titleEn).ifEmpty { titleEn }
 
         /** The language in the app's language, with its own name for itself beside it where that differs. */
         fun language(arabic: Boolean): String {
@@ -112,6 +119,7 @@ object Meanings {
             val t = all.getJSONObject(i)
             val language = t.getJSONObject("language")
             val name = t.getJSONObject("name")
+            val title = t.optJSONObject("title")
             Translation(
                 id = t.getString("id"),
                 lang = t.getString("lang"),
@@ -123,7 +131,10 @@ object Meanings {
                 nameEn = name.optString("en"),
                 source = t.optString("source"),
                 key = t.optString("key"),
-                complex = t.optBoolean("complex")
+                complex = t.optBoolean("complex"),
+                titleAr = title?.optString("ar").orEmpty(),
+                titleEn = title?.optString("en").orEmpty(),
+                version = t.optString("version")
             )
         }.takeIf { it.isNotEmpty() }
     } catch (_: Exception) {
@@ -176,9 +187,9 @@ object Meanings {
         null
     }
 
-    /** The translation chosen, as [offered] has it now; one gone from the list falls back to the first. */
+    /** The translation chosen, as [offered] has it now; one gone from the list falls back to the reader's language. */
     fun chosen(context: Context, offered: List<Translation>): Translation {
-        val id = Settings.translation(context) ?: firstChoice(context, offered)
+        val id = Settings.translation(context)?.takeIf { kept -> offered.any { it.id == kept } } ?: firstChoice(context, offered)
         return offered.firstOrNull { it.id == id } ?: offered.firstOrNull { it.id == first.id } ?: first
     }
 

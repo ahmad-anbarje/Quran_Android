@@ -156,13 +156,17 @@ class MeaningSheet(private val host: Activity, private val closed: () -> Unit) {
         }
     }
 
-    // Where the text comes from, under it, which a tap opens
+    // Where the text comes from, under it, which a tap opens; QuranEnc's terms add its title and version
     private fun source(tafsir: Boolean, t: Meanings.Translation): CharSequence {
-        val source = host.getString(if (!tafsir && t.source == "quranenc") R.string.source_quranenc else R.string.source_tanzil)
+        val quranEnc = !tafsir && t.source == "quranenc"
+        val source = host.getString(if (quranEnc) R.string.source_quranenc else R.string.source_tanzil)
         return SpannableStringBuilder(host.getString(R.string.meaning_source, "")).apply {
             val at = length
             append(source)
             setSpan(UnderlineSpan(), at, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            if (!quranEnc) return@apply
+            t.title(arabic).takeIf { it.isNotEmpty() }?.let { append(" · ").append(it) }
+            t.version.takeIf { it.isNotEmpty() }?.let { append(" · ").append(host.getString(R.string.meaning_version, it)) }
         }
     }
 

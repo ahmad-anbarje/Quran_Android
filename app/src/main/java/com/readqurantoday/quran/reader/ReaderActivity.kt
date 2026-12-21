@@ -660,6 +660,7 @@ class ReaderActivity : LanguageActivity() {
         redrawPages()
         // The page colour also shows beside the camera and in the hidden bars
         findViewById<View>(R.id.root).setBackgroundColor(Settings.paperColor(this))
+        tunePanel(findViewById(R.id.root), ::redrawPages)
         sayBars()
         /* A style changed while away leaves the shots stale; they are made again. */
         if (current > 0) prepareShots(current)

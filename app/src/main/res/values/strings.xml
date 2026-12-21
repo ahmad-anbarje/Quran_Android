@@ -84,7 +84,6 @@
     <string name="theme_dark">داكن</string>
     <string name="marks_col_saved">المحفوظة</string>
     <string name="no_marks">لا توجد صفحات محفوظة</string>
-    <string name="no_recent">لم تُقرأ أي سورة بعد</string>
     <string name="ago_now">الآن</string>
     <plurals name="ago_minutes">
         <item quantity="zero">قبل %1$s دقيقة</item>
@@ -110,8 +109,6 @@
         <item quantity="many">قبل %1$s يومًا</item>
         <item quantity="other">قبل %1$s يوم</item>
     </plurals>
-    <!-- Read aloud for the progress bar on a recent surah: page 4 of its 48. -->
-    <string name="place_progress">الصفحة %1$s من %2$s في السورة</string>
     <string name="remove_mark">إزالة من المحفوظ</string>
     <string name="mark_short">حفظ</string>
     <string name="set_language">اللغة</string>
@@ -213,7 +210,7 @@
     <string name="fb_too_many">أرسلت رسائل كثيرة، حاول لاحقًا</string>
     <string name="fb_failed">تعذّر الإرسال الآن. هل تريد إرسالها بالبريد الإلكتروني؟</string>
     <string name="set_about">عن التطبيق</string>
-    <string name="about_text">القرآن الكريم كما هو مكتوب في مصحف المدينة (الإصدار الثاني) من مجمع الملك فهد لطباعة المصحف الشريف، مع تلاوة تتبع الكلمات.\n\nتطبيق مجاني ومفتوح المصدر.</string>
+    <string name="about_text">القرآن الكريم كما هو مكتوب في مصحف المدينة (الإصدار الرابع) من مجمع الملك فهد لطباعة المصحف الشريف، مع تلاوة تتبع الكلمات.\n\nتطبيق مجاني ومفتوح المصدر.</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_links">روابط</string>
     <string name="about_source">للمطورين</string>
@@ -469,6 +466,33 @@
     <string name="look_emerald">زمردي</string>
     <string name="set_advanced">خيارات متقدمة</string>
     <string name="set_page_frame">إطار الصفحة</string>
+    <string name="set_guides" translatable="false">خطوط القياس (للاختبار)</string>
+    <string name="tune_band" translatable="false">عرض الإطار العلوي (×٠٫١)</string>
+    <string name="tune_foot_band" translatable="false">عرض الإطار السفلي (×٠٫١)</string>
+    <string name="tune_line" translatable="false">سمك الإطار نهارًا (×٠٫١)</string>
+    <string name="tune_line_night" translatable="false">سمك الإطار ليلًا (×٠٫١)</string>
+    <string name="tune_frame_day" translatable="false">لون الإطار نهارًا</string>
+    <string name="tune_frame_night" translatable="false">لون الإطار ليلًا</string>
+    <string name="tune_almond_day" translatable="false">لون اللوزة نهارًا</string>
+    <string name="tune_almond_night" translatable="false">لون اللوزة ليلًا</string>
+    <string name="tune_band_day" translatable="false">لون الشريط نهارًا</string>
+    <string name="tune_band_night" translatable="false">لون الشريط ليلًا</string>
+    <string name="tune_cartouche_day" translatable="false">تعبئة الخراطيش نهارًا</string>
+    <string name="tune_cartouche_night" translatable="false">تعبئة الخراطيش ليلًا</string>
+    <string name="tune_label_day" translatable="false">لون كتابة الخراطيش نهارًا</string>
+    <string name="tune_label_night" translatable="false">لون كتابة الخراطيش ليلًا</string>
+    <string name="tune_raise" translatable="false">نقل الإطار العلوي</string>
+    <string name="tune_drop" translatable="false">نقل الإطار السفلي</string>
+    <string name="tune_head" translatable="false">نقل عناوين الرأس</string>
+    <string name="tune_labels" translatable="false">حجم الجزء والحزب</string>
+    <string name="tune_name" translatable="false">حجم اسم السورة</string>
+    <string name="tune_folio" translatable="false">حجم رقم الصفحة</string>
+    <string name="tune_line_foot" translatable="false">الخط الخارجي أسفل</string>
+    <string name="tune_line_left" translatable="false">الخط الخارجي يسارًا</string>
+    <string name="tune_line_right" translatable="false">الخط الخارجي يمينًا</string>
+    <string name="tune_panel" translatable="false">لوحة القياس على الصفحة (للاختبار)</string>
+    <string name="tune_reset" translatable="false">إعادة القيم الأصلية</string>
+    <string name="tune_close" translatable="false">إغلاق لوحة القياس</string>
     <string name="video_title">إنشاء فيديو للتلاوة</string>
     <string name="video_surah">السورة</string>
     <string name="video_from">من الآية</string>
@@ -523,7 +547,6 @@
     <string name="pt_by_quick">الأسرع أولًا</string>
     <string name="day_other_whole">سور أخرى مكتملة</string>
     <string name="places_tab_today">صفحات اليوم</string>
-    <string name="places_tab_places">آخر المواضع</string>
     <string name="tajweed_legend">ألوان التجويد</string>
     <string name="tajweed_necessary">المد اللازم (6 حركات)</string>
     <string name="tajweed_obligatory">المد المتصل (4 أو 5 حركات)</string>
@@ -547,7 +570,9 @@
     <string name="meaning_source">المصدر: %1$s</string>
     <string name="meaning_muyassar">التفسير الميسر · مجمع الملك فهد</string>
     <string name="meaning_complex">مجمع الملك فهد</string>
-    <string name="source_quranenc">موسوعة القرآن الكريم (QuranEnc)</string>
+    <!-- The QuranEnc credit its terms ask for: the site, then the translation's title and version -->
+    <string name="source_quranenc" translatable="false">QuranEnc.com</string>
+    <string name="meaning_version">الإصدار %1$s</string>
     <string name="source_tanzil">تنزيل (Tanzil)</string>
     <string name="translation_pick">اللغة والمترجم</string>
     <string name="set_word_tip">النطق والمعنى فوق الكلمة</string>

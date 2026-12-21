@@ -55,7 +55,6 @@
     <string name="theme_dark">تاریک</string>
     <string name="marks_col_saved">نشانیاں</string>
     <string name="no_marks">کوئی محفوظ صفحہ نہیں</string>
-    <string name="no_recent">ابھی کچھ نہیں پڑھا گیا</string>
     <string name="ago_now">ابھی</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s منٹ پہلے</item>
@@ -69,7 +68,6 @@
         <item quantity="one">کل</item>
         <item quantity="other">%1$s دن پہلے</item>
     </plurals>
-    <string name="place_progress">سورت میں صفحہ %1$s از %2$s</string>
     <string name="remove_mark">محفوظ سے ہٹائیں</string>
     <string name="mark_short">محفوظ کریں</string>
     <string name="set_language">زبان</string>
@@ -176,7 +174,7 @@
     <string name="fb_too_many">بہت زیادہ پیغامات بھیجے گئے، براہ کرم بعد میں کوشش کریں</string>
     <string name="fb_failed">ابھی بھیجا نہیں جا سکا۔ ای میل سے بھیجیں؟</string>
     <string name="set_about">تعارف</string>
-    <string name="about_text">قرآن مجید، شاہ فہد قرآن پرنٹنگ کمپلیکس کے مصحف مدینہ (دوسرا ایڈیشن) کے رسم میں، الفاظ کے ساتھ چلنے والی تلاوت کے ساتھ۔\n\nمفت اور اوپن سورس۔</string>
+    <string name="about_text">قرآن مجید، شاہ فہد قرآن پرنٹنگ کمپلیکس کے مصحف مدینہ (چوتھا ایڈیشن) کے رسم میں، الفاظ کے ساتھ چلنے والی تلاوت کے ساتھ۔\n\nمفت اور اوپن سورس۔</string>
     <string name="about_version">ورژن %1$s</string>
     <string name="about_links">روابط</string>
     <string name="about_source">GitHub پر سورس کوڈ</string>
@@ -438,7 +436,6 @@
     <string name="pt_by_quick">سب سے تیز پہلے</string>
     <string name="day_other_whole">مکمل کی گئی دیگر سورتیں</string>
     <string name="places_tab_today">آج کے صفحات</string>
-    <string name="places_tab_places">آخری مقامات</string>
     <string name="tajweed_legend">تجوید کے رنگ</string>
     <string name="tajweed_necessary">مدِّ لازم (6 حرکات)</string>
     <string name="tajweed_obligatory">مدِّ متصل (4 یا 5 حرکات)</string>
@@ -461,7 +458,7 @@
     <string name="meaning_source">ماخذ: %1$s</string>
     <string name="meaning_muyassar">المیسر · شاہ فہد کمپلیکس (عربی)</string>
     <string name="meaning_complex">شاہ فہد کمپلیکس</string>
-    <string name="source_quranenc">QuranEnc، موسوعۃ القرآن الکریم</string>
+    <string name="meaning_version">ورژن %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">زبان اور مترجم</string>
     <string name="set_word_tip">لفظ کے اوپر تلفظ اور معنی</string>

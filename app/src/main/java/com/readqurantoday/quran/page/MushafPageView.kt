@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Picture
 import android.graphics.RectF
@@ -31,6 +32,8 @@ import com.readqurantoday.quran.settings.Settings
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.uiFont
 import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.sqrt
 
 // One mushaf page drawn from pre-resolved glyphs; each page has its own font
 class MushafPageView @JvmOverloads constructor(
@@ -145,8 +148,27 @@ class MushafPageView @JvmOverloads constructor(
             invalidate()
         }
 
+    /** The camera's span across the top, and the screen's corner radius, so a head in the status band clears both. */
+    var camera: ClosedFloatingPointRange<Float>? = null
+        set(value) {
+            if (field != value) { field = value; invalidate() }
+        }
+    var corner = 0f
+        set(value) {
+            if (field != value) { field = value; invalidate() }
+        }
+
+    // The head moves up into the status band when there is one deep enough to hold its labels
+    private fun headUp() = !previewMode && headroom >= HEAD_UP_MIN * resources.displayMetrics.density
+
     // Where the first row's slot begins
-    private fun textTop() = headroom + padTop + headBand
+    private fun textTop() = if (headUp()) upMid() + upTall() / 2f + UP_CLEAR * resources.displayMetrics.density
+                            else headroom + padTop + headBand
+
+    // Moved up, the border's top band runs just under the status band and the head's labels sit on its middle
+    private fun upMid() = headroom + padTop - PageFrame.BAND * resources.displayMetrics.density / 2f
+
+    private fun upTall() = minOf(headBand * LABEL_TALL, headroom - 2 * HEAD_CLEAR * resources.displayMetrics.density) * UP_TALL
 
     /* Reused across draws to avoid per-frame allocation. */
     private var ids = IntArray(320)
@@ -484,7 +506,7 @@ class MushafPageView @JvmOverloads constructor(
         padBottom = PAD_BOTTOM * d
         headBand  = HEAD_BAND  * d
         // dp, not sp: the labels belong to the page, which the phone's font size does not resize
-        label.textSize = LABEL_DP * d
+        label.textSize = PageTune.LABELS.value(context) * d
     }
 
     /* The style version this view last dressed at. -1 so the first draw dresses. */
@@ -572,9 +594,10 @@ class MushafPageView @JvmOverloads constructor(
         dressedAt = Settings.styleVersion
         paperColour = paperTrial ?: Settings.paperColor(context)
         setBackgroundColor(paperColour)
+        label.textSize = PageTune.LABELS.value(context) * resources.displayMetrics.density
         paint.color = inkTrial ?: Settings.inkColor(context)
-        // The juz and page numbers are the page's own figures, so they take the ayah number's colour
-        label.color = markTrial ?: Settings.resolvedAyahColor(context)
+        // The juz, hizb and page labels take the surah titles' ink, so the head reads as one
+        label.color = inkTrial ?: labelInk(context, Settings.inkColor(context))
         markPaint.color = markTrial ?: Settings.resolvedAyahColor(context)
         // Surah titles and the Basmalah are the page's own words, so they take the page's ink
         titlePaint.color = inkTrial ?: Settings.inkColor(context)
@@ -906,7 +929,7 @@ class MushafPageView @JvmOverloads constructor(
         val centreOffset = -(paint.ascent() + paint.descent()) / 2f
         val y = height / 2f + centreOffset
 
-        // The head and the folio are in the preview too, since they take the same colour as the ayah numbers
+        // The head and the folio are in the preview too, since they take the page's ink
         previewLabels(canvas, left, measure)
 
         atSurah = Ayat.surahAt(pageNo)
@@ -1172,85 +1195,218 @@ class MushafPageView @JvmOverloads constructor(
     /* Running head: juz on the right, surah name centred, the hizb mark or else the page on the left. */
     private fun runningHead(canvas: Canvas, left: Float, measure: Float) {
         if (pageNo <= 0) return
+        if (headUp()) return upHead(canvas, left, measure)
         val pad = headBand * LABEL_TALL * LABEL_PAD
         // One size on every page: what the longest corner label and the longest surah name both fit at
         val full = label.textSize
-        val folioHalf = folioHalf()
         label.textSize = full * headFit(measure, pad)
         thicken()
 
         // The head band under the headroom, ending clear of the first row's marks, every label centred in it
         val depth = minOf(padBottom, padTop + headBand)
         val headTop = headroom
-        val edge = resources.displayMetrics.density * FRAME_EDGE
+        val edge = resources.displayMetrics.density * frameEdge(context)
         val mid = headTop + (depth + edge) / 2f
         val y = mid - (label.ascent() + label.descent()) / 2f
         // The surah's cartouche fits within the band, clear of its rules; the juz and page ones a little lower
         val tall = minOf(headBand * LABEL_TALL, depth - 2 * HEAD_CLEAR * resources.displayMetrics.density)
         // The surah's name the size of the juz and page beside it, kept small enough that its marks clear the cartouche
-        val titleSize = minOf(label.textSize * HEAD_TITLE_MATCH, tall * LABEL_CLEAR / Mushaf.HEAD_TALL)
+        val titleSize = nameSize(label.textSize, tall)
 
         val ink = adornInk()
-        // On a phone the band runs to the screen's edges; a wide screen's narrowed page keeps it to its own width
-        val outside = side - padX
         val juzHalf = if (headJuz.isEmpty()) 0f else label.measureText(headJuz) / 2f + pad
         val sideHalf = if (headSide.isEmpty()) 0f else label.measureText(headSide) / 2f + pad
-        val surahHalf = if (headSurah > 0) titleWidth(headSurah, titleSize) / 2f + pad else 0f
-        // The head's almonds on the labels' middle, out from the surah's to under the corner ones, so none shows cut
-        if (adorned && Settings.pageFrame(context)) frame.frame(
-            canvas, left = outside, top = headTop, right = width - outside, bottom = pageTall, bleed = headroom,
-            side = PageFrame.SIDE * resources.displayMetrics.density, head = depth, foot = footDepth(),
-            almond = padX * ALMOND, edge = edge, ink = ink, paper = paperColour,
-            headGap = surahHalf, footGap = folioHalf,
-            headFrom = left + sideHalf, headTo = left + measure - juzHalf, headMid = mid
-        )
+        val surahHalf = if (headSurah > 0) nameWidth(headSurah, titleSize) / 2f + pad else 0f
+        val centre = left + measure / 2f
+        border(canvas, headTop + depth, edge, ink, listOfNotNull(
+            if (juzHalf > 0f) LabelGap(left + measure - 2 * juzHalf, left + measure, mid) else null,
+            if (surahHalf > 0f) LabelGap(centre - surahHalf, centre + surahHalf, mid) else null,
+            if (sideHalf > 0f) LabelGap(left, left + 2 * sideHalf, mid) else null
+        ))
 
         label.textAlign = Paint.Align.CENTER
         if (headJuz.isNotEmpty()) {
             val half = juzHalf
-            if (adorned) frame.label(canvas, left + measure - half, mid, half, tall * SIDE_TALL, edge, ink, paperColour)
+            if (adorned) frame.label(canvas, left + measure - half, mid, half, tall * SIDE_TALL, edge, ink, cartoucheFill(context, paperColour))
             canvas.drawText(headJuz, left + measure - half, y, label)
         }
 
         if (headSurah > 0) {
-            if (adorned) frame.label(canvas, left + measure / 2f, mid, surahHalf, tall, edge, ink, paperColour)
-            title(canvas, headSurah, left + measure / 2f, titleSize, mid + Mushaf.HEAD_RISE * titleSize)
+            if (adorned) frame.label(canvas, left + measure / 2f, mid, surahHalf, tall, edge, ink, cartoucheFill(context, paperColour))
+            headName(canvas, headSurah, left + measure / 2f, titleSize, mid)
         }
 
         if (headSide.isNotEmpty()) {
             val half = sideHalf
-            if (adorned) frame.label(canvas, left + half, mid, half, tall * SIDE_TALL, edge, ink, paperColour)
+            if (adorned) frame.label(canvas, left + half, mid, half, tall * SIDE_TALL, edge, ink, cartoucheFill(context, paperColour))
             canvas.drawText(headSide, left + half, y, label)
         }
         label.textSize = full
     }
 
+    /* The head in the status band: the surah in the left corner, the juz and any hizb mark as one label in the right, clear of the camera. */
+    private fun upHead(canvas: Canvas, left: Float, measure: Float) {
+        val d = resources.displayMetrics.density
+        val full = label.textSize
+        val edge = d * frameEdge(context)
+        // The border's inner rule stays by the text as the band deepens; a move by hand shifts it, the text staying put
+        val band = PageTune.BAND.value(context) * d
+        // Never above the camera's line
+        val home = upMid() + (PageFrame.BAND * d + band) / 2f
+        TuneReach.raiseLeast = ceil((headroom + band - home) / d).toInt()
+        val rule = maxOf(home + PageTune.RAISE.value(context) * d, headroom + band)
+        // The labels on the band's middle, or moved from it by hand
+        val mid = rule - band / 2f + PageTune.HEAD.value(context) * d
+        val tall = upTall()
+        val inset = cornerInset(mid - tall / 2f)
+        val from = maxOf(left, inset)
+        val to = minOf(left + measure, width - inset)
+        val pad = tall * LABEL_PAD
+        // One size on every page: what the longest corner label and surah name fit at, either side of the camera
+        val corner = upCorner(headJuz, if (headSide == headPage) "" else headSide)
+        var fit = upFit(from, to, pad)
+        var titleSize: Float
+        var surahHalf: Float
+        var cornerHalf: Float
+        var places: HeadPlaces
+        // Shrunk once more if the two labels would still meet, as beside a corner camera
+        do {
+            label.textSize = full * fit
+            titleSize = nameSize(label.textSize, tall)
+            surahHalf = if (headSurah > 0) nameWidth(headSurah, titleSize) / 2f + pad else 0f
+            cornerHalf = if (corner.isEmpty()) 0f else label.measureText(corner) / 2f + pad
+            places = headPlaces(from, to, surahHalf, cornerHalf, camera, pad)
+            val over = places.surah + surahHalf + pad - (places.juz - cornerHalf)
+            if (over <= 0f || surahHalf + cornerHalf <= 0f) break
+            fit *= 1f - over / (2f * (surahHalf + cornerHalf))
+        } while (true)
+        thicken()
+        val y = mid - (label.ascent() + label.descent()) / 2f
+
+        val ink = adornInk()
+        border(canvas, rule, edge, ink, listOfNotNull(
+            if (corner.isNotEmpty()) LabelGap(places.juz - cornerHalf, places.juz + cornerHalf, mid) else null,
+            if (headSurah > 0) LabelGap(places.surah - surahHalf, places.surah + surahHalf, mid) else null
+        ))
+
+        label.textAlign = Paint.Align.CENTER
+        if (corner.isNotEmpty()) {
+            if (adorned) frame.label(canvas, places.juz, mid, cornerHalf, tall, edge, ink, cartoucheFill(context, paperColour))
+            canvas.drawText(corner, places.juz, y, label)
+        }
+        if (headSurah > 0) {
+            if (adorned) frame.label(canvas, places.surah, mid, surahHalf, tall, edge, ink, cartoucheFill(context, paperColour))
+            headName(canvas, headSurah, places.surah, titleSize, mid)
+        }
+        if (Settings.headGuides(context)) headGuides(canvas, rule)
+        label.textSize = full
+    }
+
+    // The ornamental border round the text, its inner top rule at [top] and the labels its head's almonds break round in [headGaps], unless the reader turned it off
+    private fun border(canvas: Canvas, top: Float, edge: Float, ink: Int, headGaps: List<LabelGap>) {
+        if (!adorned || !Settings.pageFrame(context)) return
+        val d = resources.displayMetrics.density
+        // On a phone the border fits the screen's edges; a wide screen's narrowed page keeps it to its own width
+        val inset = side - padX + PageFrame.SIDE_BAND * d
+        frame.frame(canvas, left = inset, top = top, right = width - inset, bottom = footTop(),
+            head = PageTune.BAND.value(context) * d, foot = PageTune.FOOT_BAND.value(context) * d, size = PageFrame.BAND * d,
+            side = PageFrame.SIDE_BAND * d, edge = edge, outer = OuterRule.of(context), headGaps = headGaps,
+            footGaps = listOf(folioGap()), ink = ink, band = BandInk.of(context, ink, paperColour))
+    }
+
+    // The folio's cartouche, measured at the folio's own size
+    private fun folioGap(): LabelGap {
+        val full = label.textSize
+        label.textSize = PageTune.FOLIO.value(context) * resources.displayMetrics.density
+        val half = folioHalf()
+        label.textSize = full
+        return LabelGap(width / 2f - half, width / 2f + half, footMid())
+    }
+
+    private fun upCorner(juz: String, hizb: String) = listOf(juz, hizb).filter { it.isNotEmpty() }.joinToString(UP_JOIN)
+
+    // The share of the labels' size at which the longest corner label and surah name each fit their side of the camera
+    private fun upFit(from: Float, to: Float, pad: Float): Float {
+        val corner = label.measureText(upCorner(
+            context.getString(R.string.head_juz, figures(JUZ_MOST, resources)),
+            context.getString(R.string.head_hizb_three, figures(HIZB_MOST, resources))
+        ))
+        val title = longestName(label.textSize)
+        val cam = camera
+        val third = (to - from) / 3f
+        // A camera in the middle splits the band; one in a corner leaves the rest to share
+        val (leftRoom, rightRoom) = if (cam != null && (cam.start + cam.endInclusive) / 2f in (from + third)..(to - third))
+            (cam.start - from) to (to - cam.endInclusive)
+        else ((to - from - (cam?.let { it.endInclusive - it.start } ?: 0f)) / 2f).let { it to it }
+        return minOf(1f, (leftRoom - pad * 3f) / title, (rightRoom - pad * 3f) / corner)
+    }
+
+    // How far in from the screen's rounded corner a label must start whose top is at [top]
+    private fun cornerInset(top: Float): Float {
+        val r = corner
+        return if (r > 0f && top < r) r - sqrt(r * r - (r - top) * (r - top)) else 0f
+    }
+
+    // Trial guides: the status band's foot, the frame's top rule and the camera's sides, in red
+    private val red by lazy { Paint().apply { color = Color.RED; strokeWidth = 3f } }
+
+    private fun headGuides(canvas: Canvas, depth: Float) {
+        canvas.drawLine(0f, headroom, width.toFloat(), headroom, red)
+        canvas.drawLine(0f, depth, width.toFloat(), depth, red)
+        camera?.let {
+            canvas.drawLine(it.start, 0f, it.start, headroom, red)
+            canvas.drawLine(it.endInclusive, 0f, it.endInclusive, headroom, red)
+        }
+    }
+
     // The share of the labels' size at which the widest corner label and surah name sit side by side with a gap
     private fun headFit(measure: Float, pad: Float): Float {
-        val heads = Mushaf.heads(context) ?: return 1f
         val longest = context.getString(R.string.head_hizb_three, figures(HIZB_MOST, resources))
         val label = label.measureText(longest)
-        val title = (1..Mushaf.SURAHS).maxOf { heads.advance(Mushaf.headCode(it)) } * this.label.textSize * HEAD_TITLE_MATCH / heads.upem
+        val title = longestName(this.label.textSize)
         // Either side of the centre: half the title, a corner label, three paddings and a gap
         val room = measure / 2f - pad * 3f - pad * HEAD_GAP
         return (room / (label + title / 2f)).coerceAtMost(1f)
     }
 
-    private fun adornInk(): Int = frameInk(context, markPaint.color, paperColour)
+    private fun adornInk(): Int = frameInk(context, markPaint.color)
 
-    // Half the folio's cartouche, measured at the labels' full size
-    private fun folioHalf() = label.measureText(folioText) / 2f + padBottom * FOOT_TALL * FOOT_PAD
+    // Half the folio's cartouche, padded as the head's labels
+    private fun folioHalf() = label.measureText(folioText) / 2f + folioTall() * LABEL_PAD
+
+    // The folio's cartouche stays inside the foot band, a small gap from its rules
+    private fun folioTall() = (PageTune.FOOT_BAND.value(context) - 2 * FOOT_GAP) * resources.displayMetrics.density
 
     // The foot band, starting a little under the text so the last row's marks clear it
     private fun footDepth() = padBottom - FOOT_CLEAR * resources.displayMetrics.density
 
-    // Where the folio sits: the middle of the foot band, which on a scrolling page is below the screen
-    private fun footMid() = pageTall - footDepth() / 2f
+    // Where the folio sits: on the middle of the border's foot, as a printed page's number; on a scrolling page below the screen
+    private fun footMid() = footTop() + PageTune.FOOT_BAND.value(context) * resources.displayMetrics.density / 2f
 
-    // The labels' weight as a stroke around each letter, in step with their size: shrunk labels thin with them
+    // The foot band's inner rule: the band ends on the page's foot, or higher when moved up by hand
+    private fun footTop() = pageTall + (PageTune.DROP.value(context) - PageTune.FOOT_BAND.value(context)) * resources.displayMetrics.density
+
+    // The labels' weight as a stroke around each letter, one width for every label whatever its size
     private fun thicken() {
-        label.strokeWidth = label.textSize * labelSpread * 2f
+        label.strokeWidth = PageTune.LABELS.value(context) * resources.displayMetrics.density * labelSpread * 2f
     }
+
+    // --- the running head's surah name: the mushaf's own title glyph, as the page writes it ---
+
+    // Matched to the corner labels' size, kept within the cartouche's height
+    private fun nameSize(labelSize: Float, tall: Float) = minOf(labelSize * NAME_MATCH, tall * LABEL_CLEAR / Mushaf.HEAD_TALL) * PageTune.NAME.value(context)
+
+    private fun nameWidth(surah: Int, size: Float) = titleWidth(surah, size)
+
+    // The widest surah title per unit of size, for the head's fitting
+    private val longestPerSize by lazy {
+        Mushaf.heads(context)?.let { h -> (1..Mushaf.SURAHS).maxOf { h.advance(Mushaf.headCode(it)) } / h.upem } ?: 0f
+    }
+
+    private fun longestName(labelSize: Float) = longestPerSize * labelSize * NAME_MATCH * PageTune.NAME.value(context)
+
+    private fun headName(canvas: Canvas, surah: Int, centre: Float, size: Float, mid: Float) =
+        title(canvas, surah, centre, size, mid + Mushaf.HEAD_RISE * size)
 
     private fun titleWidth(surah: Int, size: Float): Float {
         if (surah <= 0) return 0f
@@ -1335,15 +1491,18 @@ class MushafPageView @JvmOverloads constructor(
 
     private fun folio(canvas: Canvas) {
         if (pageNo <= 0) return
+        val full = label.textSize
+        label.textSize = PageTune.FOLIO.value(context) * resources.displayMetrics.density
         thicken()
         label.textAlign = Paint.Align.CENTER
         val mid = footMid()
         if (adorned) {
-            // On the frame's foot, as the printed page's number sits on its border
-            val edge = resources.displayMetrics.density * FRAME_EDGE
-            frame.label(canvas, width / 2f, mid, folioHalf(), padBottom * FOOT_TALL, edge, adornInk(), paperColour)
+            // On the border's foot, as the printed page's number sits on its frame
+            val edge = resources.displayMetrics.density * frameEdge(context)
+            frame.label(canvas, width / 2f, mid, folioHalf(), folioTall(), edge, adornInk(), cartoucheFill(context, paperColour))
         }
         canvas.drawText(folioText, width / 2f, mid - (label.ascent() + label.descent()) / 2f, label)
+        label.textSize = full
     }
 
     private fun lineWidth(words: List<String>, glyphs: Book.Glyphs, size: Float): Float {
@@ -1414,9 +1573,6 @@ class MushafPageView @JvmOverloads constructor(
         private const val BAND_TALL = 0.86f
 
         // The frame: its rules' thickness in dp, and its label cartouches' height in the head band and padding either side of their words
-        private const val FRAME_EDGE = 1.2f
-        // The almonds' size as a share of the side margin
-        private const val ALMOND = 0.7f
         // The foot band's distance under the text, in dp
         private const val FOOT_CLEAR = 6f
         private const val LABEL_TALL = 1.1f
@@ -1431,14 +1587,14 @@ class MushafPageView @JvmOverloads constructor(
         // The box behind a lit word that keeps its colours: its alpha out of 255, and its corners as a share of a line
         private const val LIT_BOX_ALPHA = 0x5C
         private const val LIT_ROUND = 0.12f
-        // The folio's cartouche: its height and middle in the foot's margin, and padding either side of the figure
-        private const val FOOT_TALL = 0.6f
-        private const val FOOT_PAD = 0.6f
-        // The titles font's letters stand smaller than the labels' at one size; this evens them
-        private const val HEAD_TITLE_MATCH = 1.4f
+        // The folio cartouche's gap inside the foot band, in dp
+        private const val FOOT_GAP = 3f
+        // The head's surah name against the corner labels' size
+        private const val NAME_MATCH = 1.6f
         // The least gap between neighbouring cartouches, in paddings, and the highest hizb
         private const val HEAD_GAP = 0.5f
         private const val HIZB_MOST = 60
+        private const val JUZ_MOST = 30
 
         /** Furthest the page may be pinched. Past 3x the glyphs gain nothing. */
         const val MAX_ZOOM = 3f
@@ -1472,13 +1628,17 @@ class MushafPageView @JvmOverloads constructor(
         /** Height of the header band (holds juz + surah name + page number). */
         const val HEAD_BAND = 30f
 
-        /** Header/footer label size in dp. */
+        /** The least status band (dp) the head moves up into, and the gap then left between the frame's rule and the text. */
+        const val HEAD_UP_MIN = 22f
+        const val UP_CLEAR = 6f
+        // In the status band: the cartouches' share of the band's usual height, and what joins the juz and hizb
+        private const val UP_TALL = 0.82f
+        private const val UP_JOIN = "   "
+
         /** The hizb, a quarter, half and three-quarters into it, as the header names them. */
         private val HIZB_MARKS = intArrayOf(
             R.string.head_hizb, R.string.head_hizb_quarter, R.string.head_hizb_half, R.string.head_hizb_three
         )
-
-        const val LABEL_DP = 14f
 
         /** Smallest type size (dp) a page may be narrowed to so it fits whole; below it the page scrolls. */
         const val MIN_FIT_BODY = 20f

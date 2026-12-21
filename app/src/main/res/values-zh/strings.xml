@@ -55,7 +55,6 @@
     <string name="theme_dark">深色</string>
     <string name="marks_col_saved">书签</string>
     <string name="no_marks">没有已保存的页面</string>
-    <string name="no_recent">尚未阅读</string>
     <string name="ago_now">刚刚</string>
     <plurals name="ago_minutes">
         <item quantity="other">%1$s分钟前</item>
@@ -66,7 +65,6 @@
     <plurals name="ago_days">
         <item quantity="other">%1$s天前</item>
     </plurals>
-    <string name="place_progress">本章第%1$s页，共%2$s页</string>
     <string name="remove_mark">从已保存中移除</string>
     <string name="mark_short">保存</string>
     <string name="set_language">语言</string>
@@ -173,7 +171,7 @@
     <string name="fb_too_many">发送的消息过多，请稍后再试</string>
     <string name="fb_failed">暂时无法发送。改用电子邮件发送？</string>
     <string name="set_about">关于</string>
-    <string name="about_text">按照法赫德国王古兰经印刷厂《麦地那版古兰经》（第二版）书写的古兰经，配有逐词跟随的诵读。\n\n免费且开源。</string>
+    <string name="about_text">按照法赫德国王古兰经印刷厂《麦地那版古兰经》（第四版）书写的古兰经，配有逐词跟随的诵读。\n\n免费且开源。</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_links">链接</string>
     <string name="about_source">GitHub 上的源代码</string>
@@ -427,7 +425,6 @@
     <string name="pt_by_quick">最快优先</string>
     <string name="day_other_whole">其他已完成的章</string>
     <string name="places_tab_today">今日页面</string>
-    <string name="places_tab_places">最近位置</string>
     <string name="tajweed_legend">泰吉威德颜色</string>
     <string name="tajweed_necessary">必然长音（6拍）</string>
     <string name="tajweed_obligatory">相连长音（4或5拍）</string>
@@ -450,7 +447,7 @@
     <string name="meaning_source">来源：%1$s</string>
     <string name="meaning_muyassar">简明经注 · 法赫德国王印刷厂（阿拉伯语）</string>
     <string name="meaning_complex">法赫德国王印刷厂</string>
-    <string name="source_quranenc">QuranEnc，《尊贵古兰经百科》</string>
+    <string name="meaning_version">版本 %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">语言与译者</string>
     <string name="set_word_tip">在词上方显示读音与释义</string>

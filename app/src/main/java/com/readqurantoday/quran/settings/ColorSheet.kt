@@ -53,6 +53,7 @@ fun Activity.colorSheet(
     picks: IntArray,
     inUse: IntArray,
     trial: (MushafPageView, Int) -> Unit,
+    dropped: () -> Unit = {},
     keep: (Int) -> Unit
 ) {
     val dialog = Dialog(this, R.style.SheetDialog)
@@ -175,7 +176,9 @@ fun Activity.colorSheet(
         keep(chosen)
         dialog.dismiss()
     }
-    view.findViewById<View>(R.id.color_cancel).setOnClickListener { dialog.dismiss() }
+    // Cancel, back or a tap outside drops the trial
+    dialog.setOnCancelListener { dropped() }
+    view.findViewById<View>(R.id.color_cancel).setOnClickListener { dialog.cancel() }
 
     raise(dialog, view)
 }

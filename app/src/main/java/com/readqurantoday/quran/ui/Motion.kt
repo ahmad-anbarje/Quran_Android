@@ -39,11 +39,6 @@ fun ViewGroup.riseChildren() {
     for (i in 0 until childCount) getChildAt(i).riseIn(i * STAGGER_MS)
 }
 
-/** Brings a whole pane in at once, for one that is a single list rather than cards. */
-fun View.riseWhole() {
-    if (motionOn(context)) riseIn(0L)
-}
-
 /** Counts the text from [from] up or down to [to], each step written by [say]. */
 fun TextView.countTo(from: Int, to: Int, say: (Int) -> String) {
     text = say(from)

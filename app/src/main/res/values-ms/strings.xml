@@ -55,7 +55,6 @@
     <string name="theme_dark">Gelap</string>
     <string name="marks_col_saved">Penanda</string>
     <string name="no_marks">Tiada halaman disimpan</string>
-    <string name="no_recent">Belum ada yang dibaca</string>
     <string name="ago_now">Sebentar tadi</string>
     <plurals name="ago_minutes">
         <item quantity="other">%1$s minit lalu</item>
@@ -66,7 +65,6 @@
     <plurals name="ago_days">
         <item quantity="other">%1$s hari lalu</item>
     </plurals>
-    <string name="place_progress">Halaman %1$s daripada %2$s dalam surah</string>
     <string name="remove_mark">Buang daripada simpanan</string>
     <string name="mark_short">Simpan</string>
     <string name="set_language">Bahasa</string>
@@ -173,7 +171,7 @@
     <string name="fb_too_many">Terlalu banyak mesej dihantar, sila cuba kemudian</string>
     <string name="fb_failed">Tidak dapat menghantar sekarang. Hantar melalui e-mel?</string>
     <string name="set_about">Perihal</string>
-    <string name="about_text">Al-Quran sebagaimana tertulis dalam Mushaf Madinah (edisi kedua) dari Kompleks Percetakan Al-Quran Raja Fahd, dengan bacaan yang mengikut perkataan.\n\nPercuma dan sumber terbuka.</string>
+    <string name="about_text">Al-Quran sebagaimana tertulis dalam Mushaf Madinah (edisi keempat) dari Kompleks Percetakan Al-Quran Raja Fahd, dengan bacaan yang mengikut perkataan.\n\nPercuma dan sumber terbuka.</string>
     <string name="about_version">Versi %1$s</string>
     <string name="about_links">Pautan</string>
     <string name="about_source">Kod sumber di GitHub</string>
@@ -427,7 +425,6 @@
     <string name="pt_by_quick">Paling pantas dahulu</string>
     <string name="day_other_whole">Surah lain yang diselesaikan</string>
     <string name="places_tab_today">Halaman hari ini</string>
-    <string name="places_tab_places">Tempat terakhir</string>
     <string name="tajweed_legend">Warna tajwid</string>
     <string name="tajweed_necessary">Mad lazim (6 harakat)</string>
     <string name="tajweed_obligatory">Mad wajib muttasil (4 atau 5 harakat)</string>
@@ -450,7 +447,7 @@
     <string name="meaning_source">Sumber: %1$s</string>
     <string name="meaning_muyassar">Al-Muyassar · Kompleks Raja Fahd (Arab)</string>
     <string name="meaning_complex">Kompleks Raja Fahd</string>
-    <string name="source_quranenc">QuranEnc, Ensiklopedia Al-Quran Al-Karim</string>
+    <string name="meaning_version">versi %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Bahasa dan penterjemah</string>
     <string name="set_word_tip">Sebutan dan makna di atas perkataan</string>

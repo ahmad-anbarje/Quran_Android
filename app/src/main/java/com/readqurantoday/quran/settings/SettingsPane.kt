@@ -112,9 +112,14 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
         }
 
         group(0) { rows ->
-            // For the theme picked above, so a dark page can go without it and a light one keep it
             rows.add(blow.switchRow(into, host.getString(R.string.set_page_frame), Settings.pageFrame(look)) {
                 Settings.setPageFrame(look, it)
+            })
+            if (Settings.pageTuning(host)) rows.add(blow.switchRow(into, host.getString(R.string.set_guides), Settings.headGuides(host)) {
+                Settings.setHeadGuides(host, it)
+            })
+            if (Settings.pageTuning(host)) rows.add(blow.switchRow(into, host.getString(R.string.tune_panel), Settings.tunePanel(host)) {
+                Settings.setTunePanel(host, it)
             })
             rows.add(blow.switchRow(into, host.getString(R.string.set_advanced), Settings.styleAdvanced(host)) {
                 Settings.setStyleAdvanced(host, it)

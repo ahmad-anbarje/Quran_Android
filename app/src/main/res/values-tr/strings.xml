@@ -55,7 +55,6 @@
     <string name="theme_dark">Koyu</string>
     <string name="marks_col_saved">Yer imleri</string>
     <string name="no_marks">Kayıtlı sayfa yok</string>
-    <string name="no_recent">Henüz bir şey okunmadı</string>
     <string name="ago_now">Az önce</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s dk önce</item>
@@ -69,7 +68,6 @@
         <item quantity="one">Dün</item>
         <item quantity="other">%1$s gün önce</item>
     </plurals>
-    <string name="place_progress">Surede sayfa %1$s / %2$s</string>
     <string name="remove_mark">Kayıtlılardan kaldır</string>
     <string name="mark_short">Kaydet</string>
     <string name="set_language">Dil</string>
@@ -176,7 +174,7 @@
     <string name="fb_too_many">Çok fazla mesaj gönderildi, lütfen daha sonra deneyin</string>
     <string name="fb_failed">Şu anda gönderilemedi. E-postayla gönderilsin mi?</string>
     <string name="set_about">Hakkında</string>
-    <string name="about_text">Kral Fahd Kur\'an-ı Kerim Basım Kompleksi\'nin Medine Mushafı\'nda (ikinci baskı) yazıldığı şekliyle Kur\'an, kelimeleri takip eden tilavetle.\n\nÜcretsiz ve açık kaynak.</string>
+    <string name="about_text">Kral Fahd Kur\'an-ı Kerim Basım Kompleksi\'nin Medine Mushafı\'nda (dördüncü baskı) yazıldığı şekliyle Kur\'an, kelimeleri takip eden tilavetle.\n\nÜcretsiz ve açık kaynak.</string>
     <string name="about_version">Sürüm %1$s</string>
     <string name="about_links">Bağlantılar</string>
     <string name="about_source">GitHub\'da kaynak kodu</string>
@@ -438,7 +436,6 @@
     <string name="pt_by_quick">En hızlı önce</string>
     <string name="day_other_whole">Tamamlanan diğer sureler</string>
     <string name="places_tab_today">Bugünün sayfaları</string>
-    <string name="places_tab_places">Son yerler</string>
     <string name="tajweed_legend">Tecvid renkleri</string>
     <string name="tajweed_necessary">Med-i lazım (6 hareke)</string>
     <string name="tajweed_obligatory">Med-i muttasıl (4 veya 5 hareke)</string>
@@ -461,7 +458,7 @@
     <string name="meaning_source">Kaynak: %1$s</string>
     <string name="meaning_muyassar">El-Müyesser · Kral Fahd Kompleksi (Arapça)</string>
     <string name="meaning_complex">Kral Fahd Kompleksi</string>
-    <string name="source_quranenc">QuranEnc, Kur\'an-ı Kerim Ansiklopedisi</string>
+    <string name="meaning_version">sürüm %1$s</string>
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Dil ve mütercim</string>
     <string name="set_word_tip">Kelimenin üstünde okunuş ve anlam</string>

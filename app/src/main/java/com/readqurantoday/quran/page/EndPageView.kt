@@ -146,24 +146,24 @@ class EndPageView(context: Context, private val tapped: () -> Unit) : FrameLayou
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val inset = INSET * dp
-        val edge = EDGE * dp
+        val edge = frameEdge(context) * dp
         val mark = Settings.resolvedAyahColor(context)
-        val ink = frameInk(context, mark, Settings.paperColor(context))
-        // The foot band runs to the screen's foot, as the Quran's pages' does, its letter in the middle
-        val foot = inset + FOOT * dp
+        val ink = frameInk(context, mark)
+        // The foot band ends on the screen's foot and holds the letter on its middle
+        val head = PageTune.BAND.value(context) * dp
+        val foot = PageTune.FOOT_BAND.value(context) * dp
         val bottom = height - foot / 2f
         // The page's letter in a cartouche on the frame's foot, as a Quran page's number, the foot's almonds out from it
         label.textSize = LABEL * dp
-        label.color = mark
+        label.color = labelInk(context, mark)
         val tall = label.textSize * LABEL_TALL
         val half = label.measureText(letter) / 2f + tall * LABEL_PAD
-        frame.frame(
-            canvas, left = 0f, top = headroom + inset, right = width.toFloat(), bottom = height.toFloat(), bleed = headroom + inset,
-            side = PageFrame.SIDE * dp, head = inset * BAND, foot = foot, almond = inset * BAND,
-            edge = edge, ink = ink, paper = Settings.paperColor(context), footGap = half
-        )
-        frame.label(canvas, width / 2f, bottom, half, tall, edge, ink, Settings.paperColor(context))
+        val rim = PageFrame.SIDE_BAND * dp
+        frame.frame(canvas, left = rim, top = headroom + head, right = width - rim, bottom = height - foot,
+            head = head, foot = foot, size = PageFrame.BAND * dp, side = rim, edge = edge, outer = OuterRule.of(context),
+            headGaps = emptyList(), footGaps = listOf(LabelGap(width / 2f - half, width / 2f + half, bottom)), ink = ink,
+            band = BandInk.of(context, ink, Settings.paperColor(context)))
+        frame.label(canvas, width / 2f, bottom, half, tall, edge, ink, cartoucheFill(context, Settings.paperColor(context)))
         canvas.drawText(letter, width / 2f, bottom - (label.ascent() + label.descent()) / 2f, label)
     }
 
@@ -178,16 +178,13 @@ class EndPageView(context: Context, private val tapped: () -> Unit) : FrameLayou
         const val LEAST = 9f
         const val STEP = 0.25f
         // In dp: the frame's distance from the edge, the text's inside it, the foot left for the letter,
-        // the frame's rule and the letter's size
+        // and the letter's size
         const val INSET = 10f
         const val TEXT_INSET = 6f
         const val FOOT = 24f
-        const val EDGE = 1.2f
         const val LABEL = 15f
         // The letter's cartouche: its height over the letter's size, and padding either side
         const val LABEL_TALL = 1.6f
         const val LABEL_PAD = 0.5f
-        // The frame's band as a share of the margin round the text
-        const val BAND = 0.9f
     }
 }

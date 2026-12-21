@@ -13,7 +13,9 @@ abstract class LanguageActivity : AppCompatActivity() {
     private var madeIn = Settings.LOOK_CLASSIC
 
     override fun attachBaseContext(base: Context) {
-        super.attachBaseContext(Settings.inLook(Settings.inLanguage(base)))
+        super.attachBaseContext(Settings.inLanguage(base))
+        // After AppCompat's own wrapping, which keeps the night bit but would drop the look's UI mode
+        Settings.lookOverride(baseContext, baseContext.resources.configuration.uiMode)?.let(::applyOverrideConfiguration)
     }
 
     override fun onResume() {

@@ -36,7 +36,7 @@ try:
                     raise SystemExit(f'{lang}/{name} is {len(local[field])} characters, over Play\'s {limit}')
             if any(local[f] != on_play.get(lang, {}).get(f, '').strip() for f in FIELDS):
                 edits.listings().update(packageName=PACKAGE, editId=edit, language=lang,
-                                        body={'language': lang, **local}).execute()
+                                        body={'language': lang, **local}).execute(num_retries=4)
                 changed.append(lang)
         if changed:
             edits.commit(packageName=PACKAGE, editId=edit).execute()

@@ -14,6 +14,6 @@ Al-Qur'an yang Agung menampilkan Al-Qur'an Al-Karim dalam Mushaf Madinah persis 
 • Target bacaan harian, kemajuan khatam, statistik bacaan dan surah yang dihafal
 • Cari dalam Al-Qur'an berdasarkan kata, surah, halaman atau nomor ayat
 • Halaman tersimpan dan halaman terakhir di semua perangkat dengan masuk Quran ID (opsional)
-• Terang, gelap atau mengikuti ponsel; tampilan biru klasik atau zamrud; warna dan ketebalan huruf sendiri
+• Terang, gelap atau mengikuti ponsel; tampilan biru atau hijau; warna dan ketebalan huruf sendiri
 • Balik halaman dengan menggeser atau dengan efek membalik kertas
 • Antarmuka dalam 14 bahasa: Arab, Inggris, Urdu, Indonesia, Melayu, Turki, Bengali, Hindi, Persia, Prancis, Jerman, Spanyol, Rusia dan Tionghoa

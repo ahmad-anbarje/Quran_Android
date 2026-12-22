@@ -14,6 +14,6 @@ The Great Quran is the Holy Quran (Al-Quran Al-Kareem) in the Madinah Mushaf, ex
 • A daily reading goal, khatma progress, reading statistics and the surahs memorised
 • Search the Quran by word, surah, page or reference
 • Saved pages and the last page kept across devices with an optional Quran ID sign-in
-• Light, dark or follow the phone; a classic blue or an emerald look; own colours and text weight
+• Light, dark or follow the phone; a blue or a green look; own colours and text weight
 • Turn pages by sliding or with a paper page-turn
 • Interface in 14 languages: Arabic, English, Urdu, Indonesian, Malay, Turkish, Bengali, Hindi, Persian, French, German, Spanish, Russian and Chinese

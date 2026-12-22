@@ -1,16 +1,100 @@
 <ar>
-• صانع الفيديو يعرض نطق الكلمة المقروءة وترجمتها فوقها في كل الأنماط
-• إطار جديد للصفحة، ورقم الصفحة في خرطوشة أسفلها
-• المظهر الزمردي يظهر في كل الشاشات
-• ترجمات المعاني محدّثة، ومنها الكتالانية، ومع كل ترجمة اسمها ورقم إصدارها ومصدرها
-• المصادر والتراخيص تذكر مصادر الترجمات والتفسير
-• إصلاحات في البحث والعلامات
+• نتائج البحث بالتشكيل وبخط المصحف، والكلمة المطلوبة ملوّنة
+• مظهران: أزرق وأخضر، بخلفيات محايدة أريح للعين
+• إعدادات أوضح: أيقونات للمظهر، ومعاينة لإطار الصفحة
+• أرقام الصفحات والأجزاء بأرقام المصحف
+• إصلاح: تبديل المظهر لا يغيّر اللغة ولا يخفي إطار الصفحة
+• إصلاح: وقت الاستماع يظهر في الإنجازات
 </ar>
 <en-US>
-• The video maker shows the recited word's pronunciation and translation over it in every style
-• A new page frame, with the page number in a cartouche at its foot
-• The emerald look now shows on every screen
-• Updated translations of the meanings, Catalan among them, each with its name, version and source
-• Sources and licences name the sources of the translations and the tafsir
-• Fixes in search and bookmarks
+• Search results show each ayah fully pointed in the mushaf's script, with the matched words coloured
+• Two looks, blue and green, on neutral backgrounds that are easier on the eye
+• Clearer settings: icons for the look, and a preview of the page frame
+• Page and juz numbers in the mushaf's own digits in Arabic
+• Fixed: changing the look no longer changes the language or hides the page frame
+• Fixed: listening time shows in Achievements
 </en-US>
+<bn-BD>
+• অনুসন্ধানের ফলে আয়াত হরকতসহ মুসহাফের লিপিতে, মিলে যাওয়া শব্দ রঙিন
+• নীল ও সবুজ দুটি রূপ, চোখের আরামের জন্য নিরপেক্ষ পটভূমি
+• আরও স্পষ্ট সেটিংস, পৃষ্ঠার ফ্রেমের প্রিভিউসহ
+• ঠিক করা হয়েছে: রূপ বদলালে আর ভাষা বদলায় না বা পৃষ্ঠার ফ্রেম লুকায় না
+• ঠিক করা হয়েছে: অর্জনে শোনার সময় দেখা যায়
+</bn-BD>
+<de-DE>
+• Suchergebnisse zeigen Verse mit Vokalzeichen in der Schrift des Mushaf, Treffer farbig
+• Zwei Designs, Blau und Grün, auf neutralen, augenschonenden Hintergründen
+• Klarere Einstellungen mit Vorschau des Seitenrahmens
+• Behoben: Ein Designwechsel ändert nicht mehr die Sprache und blendet den Seitenrahmen nicht mehr aus
+• Behoben: Die Hörzeit erscheint unter Erfolge
+</de-DE>
+<es-ES>
+• Los resultados de búsqueda muestran las aleyas vocalizadas con la escritura del mushaf y las palabras halladas en color
+• Dos aspectos, azul y verde, con fondos neutros más cómodos para la vista
+• Ajustes más claros, con vista previa del marco de página
+• Corregido: cambiar de aspecto ya no cambia el idioma ni oculta el marco
+• Corregido: el tiempo de escucha aparece en Logros
+</es-ES>
+<fa>
+• نتایج جستجو با اعراب و به خط مصحف، با واژهٔ یافته‌شدهٔ رنگی
+• دو ظاهر آبی و سبز با پس‌زمینهٔ خنثی و راحت‌تر برای چشم
+• تنظیمات روشن‌تر، با پیش‌نمایش قاب صفحه
+• رفع اشکال: تغییر ظاهر دیگر زبان را عوض نمی‌کند و قاب صفحه را پنهان نمی‌کند
+• رفع اشکال: زمان شنیدن در دستاوردها نمایش داده می‌شود
+</fa>
+<fr-FR>
+• Les résultats de recherche affichent les versets vocalisés dans l'écriture du mushaf, mots trouvés en couleur
+• Deux styles, bleu et vert, sur des fonds neutres plus reposants
+• Réglages plus clairs, avec aperçu du cadre de page
+• Corrigé : changer de style ne change plus la langue et ne masque plus le cadre
+• Corrigé : le temps d'écoute s'affiche dans Accomplissements
+</fr-FR>
+<hi-IN>
+• खोज के नतीजों में आयतें एराब सहित मुसहफ़ की लिपि में, मिले शब्द रंगीन
+• नीला और हरा, दो रूप, आँखों के लिए आरामदायक सादी पृष्ठभूमि पर
+• ज़्यादा स्पष्ट सेटिंग, पृष्ठ के फ़्रेम की झलक के साथ
+• ठीक किया: रूप बदलने से अब भाषा नहीं बदलती और फ़्रेम नहीं छिपता
+• ठीक किया: उपलब्धियों में सुनने का समय दिखता है
+</hi-IN>
+<id>
+• Hasil pencarian menampilkan ayat berharakat dalam tulisan mushaf, kata yang dicari berwarna
+• Dua tampilan, biru dan hijau, dengan latar netral yang nyaman di mata
+• Pengaturan lebih jelas, dengan pratinjau bingkai halaman
+• Diperbaiki: mengganti tampilan tidak lagi mengubah bahasa atau menyembunyikan bingkai
+• Diperbaiki: waktu mendengarkan tampil di Pencapaian
+</id>
+<ms>
+• Hasil carian memaparkan ayat berbaris dalam tulisan mushaf, perkataan yang dicari berwarna
+• Dua rupa, biru dan hijau, dengan latar neutral yang selesa di mata
+• Tetapan lebih jelas, dengan pratonton bingkai halaman
+• Dibaiki: menukar rupa tidak lagi mengubah bahasa atau menyembunyikan bingkai
+• Dibaiki: masa mendengar dipaparkan dalam Pencapaian
+</ms>
+<ru-RU>
+• В результатах поиска аяты с огласовками, шрифтом мусхафа; найденные слова выделены цветом
+• Два вида, синий и зелёный, на нейтральном фоне, приятном для глаз
+• Более понятные настройки с просмотром рамки страницы
+• Исправлено: смена вида больше не меняет язык и не скрывает рамку
+• Исправлено: время прослушивания видно в достижениях
+</ru-RU>
+<tr-TR>
+• Arama sonuçlarında ayetler harekeli ve mushaf yazısıyla, bulunan kelimeler renkli
+• Göz yormayan nötr zeminde iki görünüm: mavi ve yeşil
+• Daha anlaşılır ayarlar, sayfa çerçevesi önizlemesiyle
+• Düzeltildi: görünümü değiştirmek artık dili değiştirmiyor ve çerçeveyi gizlemiyor
+• Düzeltildi: dinleme süresi Başarılar'da görünüyor
+</tr-TR>
+<ur>
+• تلاش کے نتائج میں آیات اعراب کے ساتھ مصحف کے خط میں، ملا ہوا لفظ رنگین
+• نیلا اور سبز، دو انداز، آنکھوں کے لیے آرام دہ سادہ پس منظر پر
+• زیادہ واضح ترتیبات، صفحے کے فریم کی جھلک کے ساتھ
+• درست کیا گیا: انداز بدلنے سے اب زبان نہیں بدلتی اور فریم نہیں چھپتا
+• درست کیا گیا: کامیابیوں میں سننے کا وقت نظر آتا ہے
+</ur>
+<zh-CN>
+• 搜索结果以经文字体显示带符号的经文，匹配的词以颜色标出
+• 蓝色与绿色两种外观，中性背景更护眼
+• 设置更清晰，可预览页面边框
+• 修复：切换外观不再改变语言或隐藏页面边框
+• 修复：成就中可显示收听时间
+</zh-CN>

@@ -10,12 +10,12 @@ import com.readqurantoday.quran.settings.Settings
 abstract class LanguageActivity : AppCompatActivity() {
 
     // The look this screen was made in; one chosen since, on another screen, remakes it
-    private var madeIn = Settings.LOOK_CLASSIC
+    private var madeIn = Settings.LOOK_BLUE
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(Settings.inLanguage(base))
         // After AppCompat's own wrapping, which keeps the night bit but would drop the look's UI mode
-        Settings.lookOverride(baseContext, baseContext.resources.configuration.uiMode)?.let(::applyOverrideConfiguration)
+        Settings.lookOverride(baseContext, baseContext.resources.configuration)?.let(::applyOverrideConfiguration)
     }
 
     override fun onResume() {

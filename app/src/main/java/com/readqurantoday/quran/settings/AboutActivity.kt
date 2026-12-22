@@ -1,7 +1,9 @@
 package com.readqurantoday.quran.settings
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.readqurantoday.quran.R
@@ -27,13 +29,10 @@ class AboutActivity : CardsActivity(R.string.set_about) {
         layoutInflater.card(into, 0, listOf(intro))
         layoutInflater.card(into, R.string.about_privacy, listOf(note(into, R.string.stats_private)))
         layoutInflater.card(into, R.string.about_links, listOf(
-            link(into, R.string.set_website, R.string.site_host, SITE_URL),
-            link(into, R.string.instagram, R.string.instagram_host, INSTAGRAM_URL),
-            link(into, R.string.facebook, R.string.facebook_host, FACEBOOK_URL),
-            link(into, R.string.threads, R.string.threads_host, THREADS_URL),
-            link(into, R.string.tiktok, R.string.tiktok_host, TIKTOK_URL),
-            link(into, R.string.about_source, R.string.source_host, SOURCE_URL),
-            link(into, R.string.about_docker, R.string.docker_host, DOCKER_URL)
+            brands(into),
+            link(into, R.drawable.ic_globe, R.string.set_website, SITE_URL),
+            link(into, R.drawable.ic_code, R.string.about_source, SOURCE_URL),
+            link(into, R.drawable.ic_docker, R.string.about_docker, DOCKER_URL)
         ))
         layoutInflater.card(into, R.string.set_credits, listOf(note(into, R.string.credits_text)))
         sayBars()
@@ -42,11 +41,35 @@ class AboutActivity : CardsActivity(R.string.set_about) {
     private fun note(into: LinearLayout, text: Int): View =
         (layoutInflater.inflate(R.layout.row_setting_note, into, false) as TextView).also { it.setText(text) }
 
-    // The address is the value, so the row reads as where it goes
-    private fun link(into: LinearLayout, label: Int, shown: Int, url: String): View =
-        layoutInflater.inflate(R.layout.row_setting, into, false).also {
-            it.findViewById<TextView>(R.id.set_label).setText(label)
-            it.findViewById<TextView>(R.id.set_value).setText(shown)
+    private fun brands(into: LinearLayout): View {
+        val row = layoutInflater.inflate(R.layout.row_brands, into, false) as LinearLayout
+        BRANDS.forEach { brand ->
+            val cell = layoutInflater.inflate(R.layout.part_brand, row, false)
+            cell.findViewById<ImageView>(R.id.brand_icon).setImageResource(brand.icon)
+            cell.findViewById<TextView>(R.id.brand_name).setText(brand.name)
+            cell.setOnClickListener { openLink(brand.url) }
+            row.addView(cell)
+        }
+        return row
+    }
+
+    private fun link(into: LinearLayout, icon: Int, label: Int, url: String): View =
+        layoutInflater.inflate(R.layout.row_link, into, false).also {
+            val quiet = ColorStateList.valueOf(getColor(R.color.text_mute))
+            it.findViewById<ImageView>(R.id.link_icon).apply { setImageResource(icon); imageTintList = quiet }
+            it.findViewById<ImageView>(R.id.link_go).imageTintList = quiet
+            it.findViewById<TextView>(R.id.link_label).setText(label)
             it.setOnClickListener { openLink(url) }
         }
+
+    private class Brand(val icon: Int, val name: Int, val url: String)
+
+    private companion object {
+        val BRANDS = listOf(
+            Brand(R.drawable.brand_instagram, R.string.instagram, INSTAGRAM_URL),
+            Brand(R.drawable.brand_facebook, R.string.facebook, FACEBOOK_URL),
+            Brand(R.drawable.brand_threads, R.string.threads, THREADS_URL),
+            Brand(R.drawable.brand_tiktok, R.string.tiktok, TIKTOK_URL)
+        )
+    }
 }

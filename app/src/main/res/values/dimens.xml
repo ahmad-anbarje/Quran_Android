@@ -30,6 +30,10 @@
     <!-- The one line of a real page used to preview reading style. -->
     <!-- Tall enough to hold the head and folio figures either side of the line -->
     <dimen name="preview_line">84dp</dimen>
+    <!-- The reading style preview: the line, with room over it for the word's label -->
+    <dimen name="preview_read">192dp</dimen>
+    <!-- A choice drawn as an icon over its name -->
+    <dimen name="icon_choice_height">64dp</dimen>
 
     <!-- A settings or statistics row: the least it stands, and the room at its sides -->
     <dimen name="setting_row_height">52dp</dimen>
@@ -41,7 +45,7 @@
     <dimen name="sheet_pill_inset">8dp</dimen>
     <dimen name="sheet_pill_gap">2dp</dimen>
 
-    <!-- Corners the two looks round differently; values-desk holds the emerald look's -->
+    <!-- Corners the two looks round differently; values-desk holds the green look's -->
     <dimen name="card_radius">18dp</dimen>
     <dimen name="search_radius">14dp</dimen>
     <dimen name="sheet_radius">20dp</dimen>
@@ -58,6 +62,8 @@
     <!-- A surah's name in the mushaf hand: the index lists, then rows inside other screens -->
     <dimen name="surah_title">26sp</dimen>
     <dimen name="surah_title_row">22sp</dimen>
+    <!-- An ayah in the search results, in the mushaf's hand -->
+    <dimen name="ayah_found">20sp</dimen>
     <!-- The type scale: every text in the app is one of these five, or points at one -->
     <dimen name="text_heading">18sp</dimen>
     <dimen name="text_title">16sp</dimen>
@@ -97,6 +103,9 @@
 
     <!-- The numbered mark that opens a surah, juz or search row -->
     <dimen name="num_disc">32dp</dimen>
+    <!-- A soft disc holding a row's icon, one size in both looks -->
+    <dimen name="icon_disc">32dp</dimen>
+    <dimen name="brand_disc">40dp</dimen>
     <dimen name="num_disc_text">@dimen/text_body</dimen>
 
     <!-- A lone icon button inside a row: big enough to hit without a second try -->
@@ -188,8 +197,9 @@
     <!-- The mushaf's closing pages: the most their text may be, before a page's longest line sets it smaller -->
     <dimen name="end_page_text">@dimen/text_heading</dimen>
 
-    <!-- Half the gap between two language tiles on the first start -->
+    <!-- Half the gap between two language tiles, and a row of them on the sheet -->
     <dimen name="language_tile_gap">5dp</dimen>
+    <dimen name="language_tile_row">72dp</dimen>
 
     <!-- How far past the close mark on a word's label a tap still counts as on it -->
     <dimen name="tip_close_slack">14dp</dimen>

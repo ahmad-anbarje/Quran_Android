@@ -218,8 +218,8 @@
 
         <!-- A soft disc, so the icon is held rather than loose on the surface. -->
         <FrameLayout
-            android:layout_width="@dimen/num_disc"
-            android:layout_height="@dimen/num_disc"
+            android:layout_width="@dimen/icon_disc"
+            android:layout_height="@dimen/icon_disc"
             android:background="@drawable/chip_soft">
 
             <ImageView

@@ -40,11 +40,10 @@ class GoalRings(private val cards: StatCards) {
         return start until start + WEEK
     }
 
-    // The whole of this month by the chosen calendar; it ends where the next one starts
+    // The whole of this Hijri month; it ends where the next one starts
     private fun monthSpan(): LongRange {
-        val hijri = Stats.hijri(host)
-        val start = monthStart(Stats.today(), hijri)
-        return start until monthStart(start + LONGEST_MONTH, hijri)
+        val start = monthStart(Stats.today())
+        return start until monthStart(start + LONGEST_MONTH)
     }
 
     // Days of [span] that have a goal, and how many of those up to today met it
@@ -73,7 +72,7 @@ class GoalRings(private val cards: StatCards) {
     }
 
     private companion object {
-        // Past the end of any month, Hijri or Gregorian, counted from its first day
-        const val LONGEST_MONTH = 31
+        // Past the end of any Hijri month, counted from its first day
+        const val LONGEST_MONTH = 30
     }
 }

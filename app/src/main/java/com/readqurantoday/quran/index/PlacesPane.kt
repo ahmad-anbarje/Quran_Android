@@ -45,7 +45,7 @@ class PlacesPane(
 
     private val tabs = SwipeTabs(
         pager, strip,
-        intArrayOf(R.string.places_tab_today, R.string.marks_col_saved),
+        intArrayOf(R.string.stats_today, R.string.tab_marks),
         // The slide between lists is their movement; a rise on top of it blinked the rows out mid-swipe
         ViewPages(pages)
     )

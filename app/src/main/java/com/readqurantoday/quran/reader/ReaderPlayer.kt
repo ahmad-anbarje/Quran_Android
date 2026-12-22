@@ -52,7 +52,6 @@ class ReaderPlayer(
     private val playWait = panel.findViewById<View>(R.id.p_play_wait)
     private val playLabel = panel.findViewById<TextView>(R.id.p_play_label)
     private val repeatIcon = panel.findViewById<ImageView>(R.id.p_repeat_icon)
-    private val repeatLabel = panel.findViewById<TextView>(R.id.p_repeat_label)
     private val speedIcon = panel.findViewById<ImageView>(R.id.p_speed_icon)
     private val speedLabel = panel.findViewById<TextView>(R.id.p_speed_label)
     private val wordIcon = panel.findViewById<ImageView>(R.id.p_word_icon)

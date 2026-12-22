@@ -53,8 +53,7 @@
     <string name="theme_system">Как в системе</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
-    <string name="marks_col_saved">Закладки</string>
-    <string name="no_marks">Нет сохранённых страниц</string>
+    <string name="no_marks">Нет закладок</string>
     <string name="ago_now">Только что</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s мин назад</item>
@@ -74,7 +73,7 @@
         <item quantity="many">%1$s дней назад</item>
         <item quantity="other">%1$s дня назад</item>
     </plurals>
-    <string name="remove_mark">Убрать из сохранённых</string>
+    <string name="remove_mark">Удалить закладку</string>
     <string name="mark_short">Сохранить</string>
     <string name="set_language">Язык</string>
     <string name="set_ayah_color">Цвет номеров аятов и страниц</string>
@@ -104,7 +103,6 @@
     <string name="color_in_use">Используется в этой теме</string>
     <string name="color_hex">Код цвета</string>
     <string name="set_downloads">Загрузки</string>
-    <string name="set_page_motion">Перелистывание</string>
     <string name="motion_turn">Страница</string>
     <string name="motion_slide">Сдвиг</string>
     <string name="dl_group_space">Место</string>
@@ -188,7 +186,7 @@
     <string name="set_website">Сайт</string>
     <string name="set_privacy">Политика конфиденциальности</string>
     <string name="set_credits">Источники и лицензии</string>
-    <string name="credits_text">Текст Корана для поиска, копирования и отправки: Tanzil Project, tanzil.net, по лицензии Creative Commons Attribution 3.0, без изменений.\n\nШрифты страниц мусхафа и названий сур: Комплекс короля Фахда по изданию Священного Корана.\n\nПереводы смыслов: Энциклопедия Священного Корана, QuranEnc.com, каждый с названием и версией; Tanzil Project для языков, которых там нет; и Saheeh International на английском.\n\nТафсир аль-Муяссар: Комплекс короля Фахда по изданию Священного Корана.\n\nАудиозаписи чтения: права принадлежат чтецам и издателям записей.\n\nПословное чтение: Tafsir Center for Quranic Studies, через Quran.com.\n\nТранслитерация: Quran.com.\n\nШрифт Cairo: SIL Open Font License 1.1, с увеличенным нулём.\n\nБиблиотеки AndroidX и Media3 от Google и ColorPicker от Jared Rummler: Apache License 2.0.</string>
+    <string name="credits_text">Текст Корана для поиска: Tanzil Project, tanzil.net, по лицензии Creative Commons Attribution 3.0, без изменений.\n\nШрифты страниц мусхафа и названий сур: Комплекс короля Фахда по изданию Священного Корана.\n\nПереводы смыслов: Энциклопедия Священного Корана, QuranEnc.com, каждый с названием и версией; Tanzil Project для языков, которых там нет; и Saheeh International на английском.\n\nТафсир аль-Муяссар: Комплекс короля Фахда по изданию Священного Корана.\n\nАудиозаписи чтения: права принадлежат чтецам и издателям записей.\n\nПословное чтение: Tafsir Center for Quranic Studies, через Quran.com.\n\nТранслитерация: Quran.com.\n\nШрифт Cairo: SIL Open Font License 1.1, с увеличенным нулём.\n\nБиблиотеки AndroidX и Media3 от Google и ColorPicker от Jared Rummler: Apache License 2.0.</string>
 
     <string name="tab_achievements">Достижения</string>
     <string name="stats_read_time">Время чтения</string>
@@ -236,8 +234,6 @@
     <string name="stats_page_times">Время на каждой странице, прочитанной сегодня</string>
     <string name="chart_today">Сегодня</string>
     <string name="stats_read_month">Время чтения в этом месяце</string>
-    <string name="cal_hijri">Хиджра</string>
-    <string name="cal_greg">Григорианский</string>
     <string name="stats_page_times_open">Время на каждой странице</string>
     <string name="time_and">%1$s %2$s</string>
     <string name="stats_per_hour_note">Появится после нескольких прочитанных страниц</string>
@@ -335,7 +331,6 @@
     <string name="ring_week">Эта неделя</string>
     <string name="ring_month">Этот месяц</string>
     <string name="ring_of">из %1$s</string>
-    <string name="set_calendar">Календарь</string>
     <string name="about_privacy">Конфиденциальность</string>
     <string name="stats_pages_month">Страницы за месяц</string>
     <string name="stats_last_days">Страницы, последние %1$s дн.</string>
@@ -397,16 +392,14 @@
     <string name="size_kb">%1$s КБ</string>
     <string name="size_mb">%1$s МБ</string>
     <string name="size_gb">%1$s ГБ</string>
-    <string name="marks_clear">Удалить все сохранённые страницы</string>
-    <string name="marks_clear_ask">Удалить сохранённые страницы: %1$s?</string>
+    <string name="marks_clear">Удалить все закладки</string>
+    <string name="marks_clear_ask">Удалить закладки: %1$s?</string>
     <string name="remove_short">Удалить</string>
     <string name="hifz_known_surahs">Выученные суры</string>
     <string name="volume_off">Громкость на минимуме; прибавьте звук, чтобы слушать</string>
     <string name="choose_language">Язык · اللغة</string>
     <string name="language_continue">Продолжить · متابعة</string>
-    <string name="set_look">Оформление</string>
-    <string name="look_classic">Классическое</string>
-    <string name="look_emerald">Изумрудное</string>
+    <string name="look_blue">Синий</string>
     <string name="set_advanced">Дополнительные параметры</string>
     <string name="set_page_frame">Рамка страницы</string>
     <string name="video_title">Создать видео чтения</string>
@@ -457,7 +450,6 @@
     <string name="shape_tall_ask">Высота в пикселях</string>
     <string name="pt_by_quick">Сначала самые быстрые</string>
     <string name="day_other_whole">Другие завершённые суры</string>
-    <string name="places_tab_today">Страницы за сегодня</string>
     <string name="tajweed_legend">Цвета таджвида</string>
     <string name="tajweed_necessary">Обязательный мадд (6 долей)</string>
     <string name="tajweed_obligatory">Связанный мадд (4 или 5 долей)</string>
@@ -484,8 +476,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Язык и переводчик</string>
     <string name="set_word_tip">Произношение и смысл над словом</string>
-    <string name="word_tip_on">Показаны</string>
-    <string name="word_tip_off">Скрыты</string>
     <string name="translation_search_hint">Поиск языка или переводчика</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -493,8 +483,8 @@
     <string name="quran_id_account">Аккаунт</string>
     <string name="quran_id_connected">Вход выполнен</string>
     <string name="quran_id_sign_out">Выйти</string>
-    <string name="quran_id_sign_out_ask">Выйти из Quran ID? Сохранённые страницы останутся на этом телефоне.</string>
-    <string name="quran_id_signed_in">Вход через Quran ID выполнен. Сохранённые страницы и последняя страница синхронизируются.</string>
+    <string name="quran_id_sign_out_ask">Выйти из Quran ID? Закладки останутся на этом телефоне.</string>
+    <string name="quran_id_signed_in">Вход через Quran ID выполнен. Закладки и последняя страница синхронизируются.</string>
     <string name="quran_id_failed">Вход не завершён.</string>
-    <string name="marks_clear_ask_synced">Удалить сохранённые страницы (%1$s) здесь и в аккаунте Quran ID?</string>
+    <string name="marks_clear_ask_synced">Удалить закладки (%1$s) здесь и в аккаунте Quran ID?</string>
 </resources>

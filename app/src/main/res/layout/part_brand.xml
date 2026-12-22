@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One account: its coloured icon over its name -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/row_flat"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/brand_icon"
+        android:layout_width="@dimen/brand_disc"
+        android:layout_height="@dimen/brand_disc"
+        android:contentDescription="@null" />
+
+    <TextView
+        android:id="@+id/brand_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/icon_label_gap"
+        android:maxLines="1"
+        android:textColor="@color/text_mute"
+        android:textSize="@dimen/text_meta" />
+</LinearLayout>

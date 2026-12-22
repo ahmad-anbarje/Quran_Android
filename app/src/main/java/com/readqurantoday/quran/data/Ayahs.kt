@@ -2,10 +2,11 @@ package com.readqurantoday.quran.data
 
 import android.content.Context
 
-// Searchable Quran text (Tanzil Simple Clean, surah|ayah|text): page glyphs cannot be matched against typed letters
+// Two copies of the text (Tanzil): the plain one is matched against typed letters, the pointed one is shown
 object Ayahs {
 
-    private const val ASSET = "data/quran-simple.txt"
+    private const val PLAIN = "data/quran-simple.txt"
+    private const val POINTED = "data/quran-uthmani.txt"
 
     /** How many hits are worth showing. Past this the list is a wall, not an answer. */
     const val LIMIT = 60
@@ -19,8 +20,9 @@ object Ayahs {
     class Ayah(
         val surah: Int,
         val ayah: Int,
-        val text: String,
-        /** The same text folded, so a query can be matched without re-folding 6236 lines. */
+        /** As the mushaf writes it, spelt for the uthmanic_hafs font. */
+        val pointed: String,
+        /** The plain text folded, so a query can be matched without re-folding 6236 lines. */
         val folded: String
     )
 
@@ -35,34 +37,26 @@ object Ayahs {
     @Synchronized
     fun load(context: Context) {
         if (ready) return
-        val found = try {
-            context.applicationContext.assets.open(ASSET).use { stream ->
-                stream.bufferedReader(Charsets.UTF_8).readLines()
-            }
-        } catch (_: Exception) {
-            /* No asset, no ayah search. Every other answer still stands. */
-            ready = true
-            return
-        }
+        val plain = lines(context, PLAIN)
+        val pointed = lines(context, POINTED)
 
-        val read = ArrayList<Ayah>(6240)
-        for (line in found) {
-            /* Tanzil's files carry their licence as # comments. */
-            if (line.isBlank() || line.startsWith("#")) continue
-            val a = line.indexOf('|')
-            if (a <= 0) continue
-            val b = line.indexOf('|', a + 1)
-            if (b <= a) continue
-
-            val surah = line.substring(0, a).trim().toIntOrNull() ?: continue
-            val ayah = line.substring(a + 1, b).trim().toIntOrNull() ?: continue
-            val text = line.substring(b + 1).trim()
-            if (text.isEmpty()) continue
-
-            read.add(Ayah(surah, ayah, text, Search.fold(text)))
+        val read = ArrayList<Ayah>(plain.size)
+        for ((i, line) in plain.withIndex()) {
+            val (surah, ayah, text) = line.split('|', limit = 3)
+            // Both copies run in the mushaf's order; without the pointed one the plain text is shown
+            val shown = if (pointed.size == plain.size) pointed[i].forHafsFont() else null
+            read.add(Ayah(surah.toInt(), ayah.toInt(), shown ?: text, Search.fold(text)))
         }
         all = read
         ready = true
+    }
+
+    // An asset's ayahs, its licence comments left out; none when it cannot be read, and every other answer still stands
+    private fun lines(context: Context, asset: String): List<String> = try {
+        context.applicationContext.assets.open(asset).use { it.bufferedReader(Charsets.UTF_8).readLines() }
+            .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }
+    } catch (_: Exception) {
+        emptyList()
     }
 
     /** Ayah [ayah] of [surah], once the text has loaded. */

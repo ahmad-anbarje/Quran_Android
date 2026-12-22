@@ -82,8 +82,7 @@
     <string name="theme_system">حسب النظام</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
-    <string name="marks_col_saved">المحفوظة</string>
-    <string name="no_marks">لا توجد صفحات محفوظة</string>
+    <string name="no_marks">لا توجد علامات</string>
     <string name="ago_now">الآن</string>
     <plurals name="ago_minutes">
         <item quantity="zero">قبل %1$s دقيقة</item>
@@ -109,7 +108,7 @@
         <item quantity="many">قبل %1$s يومًا</item>
         <item quantity="other">قبل %1$s يوم</item>
     </plurals>
-    <string name="remove_mark">إزالة من المحفوظ</string>
+    <string name="remove_mark">إزالة العلامة</string>
     <string name="mark_short">حفظ</string>
     <string name="set_language">اللغة</string>
     <string name="set_ayah_color">لون أرقام الآيات والصفحات</string>
@@ -142,7 +141,6 @@
     <string name="color_hex">رمز اللون</string>
     <!-- Downloads. -->
     <string name="set_downloads">التنزيلات</string>
-    <string name="set_page_motion">حركة الصفحات</string>
     <string name="motion_turn">تقليب</string>
     <string name="motion_slide">سحب</string>
     <string name="dl_group_space">المساحة</string>
@@ -215,21 +213,14 @@
     <string name="about_links">روابط</string>
     <string name="about_source">للمطورين</string>
     <string name="about_docker">صورة Docker</string>
-    <string name="source_host" translatable="false">github.com/ahmad-anbarje/Quran_Android</string>
-    <string name="docker_host" translatable="false">hub.docker.com/r/ahmadanbarje/quran</string>
     <string name="set_website">الموقع الإلكتروني</string>
-    <string name="site_host" translatable="false">readqurantoday.com</string>
     <string name="instagram" translatable="false">Instagram</string>
-    <string name="instagram_host" translatable="false">@readqurantoday</string>
     <string name="facebook" translatable="false">Facebook</string>
-    <string name="facebook_host" translatable="false">Read Quran Today</string>
     <string name="threads" translatable="false">Threads</string>
-    <string name="threads_host" translatable="false">@readqurantoday</string>
     <string name="tiktok" translatable="false">TikTok</string>
-    <string name="tiktok_host" translatable="false">@the_great_quran_offical</string>
     <string name="set_privacy">سياسة الخصوصية</string>
     <string name="set_credits">المصادر والتراخيص</string>
-    <string name="credits_text">نص القرآن المستخدم في البحث والنسخ والمشاركة: مشروع تنزيل (Tanzil Project)، tanzil.net، برخصة المشاع الإبداعي نسب المصنف 3.0، دون أي تعديل.\n\nخطوط صفحات المصحف وأسماء السور: مجمع الملك فهد لطباعة المصحف الشريف.\n\nترجمات معاني القرآن: موسوعة القرآن الكريم، QuranEnc.com، مع اسم كل ترجمة ورقم إصدارها؛ ومشروع تنزيل للغات التي لا تغطيها؛ وصحيح إنترناشيونال بالإنجليزية.\n\nالتفسير الميسّر: مجمع الملك فهد لطباعة المصحف الشريف.\n\nالتلاوات الصوتية: حقوقها لأصحابها من القرّاء وجهات التسجيل.\n\nتلاوة الكلمات منفردة: مركز تفسير للدراسات القرآنية، عبر Quran.com.\n\nالنطق بالحروف اللاتينية: Quran.com.\n\nخط Cairo: رخصة SIL Open Font License 1.1، مع تكبير رقم الصفر.\n\nمكتبات AndroidX وMedia3 من Google، ومنتقي الألوان ColorPicker من Jared Rummler: رخصة Apache 2.0.</string>
+    <string name="credits_text">نص القرآن المستخدم في البحث: مشروع تنزيل (Tanzil Project)، tanzil.net، برخصة المشاع الإبداعي نسب المصنف 3.0، دون أي تعديل.\n\nخطوط صفحات المصحف وأسماء السور: مجمع الملك فهد لطباعة المصحف الشريف.\n\nترجمات معاني القرآن: موسوعة القرآن الكريم، QuranEnc.com، مع اسم كل ترجمة ورقم إصدارها؛ ومشروع تنزيل للغات التي لا تغطيها؛ وصحيح إنترناشيونال بالإنجليزية.\n\nالتفسير الميسّر: مجمع الملك فهد لطباعة المصحف الشريف.\n\nالتلاوات الصوتية: حقوقها لأصحابها من القرّاء وجهات التسجيل.\n\nتلاوة الكلمات منفردة: مركز تفسير للدراسات القرآنية، عبر Quran.com.\n\nالنطق بالحروف اللاتينية: Quran.com.\n\nخط Cairo: رخصة SIL Open Font License 1.1، مع تكبير رقم الصفر.\n\nمكتبات AndroidX وMedia3 من Google، ومنتقي الألوان ColorPicker من Jared Rummler: رخصة Apache 2.0.</string>
 
     <!-- Statistics: kept on the phone only. Figures arrive already written in Arabic figures -->
     <!-- The tab of reading and listening numbers, told as what the reader has done -->
@@ -285,8 +276,6 @@
     <string name="stats_page_times">وقت كل صفحة مقروءة اليوم</string>
     <string name="chart_today">اليوم</string>
     <string name="stats_read_month">وقت القراءة هذا الشهر</string>
-    <string name="cal_hijri">هجري</string>
-    <string name="cal_greg">ميلادي</string>
     <string name="stats_page_times_open">وقت كل صفحة مقروءة</string>
     <string name="time_and">%1$s و%2$s</string>
     <string name="stats_per_hour_note">يظهر بعد قراءة بضع صفحات</string>
@@ -397,7 +386,6 @@
     <string name="ring_week">هذا الأسبوع</string>
     <string name="ring_month">هذا الشهر</string>
     <string name="ring_of">من %1$s</string>
-    <string name="set_calendar">التقويم</string>
     <string name="about_privacy">الخصوصية</string>
     <string name="stats_pages_month">صفحات هذا الشهر</string>
     <string name="stats_last_days">الصفحات في آخر %1$s أيام</string>
@@ -461,17 +449,15 @@
     <string name="size_kb">%1$s ك.ب</string>
     <string name="size_mb">%1$s م.ب</string>
     <string name="size_gb">%1$s ج.ب</string>
-    <string name="marks_clear">حذف كل الصفحات المحفوظة</string>
-    <string name="marks_clear_ask">حذف %1$s صفحة محفوظة؟</string>
+    <string name="marks_clear">حذف كل العلامات</string>
+    <string name="marks_clear_ask">حذف %1$s علامة؟</string>
     <string name="remove_short">إزالة</string>
     <string name="hifz_known_surahs">السور المحفوظة</string>
     <string name="chart_goal_day" translatable="false">%1$s %2$s</string>
     <string name="volume_off">الصوت منخفض تمامًا، ارفع مستوى الصوت للاستماع</string>
     <string name="choose_language">اللغة · Language</string>
     <string name="language_continue">متابعة · Continue</string>
-    <string name="set_look">النمط</string>
-    <string name="look_classic">كلاسيكي</string>
-    <string name="look_emerald">زمردي</string>
+    <string name="look_blue">أزرق</string>
     <string name="set_advanced">خيارات متقدمة</string>
     <string name="set_page_frame">إطار الصفحة</string>
     <string name="set_guides" translatable="false">خطوط القياس (للاختبار)</string>
@@ -554,7 +540,6 @@
     <string name="shape_tall_ask">الارتفاع بالبكسل</string>
     <string name="pt_by_quick">الأسرع أولًا</string>
     <string name="day_other_whole">سور أخرى مكتملة</string>
-    <string name="places_tab_today">صفحات اليوم</string>
     <string name="tajweed_legend">ألوان التجويد</string>
     <string name="tajweed_necessary">المد اللازم (6 حركات)</string>
     <string name="tajweed_obligatory">المد المتصل (4 أو 5 حركات)</string>
@@ -584,8 +569,6 @@
     <string name="source_tanzil">تنزيل (Tanzil)</string>
     <string name="translation_pick">اللغة والمترجم</string>
     <string name="set_word_tip">النطق والمعنى فوق الكلمة</string>
-    <string name="word_tip_on">ظاهر</string>
-    <string name="word_tip_off">مخفي</string>
     <string name="translation_search_hint">ابحث عن لغة أو مترجم</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -594,8 +577,8 @@
     <string name="quran_id_account">الحساب</string>
     <string name="quran_id_connected">تم تسجيل الدخول</string>
     <string name="quran_id_sign_out">تسجيل الخروج</string>
-    <string name="quran_id_sign_out_ask">تسجيل الخروج من Quran ID؟ تبقى الصفحات المحفوظة على هذا الجهاز.</string>
-    <string name="quran_id_signed_in">تم تسجيل الدخول عبر Quran ID. تتزامن الصفحات المحفوظة وآخر صفحة.</string>
+    <string name="quran_id_sign_out_ask">تسجيل الخروج من Quran ID؟ تبقى العلامات على هذا الجهاز.</string>
+    <string name="quran_id_signed_in">تم تسجيل الدخول عبر Quran ID. تتزامن العلامات وآخر صفحة.</string>
     <string name="quran_id_failed">لم يكتمل تسجيل الدخول.</string>
-    <string name="marks_clear_ask_synced">حذف %1$s صفحة محفوظة من هذا الجهاز ومن حساب Quran ID؟</string>
+    <string name="marks_clear_ask_synced">حذف %1$s علامة من هذا الجهاز ومن حساب Quran ID؟</string>
 </resources>

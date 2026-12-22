@@ -43,8 +43,8 @@
 ## Design
 
 ### Palette
-- Two looks, chosen in reading style: the classic blue (the default, in `values/` and `values-night/`) and emerald on warm ivory with gold for ornament (in `values-desk/` and `values-desk-night/`).
-- The emerald look is filed under the desk UI mode, which no phone is in: `Settings.lookOverride` puts each screen in that mode so it draws from those folders. A colour or shape that differs between the looks is a token overridden there, never a second drawable or a check in code.
+- Two looks, chosen at the top of settings: blue (the default, in `values/` and `values-night/`) and green on neutral warm grounds with gold for ornament (in `values-desk/` and `values-desk-night/`).
+- The green look is filed under the desk UI mode, which no phone is in: `Settings.lookOverride` puts each screen in that mode so it draws from those folders. A colour or shape that differs between the looks is a token overridden there, never a second drawable or a check in code.
 - `values-desk-night` must name every colour `values-desk` names, or the day value wins over the night one.
 - `gold` is for ornament only (the star behind a row's number, the ayah medallion's ornament), never for text or controls.
 

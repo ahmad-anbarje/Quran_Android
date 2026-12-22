@@ -2,23 +2,22 @@ package com.readqurantoday.quran.stats
 
 import android.content.Context
 import android.icu.util.Calendar
-import android.icu.util.GregorianCalendar
 import android.icu.util.IslamicCalendar
 import android.icu.util.TimeZone
 import android.icu.util.ULocale
 import android.text.format.DateUtils
 import com.readqurantoday.quran.ui.localDigits
 
-// Months by the Hijri (Umm al-Qura, as the Saudi calendar counts it) or the Gregorian calendar
+// Months by the Hijri calendar (Umm al-Qura, as the Saudi calendar counts it)
 
-private fun calendar(hijri: Boolean): Calendar =
-    if (hijri) IslamicCalendar(TimeZone.getDefault(), ULocale.ROOT).apply {
+private fun calendar(): Calendar =
+    IslamicCalendar(TimeZone.getDefault(), ULocale.ROOT).apply {
         calculationType = IslamicCalendar.CalculationType.ISLAMIC_UMALQURA
-    } else GregorianCalendar(TimeZone.getDefault(), ULocale.ROOT)
+    }
 
 /** The first day, in days since 1970, of the month [day] falls in. */
-fun monthStart(day: Long, hijri: Boolean): Long {
-    val cal = calendar(hijri)
+fun monthStart(day: Long): Long {
+    val cal = calendar()
     cal.timeInMillis = Stats.noonOf(day)
     return day - (cal.get(Calendar.DAY_OF_MONTH) - 1)
 }

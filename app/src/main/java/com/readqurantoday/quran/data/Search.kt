@@ -17,7 +17,7 @@ object Search {
         /** A surah, shown as the index's usual row. */
         data class Name(val surah: Surahs.Surah) : Hit
 
-        /** An ayah whose text carries the query, with where in the query it sat. */
+        /** An ayah whose folded text carries the query, with where in it the match sits; -1 for one named by its number. */
         data class Verse(val ayah: Ayahs.Ayah, val at: Int, val len: Int) : Hit
 
         /** Nothing matched. */
@@ -52,12 +52,8 @@ object Search {
         return out.toString().trim()
     }
 
-    /** Ayahs holding [folded], each with its match marked. */
-    fun verses(folded: String): List<Hit.Verse> = Ayahs.find(folded).map { f ->
-        // Folding keeps positions, so matches can be marked; if lengths differ the row is left unmarked
-        val at = if (f.ayah.folded.length == f.ayah.text.length) f.at else -1
-        Hit.Verse(f.ayah, at, folded.length)
-    }
+    /** Ayahs holding [folded], each with where its match sits. */
+    fun verses(folded: String): List<Hit.Verse> = Ayahs.find(folded).map { Hit.Verse(it.ayah, it.at, folded.length) }
 
     /** Rows for [raw]. An empty list means there is nothing to narrow: show the index. */
     fun plan(raw: String, all: List<Surahs.Surah>): List<Hit> {

@@ -11,17 +11,19 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.readqurantoday.quran.R
+import com.readqurantoday.quran.offMain
 import com.readqurantoday.quran.account.Session
 import com.readqurantoday.quran.account.SignIn
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.loadWordTips
 import com.readqurantoday.quran.page.MushafPageView
 import com.readqurantoday.quran.reader.showTajweedLegend
-import com.readqurantoday.quran.stats.Stats
 import com.readqurantoday.quran.ui.Choice
+import com.readqurantoday.quran.ui.IconChoice
 import com.readqurantoday.quran.ui.PRIVACY_URL
 import com.readqurantoday.quran.ui.actionRow
 import com.readqurantoday.quran.ui.card
+import com.readqurantoday.quran.ui.iconChoices
 import com.readqurantoday.quran.ui.markSegment
 import com.readqurantoday.quran.ui.openLink
 import com.readqurantoday.quran.ui.sheet
@@ -41,45 +43,20 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
     fun general(openStyle: () -> Unit, openDownloads: () -> Unit) {
         into.removeAllViews()
 
+        group(R.string.set_theme) { rows ->
+            rows.add(blow.iconChoices(into, THEMES.map { it.second }, THEMES.indexOfFirst { it.first == Settings.theme(host) }) {
+                Settings.setTheme(host, THEMES[it].first)
+            })
+            rows.add(lookSwitch())
+        }
+
         group(R.string.set_group_general) { rows ->
-            rows.add(valueRow(R.string.set_theme, {
-                when (Settings.theme(host)) {
-                    Settings.LIGHT -> R.string.theme_light
-                    Settings.DARK  -> R.string.theme_dark
-                    else           -> R.string.theme_system
-                }
-            }) {
-                Settings.setTheme(host, (Settings.theme(host) + 1) % 3)
-            })
             // Fourteen to read in, and the app's own words follow
-            rows.add(blow.inflate(R.layout.row_setting, into, false).apply {
-                findViewById<TextView>(R.id.set_label).setText(R.string.set_language)
-                findViewById<TextView>(R.id.set_value).text = languageName(host)
-                setOnClickListener { host.pickLanguage { general(openStyle, openDownloads) } }
-            })
-            rows.add(valueRow(R.string.set_calendar, {
-                if (Stats.hijri(host)) R.string.cal_hijri else R.string.cal_greg
-            }) {
-                Stats.setHijri(host, !Stats.hijri(host))
-            })
-            rows.add(valueRow(R.string.set_page_motion, {
-                if (Settings.pageTurn(host)) R.string.motion_turn else R.string.motion_slide
-            }) {
-                Settings.setPageTurn(host, !Settings.pageTurn(host))
-            })
-            rows.add(valueRow(R.string.set_word_tip, {
-                if (Settings.translit(host)) R.string.word_tip_on else R.string.word_tip_off
-            }) {
-                val on = !Settings.translit(host)
-                Settings.setTranslit(host, on)
-                if (on) Thread { loadWordTips(host) }.start()
-            })
+            rows.add(linkRow(R.string.set_language, { host.pickLanguage { general(openStyle, openDownloads) } }, value = languageName(host)))
             rows.add(linkRow(R.string.set_group_reading, openStyle,
-                listOf(Settings.highlightColor(host), Settings.resolvedAyahColor(host))))
-            rows.add(linkRow(R.string.set_tajweed_legend, { host.showTajweedLegend() },
-                listOf(host.getColor(R.color.tajweed_ghunnah), host.getColor(R.color.tajweed_obligatory))))
-            rows.add(linkRow(R.string.set_downloads, openDownloads, emptyList()))
-            rows.add(linkRow(R.string.video_title, { host.startActivity(Intent(host, VideoActivity::class.java)) }, emptyList()))
+                dots = listOf(Settings.highlightColor(host), Settings.resolvedAyahColor(host))))
+            rows.add(linkRow(R.string.set_downloads, openDownloads))
+            rows.add(linkRow(R.string.video_title, { host.startActivity(Intent(host, VideoActivity::class.java)) }))
         }
 
         group(R.string.quran_id) { rows ->
@@ -87,33 +64,29 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
         }
 
         group(R.string.set_group_help) { rows ->
-            rows.add(linkRow(R.string.set_about, { host.startActivity(Intent(host, AboutActivity::class.java)) }, emptyList()))
-            rows.add(linkRow(R.string.set_report, { host.startActivity(Intent(host, FeedbackActivity::class.java)) }, emptyList()))
-            rows.add(linkRow(R.string.set_privacy, { host.openLink(PRIVACY_URL) }, emptyList()))
+            rows.add(linkRow(R.string.set_about, { host.startActivity(Intent(host, AboutActivity::class.java)) }))
+            rows.add(linkRow(R.string.set_report, { host.startActivity(Intent(host, FeedbackActivity::class.java)) }))
+            rows.add(linkRow(R.string.set_privacy, { host.openLink(PRIVACY_URL) }))
         }
     }
 
-    /** The reading style screen: the preview, then colour and weight for each styled thing. */
+    /** The reading style screen: the preview, what shows on the page, then each colour and weight for who asks. */
     fun readingStyle(night: Boolean = host.isNight) {
         into.removeAllViews()
         look = inTheme(night)
-
-        group(R.string.set_look) { rows ->
-            rows.add(lookSwitch())
-        }
-
-        // Day and night keep their own colours; everything below edits the one picked here
-        group(0) { rows ->
-            rows.add(themeSwitch(night))
-        }
 
         group(R.string.set_preview) { rows ->
             rows.add(previewLine())
         }
 
         group(0) { rows ->
+            rows.add(blow.switchRow(into, host.getString(R.string.set_word_tip), Settings.translit(host)) {
+                Settings.setTranslit(host, it)
+                sayTip()
+            })
             rows.add(blow.switchRow(into, host.getString(R.string.set_page_frame), Settings.pageFrame(look)) {
                 Settings.setPageFrame(look, it)
+                preview?.invalidate()
             })
             if (Settings.pageTuning(host)) rows.add(blow.switchRow(into, host.getString(R.string.set_guides), Settings.headGuides(host)) {
                 Settings.setHeadGuides(host, it)
@@ -121,13 +94,23 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
             if (Settings.pageTuning(host)) rows.add(blow.switchRow(into, host.getString(R.string.tune_panel), Settings.tunePanel(host)) {
                 Settings.setTunePanel(host, it)
             })
+        }
+
+        group(0) { rows ->
+            rows.add(linkRow(R.string.set_tajweed_legend, { host.showTajweedLegend() },
+                dots = listOf(host.getColor(R.color.tajweed_ghunnah), host.getColor(R.color.tajweed_obligatory))))
             rows.add(blow.switchRow(into, host.getString(R.string.set_advanced), Settings.styleAdvanced(host)) {
                 Settings.setStyleAdvanced(host, it)
-                readingStyle(night)
+                readingStyle()
             })
         }
         // Each colour and weight by hand is for a reader who asks for them
         if (!Settings.styleAdvanced(host)) return
+
+        // Day and night keep their own colours; everything below edits the one picked here
+        group(0) { rows ->
+            rows.add(themeSwitch(night))
+        }
 
         // Page and ink first: they decide contrast for everything else
         group(R.string.set_group_page) { rows ->
@@ -219,20 +202,6 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
         blow.card(into, title, rows)
     }
 
-    /* A label and what it is set to. Tapping acts, then the row and preview re-read. */
-    private fun valueRow(label: Int, value: () -> Int, act: () -> Unit): View {
-        val row = blow.inflate(R.layout.row_setting, into, false)
-        row.findViewById<TextView>(R.id.set_label).setText(label)
-        val shown = row.findViewById<TextView>(R.id.set_value)
-        shown.setText(value())
-        row.setOnClickListener {
-            act()
-            shown.setText(value())
-            preview?.invalidate()
-        }
-        return row
-    }
-
     // Signed out, it signs in; signed in, it names the account and offers to sign out
     private fun quranIdRow(rebuild: () -> Unit): View {
         if (!Session.signedIn(host)) return actionRow(R.string.quran_id_sign_in) { SignIn.start(host) }
@@ -249,9 +218,13 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
     }
 
     // Colour dots are read fresh on every build
-    private fun linkRow(label: Int, open: () -> Unit, dots: List<Int>): View {
+    private fun linkRow(label: Int, open: () -> Unit, value: String = "", dots: List<Int> = emptyList()): View {
         val row = blow.inflate(R.layout.row_setting_link, into, false)
         row.findViewById<TextView>(R.id.set_label).setText(label)
+        if (value.isNotEmpty()) row.findViewById<TextView>(R.id.set_value).apply {
+            text = value
+            visibility = View.VISIBLE
+        }
         // No dots for a screen without colours
         listOf(R.id.set_dot, R.id.set_dot_2).forEachIndexed { i, id ->
             val dot = row.findViewById<ImageView>(id)
@@ -291,23 +264,13 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
         return row
     }
 
-    // The app's whole look, its colours and shapes; picking the other remakes the screen in it
-    private fun lookSwitch(): View {
-        val row = blow.inflate(R.layout.row_setting_segment, into, false)
-        val classic = row.findViewById<TextView>(R.id.seg_first).apply { setText(R.string.look_classic) }
-        val emerald = row.findViewById<TextView>(R.id.seg_second).apply { setText(R.string.look_emerald) }
-        val face = classic.typeface
-        val now = Settings.look(host)
-        classic.markSegment(now == Settings.LOOK_CLASSIC, face)
-        emerald.markSegment(now == Settings.LOOK_EMERALD, face)
-        fun choose(which: Int) {
-            if (which == now) return
+    // The whole app's look; the screen is made again so all of it takes the new one
+    private fun lookSwitch(): View = blow.iconChoices(into, LOOKS.map { it.second }, LOOKS.indexOfFirst { it.first == Settings.look(host) }) {
+        val which = LOOKS[it].first
+        if (which != Settings.look(host)) {
             Settings.setLook(host, which)
             host.recreate()
         }
-        classic.setOnClickListener { choose(Settings.LOOK_CLASSIC) }
-        emerald.setOnClickListener { choose(Settings.LOOK_EMERALD) }
-        return row
     }
 
     // Picking the other theme rebuilds the screen in it
@@ -381,16 +344,36 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
         val line = MushafPageView(look).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                host.resources.getDimensionPixelSize(R.dimen.preview_line)
+                host.resources.getDimensionPixelSize(R.dimen.preview_read)
             )
             previewMode = true
+            previewAsRead = true
+            tipClosable = false
             show(MushafPageView.PREVIEW_PAGE)
         }
         preview = line
+        sayTip()
         return line
     }
 
+    // The preview's word label, its words read first when they are not yet
+    private fun sayTip() {
+        preview?.invalidate()
+        if (Settings.translit(host)) offMain({ loadWordTips(host) }) { preview?.invalidate() }
+    }
+
     private companion object {
+
+        val THEMES = listOf(
+            Settings.LIGHT to IconChoice(R.drawable.ic_sun, R.string.theme_light),
+            Settings.DARK to IconChoice(R.drawable.ic_moon, R.string.theme_dark),
+            Settings.BY_SYSTEM to IconChoice(R.drawable.ic_theme_system, R.string.theme_system)
+        )
+
+        val LOOKS = listOf(
+            Settings.LOOK_BLUE to IconChoice(R.drawable.ic_look, R.string.look_blue, colour = R.color.look_blue),
+            Settings.LOOK_GREEN to IconChoice(R.drawable.ic_look, R.string.look_green, colour = R.color.look_green)
+        )
 
         /* In the order of Settings.WEIGHT_*, lightest first. */
         val WEIGHT_NAMES = listOf(

@@ -53,8 +53,7 @@
     <string name="theme_system">مطابق سیستم</string>
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
-    <string name="marks_col_saved">نشانه‌ها</string>
-    <string name="no_marks">صفحهٔ ذخیره‌شده‌ای نیست</string>
+    <string name="no_marks">نشانه‌ای نیست</string>
     <string name="ago_now">همین الان</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s دقیقه پیش</item>
@@ -68,7 +67,7 @@
         <item quantity="one">دیروز</item>
         <item quantity="other">%1$s روز پیش</item>
     </plurals>
-    <string name="remove_mark">حذف از ذخیره‌ها</string>
+    <string name="remove_mark">حذف نشانه</string>
     <string name="mark_short">ذخیره</string>
     <string name="set_language">زبان</string>
     <string name="set_ayah_color">رنگ شمارهٔ آیه و صفحه</string>
@@ -98,7 +97,6 @@
     <string name="color_in_use">در این پوسته به کار رفته</string>
     <string name="color_hex">کد رنگ</string>
     <string name="set_downloads">بارگیری‌ها</string>
-    <string name="set_page_motion">حرکت صفحه</string>
     <string name="motion_turn">ورق زدن</string>
     <string name="motion_slide">لغزیدن</string>
     <string name="dl_group_space">فضا</string>
@@ -182,7 +180,7 @@
     <string name="set_website">وب‌سایت</string>
     <string name="set_privacy">سیاست حریم خصوصی</string>
     <string name="set_credits">منابع و مجوزها</string>
-    <string name="credits_text">متن قرآن برای جستجو، رونوشت و هم‌رسانی: Tanzil Project، tanzil.net، تحت Creative Commons Attribution 3.0، بدون تغییر.\n\nقلم‌های صفحات مصحف و نام سوره‌ها: مجتمع ملک فهد برای چاپ قرآن کریم.\n\nترجمه‌های معانی: دانشنامهٔ قرآن کریم، QuranEnc.com، هر یک با نام و نسخهٔ خود؛ Tanzil Project برای زبان‌هایی که پوشش نمی‌دهد؛ و Saheeh International به انگلیسی.\n\nالتفسیر المیسر: مجتمع ملک فهد برای چاپ قرآن کریم.\n\nصدای تلاوت‌ها: حقوق از آنِ قاریان و ناشران ضبط آنان است.\n\nتلاوت واژه‌به‌واژه: Tafsir Center for Quranic Studies، از طریق Quran.com.\n\nآوانگاری: Quran.com.\n\nقلم Cairo: SIL Open Font License 1.1، با صفر بزرگ‌شده.\n\nکتابخانه‌های AndroidX و Media3 از Google و ColorPicker از Jared Rummler: Apache License 2.0.</string>
+    <string name="credits_text">متن قرآن برای جستجو: Tanzil Project، tanzil.net، تحت Creative Commons Attribution 3.0، بدون تغییر.\n\nقلم‌های صفحات مصحف و نام سوره‌ها: مجتمع ملک فهد برای چاپ قرآن کریم.\n\nترجمه‌های معانی: دانشنامهٔ قرآن کریم، QuranEnc.com، هر یک با نام و نسخهٔ خود؛ Tanzil Project برای زبان‌هایی که پوشش نمی‌دهد؛ و Saheeh International به انگلیسی.\n\nالتفسیر المیسر: مجتمع ملک فهد برای چاپ قرآن کریم.\n\nصدای تلاوت‌ها: حقوق از آنِ قاریان و ناشران ضبط آنان است.\n\nتلاوت واژه‌به‌واژه: Tafsir Center for Quranic Studies، از طریق Quran.com.\n\nآوانگاری: Quran.com.\n\nقلم Cairo: SIL Open Font License 1.1، با صفر بزرگ‌شده.\n\nکتابخانه‌های AndroidX و Media3 از Google و ColorPicker از Jared Rummler: Apache License 2.0.</string>
 
     <string name="tab_achievements">دستاوردها</string>
     <string name="stats_read_time">زمان خواندن</string>
@@ -224,8 +222,6 @@
     <string name="stats_page_times">زمان روی هر صفحهٔ خوانده‌شدهٔ امروز</string>
     <string name="chart_today">امروز</string>
     <string name="stats_read_month">زمان خواندن این ماه</string>
-    <string name="cal_hijri">هجری قمری</string>
-    <string name="cal_greg">میلادی</string>
     <string name="stats_page_times_open">زمان روی هر صفحه</string>
     <string name="time_and">%1$s %2$s</string>
     <string name="stats_per_hour_note">پس از خواندن چند صفحه نمایان می‌شود</string>
@@ -315,7 +311,6 @@
     <string name="ring_week">این هفته</string>
     <string name="ring_month">این ماه</string>
     <string name="ring_of">از %1$s</string>
-    <string name="set_calendar">تقویم</string>
     <string name="about_privacy">حریم خصوصی</string>
     <string name="stats_pages_month">صفحات این ماه</string>
     <string name="stats_last_days">صفحات، %1$s روز گذشته</string>
@@ -377,16 +372,14 @@
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
     <string name="size_gb">%1$s GB</string>
-    <string name="marks_clear">حذف همهٔ صفحات ذخیره‌شده</string>
-    <string name="marks_clear_ask">%1$s صفحهٔ ذخیره‌شده حذف شود؟</string>
+    <string name="marks_clear">حذف همهٔ نشانه‌ها</string>
+    <string name="marks_clear_ask">%1$s نشانه حذف شود؟</string>
     <string name="remove_short">حذف</string>
     <string name="hifz_known_surahs">سوره‌های حفظ‌شده</string>
     <string name="volume_off">صدا کاملاً بسته است؛ برای شنیدن صدا را بلند کنید</string>
     <string name="choose_language">زبان · اللغة</string>
     <string name="language_continue">ادامه · متابعة</string>
-    <string name="set_look">ظاهر</string>
-    <string name="look_classic">کلاسیک</string>
-    <string name="look_emerald">زمردی</string>
+    <string name="look_blue">آبی</string>
     <string name="set_advanced">گزینه‌های پیشرفته</string>
     <string name="set_page_frame">قاب صفحه</string>
     <string name="video_title">ساخت ویدیوی تلاوت</string>
@@ -435,7 +428,6 @@
     <string name="shape_tall_ask">بلندی به پیکسل</string>
     <string name="pt_by_quick">تندترین نخست</string>
     <string name="day_other_whole">سوره‌های دیگر پایان‌یافته</string>
-    <string name="places_tab_today">صفحات امروز</string>
     <string name="tajweed_legend">رنگ‌های تجوید</string>
     <string name="tajweed_necessary">مد لازم (۶ حرکت)</string>
     <string name="tajweed_obligatory">مد متصل (۴ یا ۵ حرکت)</string>
@@ -462,8 +454,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">زبان و مترجم</string>
     <string name="set_word_tip">تلفظ و معنا بالای واژه</string>
-    <string name="word_tip_on">نمایان</string>
-    <string name="word_tip_off">پنهان</string>
     <string name="translation_search_hint">جستجوی زبان یا مترجم</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -471,8 +461,8 @@
     <string name="quran_id_account">حساب</string>
     <string name="quran_id_connected">وارد شده</string>
     <string name="quran_id_sign_out">خروج</string>
-    <string name="quran_id_sign_out_ask">از Quran ID خارج شوید؟ صفحه‌های ذخیره‌شده روی این گوشی می‌مانند.</string>
-    <string name="quran_id_signed_in">با Quran ID وارد شدید. صفحه‌های ذخیره‌شده و آخرین صفحه همگام می‌شوند.</string>
+    <string name="quran_id_sign_out_ask">از Quran ID خارج شوید؟ نشانه‌ها روی این گوشی می‌مانند.</string>
+    <string name="quran_id_signed_in">با Quran ID وارد شدید. نشانه‌ها و آخرین صفحه همگام می‌شوند.</string>
     <string name="quran_id_failed">ورود کامل نشد.</string>
-    <string name="marks_clear_ask_synced">%1$s صفحهٔ ذخیره‌شده از اینجا و از حساب Quran ID حذف شود؟</string>
+    <string name="marks_clear_ask_synced">%1$s نشانه از اینجا و از حساب Quran ID حذف شود؟</string>
 </resources>

@@ -1,10 +1,12 @@
 package com.readqurantoday.quran.settings
 
 import android.app.Activity
+import android.app.Dialog
+import android.widget.LinearLayout
+import android.widget.TextView
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.loadWordTips
-import com.readqurantoday.quran.ui.Choice
-import com.readqurantoday.quran.ui.sheet
+import com.readqurantoday.quran.ui.raise
 
 /** A language to read in: its tag, its own name for itself, and its name in English. */
 data class Language(val tag: String, val native: String, val english: String)
@@ -33,14 +35,20 @@ fun languageName(activity: Activity): String {
     return LANGUAGES.firstOrNull { it.tag == tag }?.native.orEmpty()
 }
 
-/** A sheet of the languages. The one picked becomes the reader's, and [done] hears of it where the screen is not remade. */
+/** A sheet of the languages, as tiles. The one picked becomes the reader's, and [done] hears of it where the screen is not remade. */
 fun Activity.pickLanguage(done: () -> Unit = {}) {
-    val now = Settings.readerLanguage(this)
-    val choices = LANGUAGES.map { Choice(it.native, if (it.english == it.native) "" else it.english, it.tag == now) }
-    sheet(getString(R.string.choose_language), choices) { i ->
-        readIn(LANGUAGES[i].tag)
+    val dialog = Dialog(this, R.style.SheetDialog)
+    val view = layoutInflater.inflate(R.layout.part_sheet, null)
+    view.findViewById<TextView>(R.id.sheet_title).setText(R.string.choose_language)
+    val rows = view.findViewById<LinearLayout>(R.id.sheet_rows)
+    val margin = resources.getDimensionPixelSize(R.dimen.sheet_margin)
+    rows.setPadding(margin, 0, margin, 0)
+    languageTiles(rows, Settings.language(this), resources.getDimensionPixelSize(R.dimen.language_tile_row)) { tag ->
+        dialog.dismiss()
+        readIn(tag)
         done()
     }
+    raise(dialog, view)
 }
 
 /** Takes [tag] as the language to read in, and loads the word readings in its script when they are shown. */

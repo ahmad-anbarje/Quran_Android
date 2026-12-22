@@ -53,8 +53,7 @@
     <string name="theme_system">सिस्टम</string>
     <string name="theme_light">हल्की</string>
     <string name="theme_dark">गहरी</string>
-    <string name="marks_col_saved">बुकमार्क</string>
-    <string name="no_marks">कोई सहेजा गया पृष्ठ नहीं</string>
+    <string name="no_marks">कोई बुकमार्क नहीं</string>
     <string name="ago_now">अभी</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s मिनट पहले</item>
@@ -68,7 +67,7 @@
         <item quantity="one">कल</item>
         <item quantity="other">%1$s दिन पहले</item>
     </plurals>
-    <string name="remove_mark">सहेजे गए से हटाएँ</string>
+    <string name="remove_mark">बुकमार्क हटाएँ</string>
     <string name="mark_short">सहेजें</string>
     <string name="set_language">भाषा</string>
     <string name="set_ayah_color">आयत और पृष्ठ संख्या का रंग</string>
@@ -98,7 +97,6 @@
     <string name="color_in_use">इस थीम में उपयोग में</string>
     <string name="color_hex">रंग कोड</string>
     <string name="set_downloads">डाउनलोड</string>
-    <string name="set_page_motion">पृष्ठ की गति</string>
     <string name="motion_turn">पलटना</string>
     <string name="motion_slide">सरकाना</string>
     <string name="dl_group_space">स्थान</string>
@@ -182,7 +180,7 @@
     <string name="set_website">वेबसाइट</string>
     <string name="set_privacy">गोपनीयता नीति</string>
     <string name="set_credits">स्रोत और लाइसेंस</string>
-    <string name="credits_text">खोज, कॉपी और साझा करने के लिए क़ुरआन का पाठ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 के अंतर्गत, बिना बदलाव के।\n\nमुसहफ़ के पृष्ठों और सूरहों के नामों के फ़ॉन्ट: किंग फ़हद क़ुरआन मुद्रण परिसर।\n\nअर्थों के अनुवाद: पवित्र क़ुरआन का विश्वकोश, QuranEnc.com, हर एक अपने नाम और संस्करण के साथ; जिन भाषाओं में यह नहीं है उनके लिए Tanzil Project; और अंग्रेज़ी में Saheeh International।\n\nतफ़सीर अल-मुयस्सर: किंग फ़हद क़ुरआन मुद्रण परिसर।\n\nतिलावत की ऑडियो: अधिकार क़ारियों और उनके रिकॉर्डिंग प्रकाशकों के हैं।\n\nशब्द-दर-शब्द तिलावत: Tafsir Center for Quranic Studies, Quran.com के माध्यम से।\n\nलिप्यंतरण: Quran.com।\n\nCairo फ़ॉन्ट: SIL Open Font License 1.1, बड़े शून्य के साथ।\n\nGoogle की AndroidX और Media3 लाइब्रेरी, और Jared Rummler का ColorPicker: Apache License 2.0।</string>
+    <string name="credits_text">खोज के लिए क़ुरआन का पाठ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 के अंतर्गत, बिना बदलाव के।\n\nमुसहफ़ के पृष्ठों और सूरहों के नामों के फ़ॉन्ट: किंग फ़हद क़ुरआन मुद्रण परिसर।\n\nअर्थों के अनुवाद: पवित्र क़ुरआन का विश्वकोश, QuranEnc.com, हर एक अपने नाम और संस्करण के साथ; जिन भाषाओं में यह नहीं है उनके लिए Tanzil Project; और अंग्रेज़ी में Saheeh International।\n\nतफ़सीर अल-मुयस्सर: किंग फ़हद क़ुरआन मुद्रण परिसर।\n\nतिलावत की ऑडियो: अधिकार क़ारियों और उनके रिकॉर्डिंग प्रकाशकों के हैं।\n\nशब्द-दर-शब्द तिलावत: Tafsir Center for Quranic Studies, Quran.com के माध्यम से।\n\nलिप्यंतरण: Quran.com।\n\nCairo फ़ॉन्ट: SIL Open Font License 1.1, बड़े शून्य के साथ।\n\nGoogle की AndroidX और Media3 लाइब्रेरी, और Jared Rummler का ColorPicker: Apache License 2.0।</string>
 
     <string name="tab_achievements">उपलब्धियाँ</string>
     <string name="stats_read_time">पढ़ने का समय</string>
@@ -224,8 +222,6 @@
     <string name="stats_page_times">आज पढ़े गए हर पृष्ठ पर समय</string>
     <string name="chart_today">आज</string>
     <string name="stats_read_month">इस महीने पढ़ने का समय</string>
-    <string name="cal_hijri">हिजरी</string>
-    <string name="cal_greg">ग्रेगोरियन</string>
     <string name="stats_page_times_open">हर पृष्ठ पर समय</string>
     <string name="time_and">%1$s %2$s</string>
     <string name="stats_per_hour_note">कुछ पृष्ठ पढ़ने के बाद दिखेगा</string>
@@ -315,7 +311,6 @@
     <string name="ring_week">यह सप्ताह</string>
     <string name="ring_month">यह महीना</string>
     <string name="ring_of">%1$s में से</string>
-    <string name="set_calendar">कैलेंडर</string>
     <string name="about_privacy">गोपनीयता</string>
     <string name="stats_pages_month">इस महीने के पृष्ठ</string>
     <string name="stats_last_days">पृष्ठ, पिछले %1$s दिन</string>
@@ -377,16 +372,14 @@
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
     <string name="size_gb">%1$s GB</string>
-    <string name="marks_clear">सभी सहेजे गए पृष्ठ हटाएँ</string>
-    <string name="marks_clear_ask">%1$s सहेजे गए पृष्ठ हटाएँ?</string>
+    <string name="marks_clear">सभी बुकमार्क हटाएँ</string>
+    <string name="marks_clear_ask">%1$s बुकमार्क हटाएँ?</string>
     <string name="remove_short">हटाएँ</string>
     <string name="hifz_known_surahs">याद की गई सूरहें</string>
     <string name="volume_off">आवाज़ पूरी तरह बंद है; सुनने के लिए आवाज़ बढ़ाएँ</string>
     <string name="choose_language">भाषा · اللغة</string>
     <string name="language_continue">जारी रखें · متابعة</string>
-    <string name="set_look">रूप</string>
-    <string name="look_classic">क्लासिक</string>
-    <string name="look_emerald">पन्ना</string>
+    <string name="look_blue">नीला</string>
     <string name="set_advanced">उन्नत विकल्प</string>
     <string name="set_page_frame">पृष्ठ की किनारी</string>
     <string name="video_title">तिलावत का वीडियो बनाएँ</string>
@@ -435,7 +428,6 @@
     <string name="shape_tall_ask">ऊँचाई पिक्सेल में</string>
     <string name="pt_by_quick">सबसे तेज़ पहले</string>
     <string name="day_other_whole">पूरी की गई अन्य सूरहें</string>
-    <string name="places_tab_today">आज के पृष्ठ</string>
     <string name="tajweed_legend">तजवीद के रंग</string>
     <string name="tajweed_necessary">मद्द-ए-लाज़िम (6 हरकतें)</string>
     <string name="tajweed_obligatory">मद्द-ए-मुत्तसिल (4 या 5 हरकतें)</string>
@@ -462,8 +454,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">भाषा और अनुवादक</string>
     <string name="set_word_tip">शब्द के ऊपर उच्चारण और अर्थ</string>
-    <string name="word_tip_on">दिखाया गया</string>
-    <string name="word_tip_off">छिपा हुआ</string>
     <string name="translation_search_hint">भाषा या अनुवादक खोजें</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -471,8 +461,8 @@
     <string name="quran_id_account">खाता</string>
     <string name="quran_id_connected">साइन इन है</string>
     <string name="quran_id_sign_out">साइन आउट</string>
-    <string name="quran_id_sign_out_ask">Quran ID से साइन आउट करें? सहेजे गए पृष्ठ इसी फ़ोन पर रहेंगे।</string>
-    <string name="quran_id_signed_in">Quran ID से साइन इन हुआ। सहेजे गए पृष्ठ और अंतिम पृष्ठ अब सिंक होते हैं।</string>
+    <string name="quran_id_sign_out_ask">Quran ID से साइन आउट करें? बुकमार्क इसी फ़ोन पर रहेंगे।</string>
+    <string name="quran_id_signed_in">Quran ID से साइन इन हुआ। बुकमार्क और अंतिम पृष्ठ अब सिंक होते हैं।</string>
     <string name="quran_id_failed">साइन इन पूरा नहीं हुआ।</string>
-    <string name="marks_clear_ask_synced">%1$s सहेजे गए पृष्ठ यहाँ से और Quran ID खाते से हटाएँ?</string>
+    <string name="marks_clear_ask_synced">%1$s बुकमार्क यहाँ से और Quran ID खाते से हटाएँ?</string>
 </resources>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ayah result: the plain searchable text leads, the reference follows; play recites from this ayah -->
+<!-- Ayah result: the pointed text leads, the reference follows; play recites from this ayah -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -32,9 +32,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text"
-                android:textSize="@dimen/text_body"
+                android:textSize="@dimen/ayah_found"
+                android:fontFamily="@font/uthmanic_hafs"
                 android:textDirection="rtl"
-                android:lineSpacingExtra="3dp"
                 android:maxLines="2"
                 android:ellipsize="end" />
 

@@ -2,10 +2,8 @@ package com.readqurantoday.quran.stats
 
 import android.app.Activity
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.readqurantoday.quran.R

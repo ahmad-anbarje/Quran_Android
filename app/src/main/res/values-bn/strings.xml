@@ -53,8 +53,7 @@
     <string name="theme_system">সিস্টেম</string>
     <string name="theme_light">হালকা</string>
     <string name="theme_dark">গাঢ়</string>
-    <string name="marks_col_saved">বুকমার্ক</string>
-    <string name="no_marks">কোনো সংরক্ষিত পৃষ্ঠা নেই</string>
+    <string name="no_marks">কোনো বুকমার্ক নেই</string>
     <string name="ago_now">এইমাত্র</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s মিনিট আগে</item>
@@ -68,7 +67,7 @@
         <item quantity="one">গতকাল</item>
         <item quantity="other">%1$s দিন আগে</item>
     </plurals>
-    <string name="remove_mark">সংরক্ষিত থেকে সরান</string>
+    <string name="remove_mark">বুকমার্ক সরান</string>
     <string name="mark_short">সংরক্ষণ</string>
     <string name="set_language">ভাষা</string>
     <string name="set_ayah_color">আয়াত ও পৃষ্ঠা নম্বরের রং</string>
@@ -98,7 +97,6 @@
     <string name="color_in_use">এই থিমে ব্যবহৃত</string>
     <string name="color_hex">রঙের কোড</string>
     <string name="set_downloads">ডাউনলোড</string>
-    <string name="set_page_motion">পৃষ্ঠার গতি</string>
     <string name="motion_turn">উল্টানো</string>
     <string name="motion_slide">সরানো</string>
     <string name="dl_group_space">জায়গা</string>
@@ -182,7 +180,7 @@
     <string name="set_website">ওয়েবসাইট</string>
     <string name="set_privacy">গোপনীয়তা নীতি</string>
     <string name="set_credits">উৎস ও লাইসেন্স</string>
-    <string name="credits_text">খোঁজা, কপি ও শেয়ারের জন্য কুরআনের পাঠ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0-এর অধীনে, অপরিবর্তিত।\n\nমুসহাফের পৃষ্ঠা ও সূরার নামের ফন্ট: বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স।\n\nঅর্থের অনুবাদ: পবিত্র কুরআনের বিশ্বকোষ, QuranEnc.com, প্রতিটির নাম ও সংস্করণসহ; যে ভাষাগুলো এতে নেই সেগুলোর জন্য Tanzil Project; এবং ইংরেজিতে Saheeh International।\n\nতাফসীর আল-মুয়াসসার: বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স।\n\nতিলাওয়াতের অডিও: স্বত্ব কারী ও তাঁদের রেকর্ডিং প্রকাশকদের।\n\nশব্দে শব্দে তিলাওয়াত: Tafsir Center for Quranic Studies, Quran.com-এর মাধ্যমে।\n\nপ্রতিবর্ণীকরণ: Quran.com।\n\nCairo ফন্ট: SIL Open Font License 1.1, বড় করা শূন্যসহ।\n\nGoogle-এর AndroidX ও Media3 লাইব্রেরি, এবং Jared Rummler-এর ColorPicker: Apache License 2.0।</string>
+    <string name="credits_text">খোঁজার জন্য কুরআনের পাঠ: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0-এর অধীনে, অপরিবর্তিত।\n\nমুসহাফের পৃষ্ঠা ও সূরার নামের ফন্ট: বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স।\n\nঅর্থের অনুবাদ: পবিত্র কুরআনের বিশ্বকোষ, QuranEnc.com, প্রতিটির নাম ও সংস্করণসহ; যে ভাষাগুলো এতে নেই সেগুলোর জন্য Tanzil Project; এবং ইংরেজিতে Saheeh International।\n\nতাফসীর আল-মুয়াসসার: বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্স।\n\nতিলাওয়াতের অডিও: স্বত্ব কারী ও তাঁদের রেকর্ডিং প্রকাশকদের।\n\nশব্দে শব্দে তিলাওয়াত: Tafsir Center for Quranic Studies, Quran.com-এর মাধ্যমে।\n\nপ্রতিবর্ণীকরণ: Quran.com।\n\nCairo ফন্ট: SIL Open Font License 1.1, বড় করা শূন্যসহ।\n\nGoogle-এর AndroidX ও Media3 লাইব্রেরি, এবং Jared Rummler-এর ColorPicker: Apache License 2.0।</string>
 
     <string name="tab_achievements">অর্জন</string>
     <string name="stats_read_time">পড়ার সময়</string>
@@ -224,8 +222,6 @@
     <string name="stats_page_times">আজ পড়া প্রতিটি পৃষ্ঠায় সময়</string>
     <string name="chart_today">আজ</string>
     <string name="stats_read_month">এই মাসে পড়ার সময়</string>
-    <string name="cal_hijri">হিজরি</string>
-    <string name="cal_greg">খ্রিস্টীয়</string>
     <string name="stats_page_times_open">প্রতিটি পৃষ্ঠায় সময়</string>
     <string name="time_and">%1$s %2$s</string>
     <string name="stats_per_hour_note">কয়েক পৃষ্ঠা পড়ার পর দেখা যাবে</string>
@@ -315,7 +311,6 @@
     <string name="ring_week">এই সপ্তাহ</string>
     <string name="ring_month">এই মাস</string>
     <string name="ring_of">%1$s-এর মধ্যে</string>
-    <string name="set_calendar">ক্যালেন্ডার</string>
     <string name="about_privacy">গোপনীয়তা</string>
     <string name="stats_pages_month">এই মাসের পৃষ্ঠা</string>
     <string name="stats_last_days">পৃষ্ঠা, গত %1$s দিন</string>
@@ -377,16 +372,14 @@
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
     <string name="size_gb">%1$s GB</string>
-    <string name="marks_clear">সব সংরক্ষিত পৃষ্ঠা সরান</string>
-    <string name="marks_clear_ask">%1$sটি সংরক্ষিত পৃষ্ঠা সরাবেন?</string>
+    <string name="marks_clear">সব বুকমার্ক সরান</string>
+    <string name="marks_clear_ask">%1$sটি বুকমার্ক সরাবেন?</string>
     <string name="remove_short">সরান</string>
     <string name="hifz_known_surahs">মুখস্থ সূরা</string>
     <string name="volume_off">ভলিউম একেবারে কম; শুনতে ভলিউম বাড়ান</string>
     <string name="choose_language">ভাষা · اللغة</string>
     <string name="language_continue">চালিয়ে যান · متابعة</string>
-    <string name="set_look">চেহারা</string>
-    <string name="look_classic">ক্লাসিক</string>
-    <string name="look_emerald">পান্না</string>
+    <string name="look_blue">নীল</string>
     <string name="set_advanced">উন্নত বিকল্প</string>
     <string name="set_page_frame">পৃষ্ঠার সীমানা</string>
     <string name="video_title">তিলাওয়াতের ভিডিও তৈরি করুন</string>
@@ -435,7 +428,6 @@
     <string name="shape_tall_ask">পিক্সেলে উচ্চতা</string>
     <string name="pt_by_quick">সবচেয়ে দ্রুত আগে</string>
     <string name="day_other_whole">সম্পন্ন অন্যান্য সূরা</string>
-    <string name="places_tab_today">আজকের পৃষ্ঠা</string>
     <string name="tajweed_legend">তাজবীদের রং</string>
     <string name="tajweed_necessary">মাদ্দে লাযিম (৬ হরকত)</string>
     <string name="tajweed_obligatory">মাদ্দে মুত্তাসিল (৪ বা ৫ হরকত)</string>
@@ -462,8 +454,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">ভাষা ও অনুবাদক</string>
     <string name="set_word_tip">শব্দের উপরে উচ্চারণ ও অর্থ</string>
-    <string name="word_tip_on">দেখানো</string>
-    <string name="word_tip_off">লুকানো</string>
     <string name="translation_search_hint">ভাষা বা অনুবাদক খুঁজুন</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -471,8 +461,8 @@
     <string name="quran_id_account">অ্যাকাউন্ট</string>
     <string name="quran_id_connected">সাইন ইন করা হয়েছে</string>
     <string name="quran_id_sign_out">সাইন আউট</string>
-    <string name="quran_id_sign_out_ask">Quran ID থেকে সাইন আউট করবেন? সংরক্ষিত পৃষ্ঠা এই ফোনে থাকবে।</string>
-    <string name="quran_id_signed_in">Quran ID দিয়ে সাইন ইন হয়েছে। সংরক্ষিত পৃষ্ঠা ও শেষ পৃষ্ঠা এখন সিঙ্ক হয়।</string>
+    <string name="quran_id_sign_out_ask">Quran ID থেকে সাইন আউট করবেন? বুকমার্ক এই ফোনে থাকবে।</string>
+    <string name="quran_id_signed_in">Quran ID দিয়ে সাইন ইন হয়েছে। বুকমার্ক ও শেষ পৃষ্ঠা এখন সিঙ্ক হয়।</string>
     <string name="quran_id_failed">সাইন ইন সম্পন্ন হয়নি।</string>
-    <string name="marks_clear_ask_synced">%1$sটি সংরক্ষিত পৃষ্ঠা এখান থেকে ও Quran ID অ্যাকাউন্ট থেকে সরাবেন?</string>
+    <string name="marks_clear_ask_synced">%1$sটি বুকমার্ক এখান থেকে ও Quran ID অ্যাকাউন্ট থেকে সরাবেন?</string>
 </resources>

@@ -54,6 +54,8 @@ class MushafPageView @JvmOverloads constructor(
         typeface = uiFont(context)
     }
 
+    private val figures = MushafFigures(context)
+
     private val markPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         isSubpixelText = true
         hinting = Paint.HINTING_OFF
@@ -733,6 +735,9 @@ class MushafPageView @JvmOverloads constructor(
     /** When true, onDraw renders only the first text line centered in the view. */
     var previewMode = false
 
+    /** In a preview, whether the word's label and the Tajweed colours show too, as the reader has set them. */
+    var previewAsRead = false
+
     fun show(page: Int) {
         dress()
         /* A recycled view arrives still holding the last reader's zoom. */
@@ -792,11 +797,15 @@ class MushafPageView @JvmOverloads constructor(
 
     // Tajweed when it is on, except where only the plain page will do
     private fun bookFor(page: Int): Book =
-        if (plainOnly || previewMode || !Settings.tajweed(context)) Mushaf.plain else Mushaf.tajweed
+        if (plainOnly || (previewMode && !previewAsRead) || !Settings.tajweed(context)) Mushaf.plain else Mushaf.tajweed
 
     override fun onDraw(canvas: Canvas) {
         // The view may have been cached when the style changed, with no bind to tell it
-        if (dressedAt != Settings.styleVersion) dress()
+        if (dressedAt != Settings.styleVersion) {
+            dress()
+            // Medallions come back once the markers' own colour is reset
+            if (pageNo > 0 && book === Mushaf.plain) medalFont = Mushaf.medalFont(context, pageNo)
+        }
         // Tajweed switched, or a page's coloured font just arrived
         if (pageNo > 0 && bookFor(pageNo) !== book) openBook()
         val glyphs = table ?: return
@@ -807,7 +816,8 @@ class MushafPageView @JvmOverloads constructor(
 
         if (previewMode) {
             /* Type size = width / ems-per-full-line. Every line starts here and shrinks from it. */
-            drawPreviewLine(canvas, glyphs, padX, wide, (wide / book.emWidth).toFloat())
+            val inset = if (previewAsRead) PREVIEW_INSET * resources.displayMetrics.density else 0f
+            drawPreviewLine(canvas, glyphs, padX + inset, wide - 2 * inset, (wide / book.emWidth).toFloat())
             return
         }
 
@@ -927,10 +937,11 @@ class MushafPageView @JvmOverloads constructor(
     private fun drawPreviewLine(canvas: Canvas, glyphs: Book.Glyphs, left: Float, measure: Float, body: Float) {
         paint.textSize = body
         val centreOffset = -(paint.ascent() + paint.descent()) / 2f
-        val y = height / 2f + centreOffset
+        // Set low where the word's label may stand over it
+        val y = height * (if (previewAsRead) PREVIEW_LOW else 0.5f) + centreOffset
 
         // The head and the folio are in the preview too, since they take the page's ink
-        previewLabels(canvas, left, measure)
+        val under = if (previewAsRead) previewFrame(canvas, left, measure) else 0f.also { previewLabels(canvas, left, measure) }
 
         atSurah = Ayat.surahAt(pageNo)
         atAyah  = Ayat.ayahAt(pageNo)
@@ -947,12 +958,52 @@ class MushafPageView @JvmOverloads constructor(
                     litSurah = atSurah
                     litAyah  = atAyah
                     litWord  = atWord
-                    drawLine(canvas, lineWords[i], glyphs, left, measure, body, y, body)
+                    drawLine(canvas, lineWords[i], glyphs, left, measure, body, y, slot = body / READING_ROW)
                     laidOut = true
+                    if (previewAsRead) tipLitWord(canvas, under)
                     return
                 }
             }
         }
+    }
+
+    // The page's labels in their cartouches, and its frame when that is on, round the preview; returns where the head ends
+    private fun previewFrame(canvas: Canvas, left: Float, measure: Float): Float {
+        thicken()
+        val d = resources.displayMetrics.density
+        val edge = d * frameEdge(context)
+        val ink = adornInk()
+        val fill = cartoucheFill(context, paperColour)
+        val band = PageTune.BAND.value(context) * d
+        val footBand = PageTune.FOOT_BAND.value(context) * d
+        val inset = PREVIEW_INSET * d
+        val tall = headBand * LABEL_TALL * UP_TALL
+        val pad = tall * LABEL_PAD
+        val mid = inset + tall / 2f
+        val foot = height - inset - footBand / 2f
+        val titleSize = nameSize(label.textSize, tall)
+        val juzHalf = figures.width(headJuz, label) / 2f + pad
+        val surahHalf = nameWidth(headSurah, titleSize) / 2f + pad
+        val juzAt = left + measure - juzHalf
+        val surahAt = left + surahHalf
+
+        if (Settings.pageFrame(context)) {
+            val inner = inset + PageFrame.SIDE_BAND * d
+            frame.frame(canvas, left = inner, top = mid + band / 2f, right = width - inner, bottom = foot - footBand / 2f,
+                head = band, foot = footBand, size = PageFrame.BAND * d, side = PageFrame.SIDE_BAND * d, edge = edge,
+                outer = OuterRule(foot = true, left = true, right = true),
+                headGaps = listOf(
+                    LabelGap(juzAt - juzHalf, juzAt + juzHalf, mid), LabelGap(surahAt - surahHalf, surahAt + surahHalf, mid)
+                ),
+                footGaps = listOf(folioGap().copy(mid = foot)), ink = ink, band = BandInk.of(context, ink, paperColour))
+        }
+        label.textAlign = Paint.Align.CENTER
+        frame.label(canvas, juzAt, mid, juzHalf, tall, edge, ink, fill)
+        figures.draw(canvas, headJuz, juzAt, mid - (label.ascent() + label.descent()) / 2f, label)
+        frame.label(canvas, surahAt, mid, surahHalf, tall, edge, ink, fill)
+        headName(canvas, headSurah, surahAt, titleSize, mid)
+        folioAt(canvas, foot)
+        return mid + tall / 2f
     }
 
     // A page's figures, drawn small at the edges of the preview
@@ -960,11 +1011,11 @@ class MushafPageView @JvmOverloads constructor(
         thicken()
         val edge = label.textSize * 0.9f
         label.textAlign = Paint.Align.RIGHT
-        canvas.drawText(headJuz, left + measure, edge, label)
+        figures.draw(canvas, headJuz, left + measure, edge, label)
         label.textAlign = Paint.Align.LEFT
-        canvas.drawText(headPage, left, edge, label)
+        figures.draw(canvas, headPage, left, edge, label)
         label.textAlign = Paint.Align.CENTER
-        canvas.drawText(folioText, left + measure / 2f, height - edge * 0.4f, label)
+        figures.draw(canvas, folioText, left + measure / 2f, height - edge * 0.4f, label)
     }
 
     /* One line fitted to the measure, right to left. Short lines are centred. */
@@ -1214,8 +1265,8 @@ class MushafPageView @JvmOverloads constructor(
         val titleSize = nameSize(label.textSize, tall)
 
         val ink = adornInk()
-        val juzHalf = if (headJuz.isEmpty()) 0f else label.measureText(headJuz) / 2f + pad
-        val sideHalf = if (headSide.isEmpty()) 0f else label.measureText(headSide) / 2f + pad
+        val juzHalf = if (headJuz.isEmpty()) 0f else figures.width(headJuz, label) / 2f + pad
+        val sideHalf = if (headSide.isEmpty()) 0f else figures.width(headSide, label) / 2f + pad
         val surahHalf = if (headSurah > 0) nameWidth(headSurah, titleSize) / 2f + pad else 0f
         val centre = left + measure / 2f
         border(canvas, headTop + depth, edge, ink, listOfNotNull(
@@ -1228,7 +1279,7 @@ class MushafPageView @JvmOverloads constructor(
         if (headJuz.isNotEmpty()) {
             val half = juzHalf
             if (adorned) frame.label(canvas, left + measure - half, mid, half, tall * SIDE_TALL, edge, ink, cartoucheFill(context, paperColour))
-            canvas.drawText(headJuz, left + measure - half, y, label)
+            figures.draw(canvas, headJuz, left + measure - half, y, label)
         }
 
         if (headSurah > 0) {
@@ -1239,7 +1290,7 @@ class MushafPageView @JvmOverloads constructor(
         if (headSide.isNotEmpty()) {
             val half = sideHalf
             if (adorned) frame.label(canvas, left + half, mid, half, tall * SIDE_TALL, edge, ink, cartoucheFill(context, paperColour))
-            canvas.drawText(headSide, left + half, y, label)
+            figures.draw(canvas, headSide, left + half, y, label)
         }
         label.textSize = full
     }
@@ -1274,7 +1325,7 @@ class MushafPageView @JvmOverloads constructor(
             label.textSize = full * fit
             titleSize = nameSize(label.textSize, tall)
             surahHalf = if (headSurah > 0) nameWidth(headSurah, titleSize) / 2f + pad else 0f
-            cornerHalf = if (corner.isEmpty()) 0f else label.measureText(corner) / 2f + pad
+            cornerHalf = if (corner.isEmpty()) 0f else figures.width(corner, label) / 2f + pad
             places = headPlaces(from, to, surahHalf, cornerHalf, camera, pad)
             val over = places.surah + surahHalf + pad - (places.juz - cornerHalf)
             if (over <= 0f || surahHalf + cornerHalf <= 0f) break
@@ -1292,7 +1343,7 @@ class MushafPageView @JvmOverloads constructor(
         label.textAlign = Paint.Align.CENTER
         if (corner.isNotEmpty()) {
             if (adorned) frame.label(canvas, places.juz, mid, cornerHalf, tall, edge, ink, cartoucheFill(context, paperColour))
-            canvas.drawText(corner, places.juz, y, label)
+            figures.draw(canvas, corner, places.juz, y, label)
         }
         if (headSurah > 0) {
             if (adorned) frame.label(canvas, places.surah, mid, surahHalf, tall, edge, ink, cartoucheFill(context, paperColour))
@@ -1327,10 +1378,10 @@ class MushafPageView @JvmOverloads constructor(
 
     // The share of the labels' size at which the longest corner label and surah name each fit their side of the camera
     private fun upFit(from: Float, to: Float, pad: Float): Float {
-        val corner = label.measureText(upCorner(
+        val corner = figures.width(upCorner(
             context.getString(R.string.head_juz, figures(JUZ_MOST, resources)),
             context.getString(R.string.head_hizb_three, figures(HIZB_MOST, resources))
-        ))
+        ), label)
         val title = longestName(label.textSize)
         val cam = camera
         val third = (to - from) / 3f
@@ -1362,7 +1413,7 @@ class MushafPageView @JvmOverloads constructor(
     // The share of the labels' size at which the widest corner label and surah name sit side by side with a gap
     private fun headFit(measure: Float, pad: Float): Float {
         val longest = context.getString(R.string.head_hizb_three, figures(HIZB_MOST, resources))
-        val label = label.measureText(longest)
+        val label = figures.width(longest, label)
         val title = longestName(this.label.textSize)
         // Either side of the centre: half the title, a corner label, three paddings and a gap
         val room = measure / 2f - pad * 3f - pad * HEAD_GAP
@@ -1372,13 +1423,10 @@ class MushafPageView @JvmOverloads constructor(
     private fun adornInk(): Int = frameInk(context, markPaint.color)
 
     // Half the folio's cartouche, padded as the head's labels
-    private fun folioHalf() = label.measureText(folioText) / 2f + folioTall() * LABEL_PAD
+    private fun folioHalf() = figures.width(folioText, label) / 2f + folioTall() * LABEL_PAD
 
     // The folio's cartouche stays inside the foot band, a small gap from its rules
     private fun folioTall() = (PageTune.FOOT_BAND.value(context) - 2 * FOOT_GAP) * resources.displayMetrics.density
-
-    // The foot band, starting a little under the text so the last row's marks clear it
-    private fun footDepth() = padBottom - FOOT_CLEAR * resources.displayMetrics.density
 
     // Where the folio sits: on the middle of the border's foot, as a printed page's number; on a scrolling page below the screen
     private fun footMid() = footTop() + PageTune.FOOT_BAND.value(context) * resources.displayMetrics.density / 2f
@@ -1490,18 +1538,20 @@ class MushafPageView @JvmOverloads constructor(
     }
 
     private fun folio(canvas: Canvas) {
-        if (pageNo <= 0) return
+        if (pageNo > 0) folioAt(canvas, footMid())
+    }
+
+    private fun folioAt(canvas: Canvas, mid: Float) {
         val full = label.textSize
         label.textSize = PageTune.FOLIO.value(context) * resources.displayMetrics.density
         thicken()
         label.textAlign = Paint.Align.CENTER
-        val mid = footMid()
         if (adorned) {
             // On the border's foot, as the printed page's number sits on its frame
             val edge = resources.displayMetrics.density * frameEdge(context)
             frame.label(canvas, width / 2f, mid, folioHalf(), folioTall(), edge, adornInk(), cartoucheFill(context, paperColour))
         }
-        canvas.drawText(folioText, width / 2f, mid - (label.ascent() + label.descent()) / 2f, label)
+        figures.draw(canvas, folioText, width / 2f, mid - (label.ascent() + label.descent()) / 2f, label)
         label.textSize = full
     }
 
@@ -1544,6 +1594,9 @@ class MushafPageView @JvmOverloads constructor(
         private const val FLASH_FADE_MS = 800L
         private const val FLASH_ALPHA = 0x55
         const val PREVIEW_PAGE = 273
+        private const val PREVIEW_LOW = 0.68f
+        // How far the preview's frame stands in from its card, clear of the rounded corners, in dp
+        private const val PREVIEW_INSET = 10f
 
         /** Lines to a mushaf page. */
         const val GRID = 15
@@ -1573,8 +1626,6 @@ class MushafPageView @JvmOverloads constructor(
         private const val BAND_TALL = 0.86f
 
         // The frame: its rules' thickness in dp, and its label cartouches' height in the head band and padding either side of their words
-        // The foot band's distance under the text, in dp
-        private const val FOOT_CLEAR = 6f
         private const val LABEL_TALL = 1.1f
         // Of a label cartouche's height, what a title may fill
         private const val LABEL_CLEAR = 0.94f

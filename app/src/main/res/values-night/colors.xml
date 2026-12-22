@@ -6,7 +6,9 @@
     <color name="ink">#DDE2E7</color>
     <!-- Night grounds step up as things rise: screen, page, card and sheet, reader bars -->
 
-    <color name="accent">#3F9BD1</color>
+    <color name="accent">@color/look_blue</color>
+    <color name="look_blue">#3F9BD1</color>
+    <color name="look_green">#2C9E88</color>
     <!-- Soft fills need more alpha on a dark ground to stay visible -->
     <color name="accent_soft">#4D3F9BD1</color>
     <!-- Cards and sheets: clearly above both the lists and the page -->
@@ -48,4 +50,7 @@
     <color name="medal_ornament">#3F9BD1</color>
     <color name="medal_disc">#1C2E3D</color>
     <color name="medal_numerals">#FFFFFF</color>
+
+    <color name="brand_ink">#FFFFFF</color>
+    <color name="brand_on_ink">#000000</color>
 </resources>

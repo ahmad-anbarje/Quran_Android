@@ -41,7 +41,6 @@ object Stats {
     private const val GOAL_PLAN = "goal_plan"
     private const val HIFZ_GOAL = "hifz_goal"
     private const val SINCE = "since"
-    private const val HIJRI = "hijri"
     private const val CELEBRATED = "celebrated"
     private const val HEARD = "heard"
 
@@ -170,12 +169,7 @@ object Stats {
     fun pace(ctx: Context): Float = if (daysKept(ctx) < PACE_FROM_DAYS) 0f else average(ctx, PACE_DAYS)
 
     /** This month from its first day to today, oldest first, today last. */
-    fun monthDays(ctx: Context): List<Day> = (monthStart(today(), hijri(ctx))..today()).map { day(ctx, it) }
-
-    /** Months counted by the Hijri calendar, or the Gregorian. */
-    fun hijri(ctx: Context) = store(ctx).getBoolean(HIJRI, true)
-
-    fun setHijri(ctx: Context, on: Boolean) = store(ctx).edit { putBoolean(HIJRI, on) }
+    fun monthDays(ctx: Context): List<Day> = (monthStart(today())..today()).map { day(ctx, it) }
 
     /** Whether today's reached goal has had its celebration on the achievements tab. */
     fun celebrated(ctx: Context) = store(ctx).getLong(CELEBRATED, -1L) == today()

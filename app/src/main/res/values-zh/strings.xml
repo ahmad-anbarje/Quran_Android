@@ -53,8 +53,7 @@
     <string name="theme_system">跟随系统</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
-    <string name="marks_col_saved">书签</string>
-    <string name="no_marks">没有已保存的页面</string>
+    <string name="no_marks">没有书签</string>
     <string name="ago_now">刚刚</string>
     <plurals name="ago_minutes">
         <item quantity="other">%1$s分钟前</item>
@@ -65,7 +64,7 @@
     <plurals name="ago_days">
         <item quantity="other">%1$s天前</item>
     </plurals>
-    <string name="remove_mark">从已保存中移除</string>
+    <string name="remove_mark">移除书签</string>
     <string name="mark_short">保存</string>
     <string name="set_language">语言</string>
     <string name="set_ayah_color">节号与页码颜色</string>
@@ -95,7 +94,6 @@
     <string name="color_in_use">本主题正在使用</string>
     <string name="color_hex">颜色代码</string>
     <string name="set_downloads">下载</string>
-    <string name="set_page_motion">翻页效果</string>
     <string name="motion_turn">翻页</string>
     <string name="motion_slide">滑动</string>
     <string name="dl_group_space">空间</string>
@@ -179,7 +177,7 @@
     <string name="set_website">网站</string>
     <string name="set_privacy">隐私政策</string>
     <string name="set_credits">来源与许可</string>
-    <string name="credits_text">用于搜索、复制和分享的古兰经文本：Tanzil Project，tanzil.net，依 Creative Commons Attribution 3.0 许可，未经修改。\n\n经页与章名字体：法赫德国王古兰经印刷厂。\n\n经义译文：《尊贵古兰经百科》，QuranEnc.com，各附译本名称与版本；其未涵盖的语言取自 Tanzil Project；英文另有 Saheeh International。\n\n《简明经注》（al-Muyassar）：法赫德国王古兰经印刷厂。\n\n诵读音频：版权归诵读者及其录音发行方所有。\n\n逐词诵读：Tafsir Center for Quranic Studies，经由 Quran.com。\n\n音译：Quran.com。\n\nCairo 字体：SIL Open Font License 1.1，零已放大。\n\nGoogle 的 AndroidX 与 Media3 库，以及 Jared Rummler 的 ColorPicker：Apache License 2.0。</string>
+    <string name="credits_text">用于搜索的古兰经文本：Tanzil Project，tanzil.net，依 Creative Commons Attribution 3.0 许可，未经修改。\n\n经页与章名字体：法赫德国王古兰经印刷厂。\n\n经义译文：《尊贵古兰经百科》，QuranEnc.com，各附译本名称与版本；其未涵盖的语言取自 Tanzil Project；英文另有 Saheeh International。\n\n《简明经注》（al-Muyassar）：法赫德国王古兰经印刷厂。\n\n诵读音频：版权归诵读者及其录音发行方所有。\n\n逐词诵读：Tafsir Center for Quranic Studies，经由 Quran.com。\n\n音译：Quran.com。\n\nCairo 字体：SIL Open Font License 1.1，零已放大。\n\nGoogle 的 AndroidX 与 Media3 库，以及 Jared Rummler 的 ColorPicker：Apache License 2.0。</string>
 
     <string name="tab_achievements">成就</string>
     <string name="stats_read_time">阅读时间</string>
@@ -218,8 +216,6 @@
     <string name="stats_page_times">今日每页阅读时间</string>
     <string name="chart_today">今天</string>
     <string name="stats_read_month">本月阅读时间</string>
-    <string name="cal_hijri">伊斯兰历</string>
-    <string name="cal_greg">公历</string>
     <string name="stats_page_times_open">每页阅读时间</string>
     <string name="time_and">%1$s%2$s</string>
     <string name="stats_per_hour_note">阅读几页后显示</string>
@@ -305,7 +301,6 @@
     <string name="ring_week">本周</string>
     <string name="ring_month">本月</string>
     <string name="ring_of">/ %1$s</string>
-    <string name="set_calendar">日历</string>
     <string name="about_privacy">隐私</string>
     <string name="stats_pages_month">本月页数</string>
     <string name="stats_last_days">页数，最近%1$s天</string>
@@ -367,16 +362,14 @@
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
     <string name="size_gb">%1$s GB</string>
-    <string name="marks_clear">移除所有已保存页面</string>
-    <string name="marks_clear_ask">移除%1$s个已保存页面？</string>
+    <string name="marks_clear">移除所有书签</string>
+    <string name="marks_clear_ask">移除%1$s个书签？</string>
     <string name="remove_short">移除</string>
     <string name="hifz_known_surahs">已背诵的章</string>
     <string name="volume_off">音量已调到最低；请调高音量收听</string>
     <string name="choose_language">语言 · اللغة</string>
     <string name="language_continue">继续 · متابعة</string>
-    <string name="set_look">外观</string>
-    <string name="look_classic">经典</string>
-    <string name="look_emerald">翡翠</string>
+    <string name="look_blue">蓝色</string>
     <string name="set_advanced">高级选项</string>
     <string name="set_page_frame">页面边框</string>
     <string name="video_title">制作诵读视频</string>
@@ -424,7 +417,6 @@
     <string name="shape_tall_ask">高度（像素）</string>
     <string name="pt_by_quick">最快优先</string>
     <string name="day_other_whole">其他已完成的章</string>
-    <string name="places_tab_today">今日页面</string>
     <string name="tajweed_legend">泰吉威德颜色</string>
     <string name="tajweed_necessary">必然长音（6拍）</string>
     <string name="tajweed_obligatory">相连长音（4或5拍）</string>
@@ -451,8 +443,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">语言与译者</string>
     <string name="set_word_tip">在词上方显示读音与释义</string>
-    <string name="word_tip_on">显示</string>
-    <string name="word_tip_off">隐藏</string>
     <string name="translation_search_hint">搜索语言或译者</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -460,8 +450,8 @@
     <string name="quran_id_account">账户</string>
     <string name="quran_id_connected">已登录</string>
     <string name="quran_id_sign_out">退出登录</string>
-    <string name="quran_id_sign_out_ask">退出 Quran ID？已保存的页面会留在这部手机上。</string>
-    <string name="quran_id_signed_in">已使用 Quran ID 登录。已保存的页面和最后一页现在会同步。</string>
+    <string name="quran_id_sign_out_ask">退出 Quran ID？书签会留在这部手机上。</string>
+    <string name="quran_id_signed_in">已使用 Quran ID 登录。书签和最后一页现在会同步。</string>
     <string name="quran_id_failed">登录未完成。</string>
-    <string name="marks_clear_ask_synced">从这里和 Quran ID 账户中移除%1$s个已保存页面？</string>
+    <string name="marks_clear_ask_synced">从这里和 Quran ID 账户中移除%1$s个书签？</string>
 </resources>

@@ -53,8 +53,7 @@
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
-    <string name="marks_col_saved">Marcadores</string>
-    <string name="no_marks">No hay páginas guardadas</string>
+    <string name="no_marks">No hay marcadores</string>
     <string name="ago_now">Ahora mismo</string>
     <plurals name="ago_minutes">
         <item quantity="one">hace %1$s min</item>
@@ -71,7 +70,7 @@
         <item quantity="many">hace %1$s días</item>
         <item quantity="other">hace %1$s días</item>
     </plurals>
-    <string name="remove_mark">Quitar de guardados</string>
+    <string name="remove_mark">Quitar marcador</string>
     <string name="mark_short">Guardar</string>
     <string name="set_language">Idioma</string>
     <string name="set_ayah_color">Color de números de aleya y página</string>
@@ -101,7 +100,6 @@
     <string name="color_in_use">En uso en este tema</string>
     <string name="color_hex">Código de color</string>
     <string name="set_downloads">Descargas</string>
-    <string name="set_page_motion">Movimiento de página</string>
     <string name="motion_turn">Pasar</string>
     <string name="motion_slide">Deslizar</string>
     <string name="dl_group_space">Espacio</string>
@@ -185,7 +183,7 @@
     <string name="set_website">Sitio web</string>
     <string name="set_privacy">Política de privacidad</string>
     <string name="set_credits">Fuentes y licencias</string>
-    <string name="credits_text">Texto coránico para buscar, copiar y compartir: Tanzil Project, tanzil.net, bajo Creative Commons Attribution 3.0, sin modificar.\n\nFuentes de las páginas del mushaf y de los nombres de las suras: Complejo del Rey Fahd para la Impresión del Noble Corán.\n\nTraducciones de los significados: Enciclopedia del Noble Corán, QuranEnc.com, cada una con su nombre y versión; Tanzil Project para los idiomas que no cubre; y Saheeh International en inglés.\n\nTafsir al-Muyassar: Complejo del Rey Fahd para la Impresión del Noble Corán.\n\nAudio de las recitaciones: los derechos pertenecen a los recitadores y a sus editores.\n\nRecitación palabra por palabra: Tafsir Center for Quranic Studies, a través de Quran.com.\n\nTransliteración: Quran.com.\n\nFuente Cairo: SIL Open Font License 1.1, con un cero ampliado.\n\nBibliotecas AndroidX y Media3 de Google, y ColorPicker de Jared Rummler: Apache License 2.0.</string>
+    <string name="credits_text">Texto coránico para buscar: Tanzil Project, tanzil.net, bajo Creative Commons Attribution 3.0, sin modificar.\n\nFuentes de las páginas del mushaf y de los nombres de las suras: Complejo del Rey Fahd para la Impresión del Noble Corán.\n\nTraducciones de los significados: Enciclopedia del Noble Corán, QuranEnc.com, cada una con su nombre y versión; Tanzil Project para los idiomas que no cubre; y Saheeh International en inglés.\n\nTafsir al-Muyassar: Complejo del Rey Fahd para la Impresión del Noble Corán.\n\nAudio de las recitaciones: los derechos pertenecen a los recitadores y a sus editores.\n\nRecitación palabra por palabra: Tafsir Center for Quranic Studies, a través de Quran.com.\n\nTransliteración: Quran.com.\n\nFuente Cairo: SIL Open Font License 1.1, con un cero ampliado.\n\nBibliotecas AndroidX y Media3 de Google, y ColorPicker de Jared Rummler: Apache License 2.0.</string>
 
     <string name="tab_achievements">Logros</string>
     <string name="stats_read_time">Tiempo de lectura</string>
@@ -230,8 +228,6 @@
     <string name="stats_page_times">Tiempo en cada página leída hoy</string>
     <string name="chart_today">Hoy</string>
     <string name="stats_read_month">Tiempo de lectura este mes</string>
-    <string name="cal_hijri">Hégira</string>
-    <string name="cal_greg">Gregoriano</string>
     <string name="stats_page_times_open">Tiempo en cada página</string>
     <string name="time_and">%1$s %2$s</string>
     <string name="stats_per_hour_note">Aparece tras leer algunas páginas</string>
@@ -325,7 +321,6 @@
     <string name="ring_week">Esta semana</string>
     <string name="ring_month">Este mes</string>
     <string name="ring_of">de %1$s</string>
-    <string name="set_calendar">Calendario</string>
     <string name="about_privacy">Privacidad</string>
     <string name="stats_pages_month">Páginas este mes</string>
     <string name="stats_last_days">Páginas, últimos %1$s días</string>
@@ -387,16 +382,14 @@
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
     <string name="size_gb">%1$s GB</string>
-    <string name="marks_clear">Quitar todas las páginas guardadas</string>
-    <string name="marks_clear_ask">¿Quitar %1$s páginas guardadas?</string>
+    <string name="marks_clear">Quitar todos los marcadores</string>
+    <string name="marks_clear_ask">¿Quitar %1$s marcadores?</string>
     <string name="remove_short">Quitar</string>
     <string name="hifz_known_surahs">Suras memorizadas</string>
     <string name="volume_off">El volumen está al mínimo; súbalo para escuchar</string>
     <string name="choose_language">Idioma · اللغة</string>
     <string name="language_continue">Continuar · متابعة</string>
-    <string name="set_look">Aspecto</string>
-    <string name="look_classic">Clásico</string>
-    <string name="look_emerald">Esmeralda</string>
+    <string name="look_blue">Azul</string>
     <string name="set_advanced">Opciones avanzadas</string>
     <string name="set_page_frame">Borde de página</string>
     <string name="video_title">Crear un vídeo de recitación</string>
@@ -446,7 +439,6 @@
     <string name="shape_tall_ask">Alto en píxeles</string>
     <string name="pt_by_quick">La más rápida primero</string>
     <string name="day_other_whole">Otras suras terminadas</string>
-    <string name="places_tab_today">Páginas de hoy</string>
     <string name="tajweed_legend">Colores del tajwid</string>
     <string name="tajweed_necessary">Madd necesario (6 tiempos)</string>
     <string name="tajweed_obligatory">Madd unido (4 o 5 tiempos)</string>
@@ -473,8 +465,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Idioma y traductor</string>
     <string name="set_word_tip">Pronunciación y significado sobre la palabra</string>
-    <string name="word_tip_on">Visibles</string>
-    <string name="word_tip_off">Ocultos</string>
     <string name="translation_search_hint">Buscar un idioma o traductor</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -482,8 +472,8 @@
     <string name="quran_id_account">Cuenta</string>
     <string name="quran_id_connected">Sesión iniciada</string>
     <string name="quran_id_sign_out">Cerrar sesión</string>
-    <string name="quran_id_sign_out_ask">¿Cerrar sesión en Quran ID? Las páginas guardadas se quedan en este teléfono.</string>
-    <string name="quran_id_signed_in">Sesión iniciada con Quran ID. Las páginas guardadas y la última página se sincronizan.</string>
+    <string name="quran_id_sign_out_ask">¿Cerrar sesión en Quran ID? Los marcadores se quedan en este teléfono.</string>
+    <string name="quran_id_signed_in">Sesión iniciada con Quran ID. Los marcadores y la última página se sincronizan.</string>
     <string name="quran_id_failed">El inicio de sesión no terminó.</string>
-    <string name="marks_clear_ask_synced">¿Quitar %1$s páginas guardadas aquí y en la cuenta de Quran ID?</string>
+    <string name="marks_clear_ask_synced">¿Quitar %1$s marcadores aquí y en la cuenta de Quran ID?</string>
 </resources>

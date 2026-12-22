@@ -53,8 +53,7 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
-    <string name="marks_col_saved">Penanda</string>
-    <string name="no_marks">Tidak ada halaman tersimpan</string>
+    <string name="no_marks">Tidak ada penanda</string>
     <string name="ago_now">Baru saja</string>
     <plurals name="ago_minutes">
         <item quantity="other">%1$s menit lalu</item>
@@ -65,7 +64,7 @@
     <plurals name="ago_days">
         <item quantity="other">%1$s hari lalu</item>
     </plurals>
-    <string name="remove_mark">Hapus dari simpanan</string>
+    <string name="remove_mark">Hapus penanda</string>
     <string name="mark_short">Simpan</string>
     <string name="set_language">Bahasa</string>
     <string name="set_ayah_color">Warna nomor ayat dan halaman</string>
@@ -95,7 +94,6 @@
     <string name="color_in_use">Dipakai di tema ini</string>
     <string name="color_hex">Kode warna</string>
     <string name="set_downloads">Unduhan</string>
-    <string name="set_page_motion">Gerak halaman</string>
     <string name="motion_turn">Balik</string>
     <string name="motion_slide">Geser</string>
     <string name="dl_group_space">Ruang</string>
@@ -179,7 +177,7 @@
     <string name="set_website">Situs web</string>
     <string name="set_privacy">Kebijakan privasi</string>
     <string name="set_credits">Sumber dan lisensi</string>
-    <string name="credits_text">Teks Al-Qur\'an untuk pencarian, penyalinan, dan berbagi: Tanzil Project, tanzil.net, di bawah Creative Commons Attribution 3.0, tanpa perubahan.\n\nFon halaman mushaf dan nama surah: Kompleks Percetakan Al-Qur\'an Raja Fahd.\n\nTerjemahan makna: Ensiklopedia Al-Qur\'an Al-Karim, QuranEnc.com, masing-masing dengan nama dan versinya; Tanzil Project untuk bahasa yang tidak dicakupnya; dan Saheeh International dalam bahasa Inggris.\n\nTafsir al-Muyassar: Kompleks Percetakan Al-Qur\'an Raja Fahd.\n\nAudio bacaan: hak milik para qari dan penerbit rekamannya.\n\nBacaan kata demi kata: Tafsir Center for Quranic Studies, melalui Quran.com.\n\nTransliterasi: Quran.com.\n\nFon Cairo: SIL Open Font License 1.1, dengan angka nol yang diperbesar.\n\nPustaka AndroidX dan Media3 dari Google, serta ColorPicker dari Jared Rummler: Apache License 2.0.</string>
+    <string name="credits_text">Teks Al-Qur\'an untuk pencarian: Tanzil Project, tanzil.net, di bawah Creative Commons Attribution 3.0, tanpa perubahan.\n\nFon halaman mushaf dan nama surah: Kompleks Percetakan Al-Qur\'an Raja Fahd.\n\nTerjemahan makna: Ensiklopedia Al-Qur\'an Al-Karim, QuranEnc.com, masing-masing dengan nama dan versinya; Tanzil Project untuk bahasa yang tidak dicakupnya; dan Saheeh International dalam bahasa Inggris.\n\nTafsir al-Muyassar: Kompleks Percetakan Al-Qur\'an Raja Fahd.\n\nAudio bacaan: hak milik para qari dan penerbit rekamannya.\n\nBacaan kata demi kata: Tafsir Center for Quranic Studies, melalui Quran.com.\n\nTransliterasi: Quran.com.\n\nFon Cairo: SIL Open Font License 1.1, dengan angka nol yang diperbesar.\n\nPustaka AndroidX dan Media3 dari Google, serta ColorPicker dari Jared Rummler: Apache License 2.0.</string>
 
     <string name="tab_achievements">Pencapaian</string>
     <string name="stats_read_time">Waktu membaca</string>
@@ -218,8 +216,6 @@
     <string name="stats_page_times">Waktu pada setiap halaman yang dibaca hari ini</string>
     <string name="chart_today">Hari ini</string>
     <string name="stats_read_month">Waktu membaca bulan ini</string>
-    <string name="cal_hijri">Hijriah</string>
-    <string name="cal_greg">Masehi</string>
     <string name="stats_page_times_open">Waktu pada setiap halaman</string>
     <string name="time_and">%1$s %2$s</string>
     <string name="stats_per_hour_note">Muncul setelah beberapa halaman dibaca</string>
@@ -305,7 +301,6 @@
     <string name="ring_week">Minggu ini</string>
     <string name="ring_month">Bulan ini</string>
     <string name="ring_of">dari %1$s</string>
-    <string name="set_calendar">Kalender</string>
     <string name="about_privacy">Privasi</string>
     <string name="stats_pages_month">Halaman bulan ini</string>
     <string name="stats_last_days">Halaman, %1$s hari terakhir</string>
@@ -367,16 +362,14 @@
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
     <string name="size_gb">%1$s GB</string>
-    <string name="marks_clear">Hapus semua halaman tersimpan</string>
-    <string name="marks_clear_ask">Hapus %1$s halaman tersimpan?</string>
+    <string name="marks_clear">Hapus semua penanda</string>
+    <string name="marks_clear_ask">Hapus %1$s penanda?</string>
     <string name="remove_short">Hapus</string>
     <string name="hifz_known_surahs">Surah yang dihafal</string>
     <string name="volume_off">Volume paling rendah; naikkan untuk mendengarkan</string>
     <string name="choose_language">Bahasa · اللغة</string>
     <string name="language_continue">Lanjut · متابعة</string>
-    <string name="set_look">Tampilan</string>
-    <string name="look_classic">Klasik</string>
-    <string name="look_emerald">Zamrud</string>
+    <string name="look_blue">Biru</string>
     <string name="set_advanced">Opsi lanjutan</string>
     <string name="set_page_frame">Bingkai halaman</string>
     <string name="video_title">Buat video bacaan</string>
@@ -424,7 +417,6 @@
     <string name="shape_tall_ask">Tinggi dalam piksel</string>
     <string name="pt_by_quick">Paling cepat dulu</string>
     <string name="day_other_whole">Surah lain yang selesai</string>
-    <string name="places_tab_today">Halaman hari ini</string>
     <string name="tajweed_legend">Warna tajwid</string>
     <string name="tajweed_necessary">Mad lazim (6 harakat)</string>
     <string name="tajweed_obligatory">Mad wajib muttasil (4 atau 5 harakat)</string>
@@ -451,8 +443,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Bahasa dan penerjemah</string>
     <string name="set_word_tip">Pelafalan dan makna di atas kata</string>
-    <string name="word_tip_on">Tampil</string>
-    <string name="word_tip_off">Tersembunyi</string>
     <string name="translation_search_hint">Cari bahasa atau penerjemah</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -460,8 +450,8 @@
     <string name="quran_id_account">Akun</string>
     <string name="quran_id_connected">Sudah masuk</string>
     <string name="quran_id_sign_out">Keluar</string>
-    <string name="quran_id_sign_out_ask">Keluar dari Quran ID? Halaman tersimpan tetap ada di ponsel ini.</string>
-    <string name="quran_id_signed_in">Masuk dengan Quran ID. Halaman tersimpan dan halaman terakhir kini tersinkron.</string>
+    <string name="quran_id_sign_out_ask">Keluar dari Quran ID? Penanda tetap ada di ponsel ini.</string>
+    <string name="quran_id_signed_in">Masuk dengan Quran ID. Penanda dan halaman terakhir kini tersinkron.</string>
     <string name="quran_id_failed">Proses masuk tidak selesai.</string>
-    <string name="marks_clear_ask_synced">Hapus %1$s halaman tersimpan di sini dan dari akun Quran ID?</string>
+    <string name="marks_clear_ask_synced">Hapus %1$s penanda di sini dan dari akun Quran ID?</string>
 </resources>

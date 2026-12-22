@@ -5,7 +5,10 @@
     <color name="ink">#1A1A1A</color>
 
     <!-- Same palette as the website -->
-    <color name="accent">#1A6FA3</color>
+    <color name="accent">@color/look_blue</color>
+    <!-- The two looks' own colours, each also its dot in settings -->
+    <color name="look_blue">#1A6FA3</color>
+    <color name="look_green">#0F6B5C</color>
     <!-- App icon: cream calligraphy on the app's blue; the same by day and night. -->
     <color name="icon_ground">#1A6FA3</color>
     <color name="icon_ink">#FFFDF7</color>
@@ -19,7 +22,7 @@
     <color name="scroll_thumb">#B3577284</color>
     <!-- Gold among the confetti when the day's goal is reached -->
     <color name="confetti_gold">#E0B341</color>
-    <!-- Ornament in the emerald look: the star behind a row's number is edged with it -->
+    <!-- Ornament in the green look: the star behind a row's number is edged with it -->
     <color name="gold">#C9A24A</color>
     <color name="line">#DCE8F2</color>
     <color name="text">#16283A</color>
@@ -59,4 +62,12 @@
     <!-- The page frame's rules and almond outlines by night, and the almonds' fill by day -->
     <color name="frame_night">#576266</color>
     <color name="almond_day">#FFFFFF</color>
+
+    <!-- Other companies' own colours, for their icons only; the black ones turn white at night to stay seen -->
+    <color name="facebook">#1877F2</color>
+    <color name="instagram_low">#F9A03F</color>
+    <color name="instagram_mid">#E1306C</color>
+    <color name="instagram_high">#833AB4</color>
+    <color name="brand_ink">#000000</color>
+    <color name="brand_on_ink">#FFFFFF</color>
 </resources>

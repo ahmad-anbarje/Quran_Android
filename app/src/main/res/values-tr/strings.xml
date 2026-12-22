@@ -53,8 +53,7 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
-    <string name="marks_col_saved">Yer imleri</string>
-    <string name="no_marks">Kayıtlı sayfa yok</string>
+    <string name="no_marks">Yer imi yok</string>
     <string name="ago_now">Az önce</string>
     <plurals name="ago_minutes">
         <item quantity="one">%1$s dk önce</item>
@@ -68,7 +67,7 @@
         <item quantity="one">Dün</item>
         <item quantity="other">%1$s gün önce</item>
     </plurals>
-    <string name="remove_mark">Kayıtlılardan kaldır</string>
+    <string name="remove_mark">Yer imini kaldır</string>
     <string name="mark_short">Kaydet</string>
     <string name="set_language">Dil</string>
     <string name="set_ayah_color">Ayet ve sayfa numarası rengi</string>
@@ -98,7 +97,6 @@
     <string name="color_in_use">Bu temada kullanılıyor</string>
     <string name="color_hex">Renk kodu</string>
     <string name="set_downloads">İndirmeler</string>
-    <string name="set_page_motion">Sayfa hareketi</string>
     <string name="motion_turn">Çevir</string>
     <string name="motion_slide">Kaydır</string>
     <string name="dl_group_space">Alan</string>
@@ -182,7 +180,7 @@
     <string name="set_website">Web sitesi</string>
     <string name="set_privacy">Gizlilik politikası</string>
     <string name="set_credits">Kaynaklar ve lisanslar</string>
-    <string name="credits_text">Arama, kopyalama ve paylaşma için Kur\'an metni: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 kapsamında, değiştirilmeden.\n\nMushaf sayfası ve sure adı yazı tipleri: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi.\n\nMeal çevirileri: Kur\'an-ı Kerim Ansiklopedisi, QuranEnc.com, her biri adı ve sürümüyle; kapsamadığı diller için Tanzil Project; ve İngilizce Saheeh International.\n\nTefsir el-Müyesser: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi.\n\nTilavet sesleri: haklar karilere ve kayıt yayıncılarına aittir.\n\nKelime kelime tilavet: Tafsir Center for Quranic Studies, Quran.com aracılığıyla.\n\nTransliterasyon: Quran.com.\n\nCairo yazı tipi: SIL Open Font License 1.1, büyütülmüş sıfırla.\n\nGoogle\'ın AndroidX ve Media3 kütüphaneleri ile Jared Rummler\'ın ColorPicker\'ı: Apache License 2.0.</string>
+    <string name="credits_text">Arama için Kur\'an metni: Tanzil Project, tanzil.net, Creative Commons Attribution 3.0 kapsamında, değiştirilmeden.\n\nMushaf sayfası ve sure adı yazı tipleri: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi.\n\nMeal çevirileri: Kur\'an-ı Kerim Ansiklopedisi, QuranEnc.com, her biri adı ve sürümüyle; kapsamadığı diller için Tanzil Project; ve İngilizce Saheeh International.\n\nTefsir el-Müyesser: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi.\n\nTilavet sesleri: haklar karilere ve kayıt yayıncılarına aittir.\n\nKelime kelime tilavet: Tafsir Center for Quranic Studies, Quran.com aracılığıyla.\n\nTransliterasyon: Quran.com.\n\nCairo yazı tipi: SIL Open Font License 1.1, büyütülmüş sıfırla.\n\nGoogle\'ın AndroidX ve Media3 kütüphaneleri ile Jared Rummler\'ın ColorPicker\'ı: Apache License 2.0.</string>
 
     <string name="tab_achievements">Başarılar</string>
     <string name="stats_read_time">Okuma süresi</string>
@@ -224,8 +222,6 @@
     <string name="stats_page_times">Bugün okunan her sayfadaki süre</string>
     <string name="chart_today">Bugün</string>
     <string name="stats_read_month">Bu ay okuma süresi</string>
-    <string name="cal_hijri">Hicri</string>
-    <string name="cal_greg">Miladi</string>
     <string name="stats_page_times_open">Her sayfadaki süre</string>
     <string name="time_and">%1$s %2$s</string>
     <string name="stats_per_hour_note">Birkaç sayfa okunduktan sonra görünür</string>
@@ -315,7 +311,6 @@
     <string name="ring_week">Bu hafta</string>
     <string name="ring_month">Bu ay</string>
     <string name="ring_of">/ %1$s</string>
-    <string name="set_calendar">Takvim</string>
     <string name="about_privacy">Gizlilik</string>
     <string name="stats_pages_month">Bu ayki sayfalar</string>
     <string name="stats_last_days">Sayfalar, son %1$s gün</string>
@@ -377,16 +372,14 @@
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
     <string name="size_gb">%1$s GB</string>
-    <string name="marks_clear">Tüm kayıtlı sayfaları kaldır</string>
-    <string name="marks_clear_ask">%1$s kayıtlı sayfa kaldırılsın mı?</string>
+    <string name="marks_clear">Tüm yer imlerini kaldır</string>
+    <string name="marks_clear_ask">%1$s yer imi kaldırılsın mı?</string>
     <string name="remove_short">Kaldır</string>
     <string name="hifz_known_surahs">Ezberlenen sureler</string>
     <string name="volume_off">Ses tamamen kısık; dinlemek için sesi açın</string>
     <string name="choose_language">Dil · اللغة</string>
     <string name="language_continue">Devam · متابعة</string>
-    <string name="set_look">Görünüm</string>
-    <string name="look_classic">Klasik</string>
-    <string name="look_emerald">Zümrüt</string>
+    <string name="look_blue">Mavi</string>
     <string name="set_advanced">Gelişmiş seçenekler</string>
     <string name="set_page_frame">Sayfa çerçevesi</string>
     <string name="video_title">Tilavet videosu oluştur</string>
@@ -435,7 +428,6 @@
     <string name="shape_tall_ask">Piksel cinsinden yükseklik</string>
     <string name="pt_by_quick">En hızlı önce</string>
     <string name="day_other_whole">Tamamlanan diğer sureler</string>
-    <string name="places_tab_today">Bugünün sayfaları</string>
     <string name="tajweed_legend">Tecvid renkleri</string>
     <string name="tajweed_necessary">Med-i lazım (6 hareke)</string>
     <string name="tajweed_obligatory">Med-i muttasıl (4 veya 5 hareke)</string>
@@ -462,8 +454,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Dil ve mütercim</string>
     <string name="set_word_tip">Kelimenin üstünde okunuş ve anlam</string>
-    <string name="word_tip_on">Gösteriliyor</string>
-    <string name="word_tip_off">Gizli</string>
     <string name="translation_search_hint">Dil veya mütercim arayın</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -471,8 +461,8 @@
     <string name="quran_id_account">Hesap</string>
     <string name="quran_id_connected">Giriş yapıldı</string>
     <string name="quran_id_sign_out">Çıkış yap</string>
-    <string name="quran_id_sign_out_ask">Quran ID\'den çıkış yapılsın mı? Kayıtlı sayfalar bu telefonda kalır.</string>
-    <string name="quran_id_signed_in">Quran ID ile giriş yapıldı. Kayıtlı sayfalar ve son sayfa artık eşitleniyor.</string>
+    <string name="quran_id_sign_out_ask">Quran ID\'den çıkış yapılsın mı? Yer imleri bu telefonda kalır.</string>
+    <string name="quran_id_signed_in">Quran ID ile giriş yapıldı. Yer imleri ve son sayfa artık eşitleniyor.</string>
     <string name="quran_id_failed">Giriş tamamlanmadı.</string>
-    <string name="marks_clear_ask_synced">%1$s kayıtlı sayfa buradan ve Quran ID hesabından kaldırılsın mı?</string>
+    <string name="marks_clear_ask_synced">%1$s yer imi buradan ve Quran ID hesabından kaldırılsın mı?</string>
 </resources>

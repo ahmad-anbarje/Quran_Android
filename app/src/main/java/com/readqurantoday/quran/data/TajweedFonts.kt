@@ -19,7 +19,7 @@ object TajweedFonts : FontSource {
 
     private const val FOLDER = "tajweed"
     // Bumped when the fonts are made differently, so copies made before are made again
-    private const val MADE = 3
+    private const val MADE = 4
     // The palette slots of the plain letters, which then follow the paint
     private val LETTERS = setOf(0, 13, 14)
     private const val FOREGROUND = 0xFFFF
@@ -36,7 +36,8 @@ object TajweedFonts : FontSource {
     // Keyed by page and theme, as key() makes them
     private val fonts = ConcurrentHashMap<Int, Font>()
     private val faces = ConcurrentHashMap<Int, Typeface>()
-    private val medals = ConcurrentHashMap<Int, Font>()
+    // Keyed by page and colours: each look, by day and by night, paints its own
+    private val medals = ConcurrentHashMap<Pair<Int, Int>, Font>()
 
     private fun key(page: Int, night: Boolean) = page * 2 + if (night) 1 else 0
 
@@ -92,16 +93,17 @@ object TajweedFonts : FontSource {
         }
     }
 
-    /** The page's font with its ayah medallions in the website's blues for this theme, for the plain edition's numbers. */
+    /** The page's font with its ayah medallions in this look's and theme's colours, for the plain edition's numbers. */
     fun medals(context: Context, page: Int): Font? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
-        val night = context.isNight
-        medals[key(page, night)]?.let { return it }
-        val file = written(context, "p$page-medal-${theme(night)}-$MADE.ttf") {
-            painted(bytes(context, page), MEDAL_SLOTS, IntArray(MEDAL_COLOURS.size) { context.getColor(MEDAL_COLOURS[it]) })
+        val colours = IntArray(MEDAL_COLOURS.size) { context.getColor(MEDAL_COLOURS[it]) }
+        val paint = colours.contentHashCode()
+        medals[page to paint]?.let { return it }
+        val file = written(context, "p$page-medal-${paint.toHexString()}-$MADE.ttf") {
+            painted(bytes(context, page), MEDAL_SLOTS, colours)
         } ?: return null
         return try {
-            Font.Builder(file).build().also { medals[key(page, night)] = it }
+            Font.Builder(file).build().also { medals[page to paint] = it }
         } catch (_: Exception) {
             null
         }
@@ -109,7 +111,8 @@ object TajweedFonts : FontSource {
 
     /** Lets go of the fonts of pages away from [near]; the first page's, which holds the Basmalah, stays. */
     fun keepOnly(near: IntRange) {
-        for (kept in listOf(fonts, faces, medals)) kept.keys.retainAll { it / 2 in near || it / 2 == 1 }
+        for (kept in listOf(fonts, faces)) kept.keys.retainAll { it / 2 in near || it / 2 == 1 }
+        medals.keys.retainAll { (page, _) -> page in near || page == 1 }
     }
 
     // Each page's glyphs and the palette slots their colour layers use, read once from its font

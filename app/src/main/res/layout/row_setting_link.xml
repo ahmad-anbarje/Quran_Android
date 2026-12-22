@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Row leading to another screen, with its colour dots and a chevron -->
+<!-- Row leading to another screen or sheet, with its value or colour dots and a chevron -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -20,6 +20,15 @@
         android:layout_weight="1"
         android:textColor="@color/text"
         android:textSize="@dimen/row_title" />
+
+    <TextView
+        android:id="@+id/set_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_mute"
+        android:textSize="@dimen/row_value"
+        android:textStyle="bold"
+        android:visibility="gone" />
 
     <ImageView
         android:id="@+id/set_dot"

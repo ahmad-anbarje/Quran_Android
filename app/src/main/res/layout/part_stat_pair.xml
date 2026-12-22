@@ -19,7 +19,7 @@
 
     <Space
         android:layout_width="@dimen/tile_gap"
-        android:layout_height="0dp" />
+        android:layout_height="match_parent" />
 
     <include
         android:id="@+id/tile_b"

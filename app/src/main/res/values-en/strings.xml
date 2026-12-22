@@ -54,8 +54,7 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
-    <string name="marks_col_saved">Bookmarks</string>
-    <string name="no_marks">No saved pages</string>
+    <string name="no_marks">No bookmarks</string>
     <string name="ago_now">Just now</string>
     <plurals name="ago_minutes">
         <item quantity="one">1 min ago</item>
@@ -69,7 +68,7 @@
         <item quantity="one">Yesterday</item>
         <item quantity="other">%1$s days ago</item>
     </plurals>
-    <string name="remove_mark">Remove from saved</string>
+    <string name="remove_mark">Remove bookmark</string>
     <string name="mark_short">Save</string>
     <string name="set_language">Language</string>
     <string name="set_ayah_color">Ayah and page number colour</string>
@@ -99,7 +98,6 @@
     <string name="color_in_use">In use in this theme</string>
     <string name="color_hex">Colour code</string>
     <string name="set_downloads">Downloads</string>
-    <string name="set_page_motion">Page motion</string>
     <string name="motion_turn">Turn</string>
     <string name="motion_slide">Slide</string>
     <string name="dl_group_space">Space</string>
@@ -183,7 +181,7 @@
     <string name="set_website">Website</string>
     <string name="set_privacy">Privacy policy</string>
     <string name="set_credits">Sources and licences</string>
-    <string name="credits_text">Quran text used for search, copying and sharing: Tanzil Project, tanzil.net, under Creative Commons Attribution 3.0, unmodified.\n\nMushaf page and surah name fonts: King Fahd Glorious Quran Printing Complex.\n\nTranslations of the meanings: Encyclopedia of the Noble Quran, QuranEnc.com, each with its name and version; Tanzil Project for languages it does not cover; and Saheeh International in English.\n\nAl-Tafsir al-Muyassar: King Fahd Glorious Quran Printing Complex.\n\nRecitation audio: rights belong to the reciters and their recording publishers.\n\nWord-by-word recitation: Tafsir Center for Quranic Studies, via Quran.com.\n\nTransliteration: Quran.com.\n\nCairo font: SIL Open Font License 1.1, with an enlarged zero.\n\nAndroidX and Media3 libraries by Google, and ColorPicker by Jared Rummler: Apache License 2.0.</string>
+    <string name="credits_text">Quran text used for search: Tanzil Project, tanzil.net, under Creative Commons Attribution 3.0, unmodified.\n\nMushaf page and surah name fonts: King Fahd Glorious Quran Printing Complex.\n\nTranslations of the meanings: Encyclopedia of the Noble Quran, QuranEnc.com, each with its name and version; Tanzil Project for languages it does not cover; and Saheeh International in English.\n\nAl-Tafsir al-Muyassar: King Fahd Glorious Quran Printing Complex.\n\nRecitation audio: rights belong to the reciters and their recording publishers.\n\nWord-by-word recitation: Tafsir Center for Quranic Studies, via Quran.com.\n\nTransliteration: Quran.com.\n\nCairo font: SIL Open Font License 1.1, with an enlarged zero.\n\nAndroidX and Media3 libraries by Google, and ColorPicker by Jared Rummler: Apache License 2.0.</string>
 
     <!-- Statistics -->
     <string name="tab_achievements">Achievements</string>
@@ -226,8 +224,6 @@
     <string name="stats_page_times">Time on each page read today</string>
     <string name="chart_today">Today</string>
     <string name="stats_read_month">Reading time this month</string>
-    <string name="cal_hijri">Hijri</string>
-    <string name="cal_greg">Gregorian</string>
     <string name="stats_page_times_open">Time on each page</string>
     <string name="time_and">%1$s %2$s</string>
     <string name="stats_per_hour_note">Shows after a few pages are read</string>
@@ -319,7 +315,6 @@
     <string name="ring_week">This week</string>
     <string name="ring_month">This month</string>
     <string name="ring_of">of %1$s</string>
-    <string name="set_calendar">Calendar</string>
     <string name="about_privacy">Privacy</string>
     <string name="stats_pages_month">Pages this month</string>
     <string name="stats_last_days">Pages, last %1$s days</string>
@@ -383,16 +378,14 @@
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
     <string name="size_gb">%1$s GB</string>
-    <string name="marks_clear">Remove all saved pages</string>
-    <string name="marks_clear_ask">Remove %1$s saved pages?</string>
+    <string name="marks_clear">Remove all bookmarks</string>
+    <string name="marks_clear_ask">Remove %1$s bookmarks?</string>
     <string name="remove_short">Remove</string>
     <string name="hifz_known_surahs">Memorised surahs</string>
     <string name="volume_off">The volume is all the way down; turn it up to listen</string>
     <string name="choose_language">Language · اللغة</string>
     <string name="language_continue">Continue · متابعة</string>
-    <string name="set_look">Look</string>
-    <string name="look_classic">Classic</string>
-    <string name="look_emerald">Emerald</string>
+    <string name="look_blue">Blue</string>
     <string name="set_advanced">Advanced options</string>
     <string name="set_page_frame">Page border</string>
     <string name="video_title">Make a recitation video</string>
@@ -441,7 +434,6 @@
     <string name="shape_tall_ask">Height in pixels</string>
     <string name="pt_by_quick">Quickest first</string>
     <string name="day_other_whole">Other surahs completed</string>
-    <string name="places_tab_today">Pages today</string>
     <string name="tajweed_legend">Tajweed colours</string>
     <string name="tajweed_necessary">Necessary madd (6 counts)</string>
     <string name="tajweed_obligatory">Connected madd (4 or 5 counts)</string>
@@ -469,8 +461,6 @@
     <string name="source_tanzil">Tanzil</string>
     <string name="translation_pick">Language and translator</string>
     <string name="set_word_tip">Pronunciation and meaning over the word</string>
-    <string name="word_tip_on">Shown</string>
-    <string name="word_tip_off">Hidden</string>
     <string name="translation_search_hint">Search a language or translator</string>
 
     <!-- Quran ID: optional sign-in, so saved pages and the last page follow the reader's account -->
@@ -478,8 +468,8 @@
     <string name="quran_id_account">Account</string>
     <string name="quran_id_connected">Signed in</string>
     <string name="quran_id_sign_out">Sign out</string>
-    <string name="quran_id_sign_out_ask">Sign out of Quran ID? Saved pages stay on this phone.</string>
-    <string name="quran_id_signed_in">Signed in with Quran ID. Saved pages and the last page now sync.</string>
+    <string name="quran_id_sign_out_ask">Sign out of Quran ID? Bookmarks stay on this phone.</string>
+    <string name="quran_id_signed_in">Signed in with Quran ID. Bookmarks and the last page now sync.</string>
     <string name="quran_id_failed">Sign-in did not finish.</string>
-    <string name="marks_clear_ask_synced">Remove %1$s saved pages, here and from the Quran ID account?</string>
+    <string name="marks_clear_ask_synced">Remove %1$s bookmarks, here and from the Quran ID account?</string>
 </resources>

@@ -64,22 +64,24 @@ object Settings {
     // --- look ---
 
     private const val LOOK = "look"
-    const val LOOK_CLASSIC = 0
-    const val LOOK_EMERALD = 1
+    const val LOOK_BLUE = 0
+    const val LOOK_GREEN = 1
 
-    /** The app's whole look, its colours and shapes: the classic blue, or emerald and gold. */
-    fun look(context: Context) = store(context).getInt(LOOK, LOOK_CLASSIC)
+    /** The app's whole look, its colours and shapes: blue, or green and gold. */
+    fun look(context: Context) = store(context).getInt(LOOK, LOOK_BLUE)
 
     fun setLook(context: Context, look: Int) = store(context).edit { putInt(LOOK, look) }
 
     /**
-     * The override that puts a screen now in [uiMode] into the look chosen, null for the classic one. The emerald look's
+     * The override that puts a screen now in [now] into the look chosen, null for the blue one. The green look's
      * resources are filed under the desk UI mode, which no phone is in, so a screen put in that mode draws from them.
      */
-    fun lookOverride(context: Context, uiMode: Int): Configuration? {
-        if (look(context) != LOOK_EMERALD) return null
+    fun lookOverride(context: Context, now: Configuration): Configuration? {
+        if (look(context) != LOOK_GREEN) return null
         return Configuration().apply {
-            this.uiMode = (uiMode and Configuration.UI_MODE_TYPE_MASK.inv()) or Configuration.UI_MODE_TYPE_DESK
+            uiMode = (now.uiMode and Configuration.UI_MODE_TYPE_MASK.inv()) or Configuration.UI_MODE_TYPE_DESK
+            // An override replaces the ones under it, so the language is carried too
+            setLocales(now.locales)
         }
     }
 
@@ -459,7 +461,7 @@ object Settings {
             for (key in listOf(HL_COLOR, AYAH_COLOR, INK_COLOR, PAPER_COLOR, INK_WEIGHT, LIT_WEIGHT, AYAH_WEIGHT, LABEL_WEIGHT, PAGE_FRAME)) {
                 remove(themed(ctx, key))
             }
-            for (old in listOf(HL_COLOR, AYAH_COLOR, INK_WEIGHT, LIT_WEIGHT, AYAH_WEIGHT, BOLD_LIT, BOLD_AYAH, BOLD_INK)) {
+            for (old in listOf(HL_COLOR, AYAH_COLOR, INK_WEIGHT, LIT_WEIGHT, AYAH_WEIGHT, BOLD_LIT, BOLD_AYAH, BOLD_INK, PAGE_FRAME)) {
                 remove(old)
             }
         }

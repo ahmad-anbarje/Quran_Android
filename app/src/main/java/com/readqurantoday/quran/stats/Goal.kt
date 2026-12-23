@@ -45,7 +45,7 @@ data class Goal(val kind: Kind, val amount: Int, val surahs: List<Int>, val days
         val what = when (kind) {
             Kind.PAGES -> pagesSaid(amount, res)
             Kind.JUZ -> res.getQuantityString(R.plurals.juz_count, amount, figures(amount, res))
-            Kind.SURAHS -> surahs.mapNotNull { Surahs.of(it)?.name }
+            Kind.SURAHS -> surahs.mapNotNull { Surahs.of(it) }.map { res.getString(R.string.surah_named, it.name) }
                 .joinToString(res.getString(R.string.and_join))
             Kind.KHATMA -> ""
         }

@@ -30,7 +30,7 @@
     <string name="search_page">الصفحة %1$s</string>
     <string name="search_page_in">سورة %1$s</string>
     <!-- An ayah result: which surah and which ayah the line came from. -->
-    <string name="search_ayah_ref">%1$s · آية %2$s</string>
+    <string name="search_ayah_ref">سورة %1$s · آية %2$s</string>
 
     <!-- The quiet line under a surah's name: its English name, then its length. -->
     <string name="juz_range">الجزء %1$s–%2$s</string>

@@ -6,10 +6,11 @@
 | Facebook | [Read Quran Today](https://www.facebook.com/profile.php?id=61597210487799) | `...&referrer=utm_source%3Dfacebook` |
 | Threads | [@readqurantoday](https://www.threads.com/@readqurantoday) | `...&referrer=utm_source%3Dthreads` |
 | TikTok | [@the_great_quran_offical](https://www.tiktok.com/@the_great_quran_offical) | `...&referrer=utm_source%3Dtiktok` |
+| Telegram | [@readqurantoday](https://t.me/readqurantoday) | under each video, as a button |
 
 `...` is `https://play.google.com/store/apps/details?id=com.readqurantoday.quran`. Play Console shows the installs from each under Grow users → Acquisition.
 
-The site's settings and the app's About screen link all four (`index.html` `.set-social`, `ui/Links.kt`): a renamed account is changed in both.
+The site's settings and the app's About screen link all five (`index.html` `.set-social`, `ui/Links.kt`): a renamed account is changed in both.
 
 ## To do on the accounts
 - TikTok: rename to `readqurantoday` (or fix `offical`) once 30 days have passed, from 20 January 2027; then update the two links above.

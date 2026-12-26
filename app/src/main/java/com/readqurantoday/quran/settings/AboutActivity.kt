@@ -13,6 +13,7 @@ import com.readqurantoday.quran.ui.FACEBOOK_URL
 import com.readqurantoday.quran.ui.INSTAGRAM_URL
 import com.readqurantoday.quran.ui.SITE_URL
 import com.readqurantoday.quran.ui.SOURCE_URL
+import com.readqurantoday.quran.ui.TELEGRAM_URL
 import com.readqurantoday.quran.ui.THREADS_URL
 import com.readqurantoday.quran.ui.TIKTOK_URL
 import com.readqurantoday.quran.ui.card
@@ -69,7 +70,8 @@ class AboutActivity : CardsActivity(R.string.set_about) {
             Brand(R.drawable.brand_instagram, R.string.instagram, INSTAGRAM_URL),
             Brand(R.drawable.brand_facebook, R.string.facebook, FACEBOOK_URL),
             Brand(R.drawable.brand_threads, R.string.threads, THREADS_URL),
-            Brand(R.drawable.brand_tiktok, R.string.tiktok, TIKTOK_URL)
+            Brand(R.drawable.brand_tiktok, R.string.tiktok, TIKTOK_URL),
+            Brand(R.drawable.brand_telegram, R.string.telegram, TELEGRAM_URL)
         )
     }
 }

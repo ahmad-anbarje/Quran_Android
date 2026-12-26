@@ -65,6 +65,7 @@
 
     <!-- Other companies' own colours, for their icons only; the black ones turn white at night to stay seen -->
     <color name="facebook">#1877F2</color>
+    <color name="telegram">#229ED9</color>
     <color name="instagram_low">#F9A03F</color>
     <color name="instagram_mid">#E1306C</color>
     <color name="instagram_high">#833AB4</color>

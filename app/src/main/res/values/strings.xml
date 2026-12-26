@@ -218,6 +218,7 @@
     <string name="facebook" translatable="false">Facebook</string>
     <string name="threads" translatable="false">Threads</string>
     <string name="tiktok" translatable="false">TikTok</string>
+    <string name="telegram" translatable="false">Telegram</string>
     <string name="set_privacy">سياسة الخصوصية</string>
     <string name="set_credits">المصادر والتراخيص</string>
     <string name="credits_text">نص القرآن المستخدم في البحث: مشروع تنزيل (Tanzil Project)، tanzil.net، برخصة المشاع الإبداعي نسب المصنف 3.0، دون أي تعديل.\n\nخطوط صفحات المصحف وأسماء السور: مجمع الملك فهد لطباعة المصحف الشريف.\n\nترجمات معاني القرآن: موسوعة القرآن الكريم، QuranEnc.com، مع اسم كل ترجمة ورقم إصدارها؛ ومشروع تنزيل للغات التي لا تغطيها؛ وصحيح إنترناشيونال بالإنجليزية.\n\nالتفسير الميسّر: مجمع الملك فهد لطباعة المصحف الشريف.\n\nالتلاوات الصوتية: حقوقها لأصحابها من القرّاء وجهات التسجيل.\n\nتلاوة الكلمات منفردة: مركز تفسير للدراسات القرآنية، عبر Quran.com.\n\nالنطق بالحروف اللاتينية: Quran.com.\n\nخط Cairo: رخصة SIL Open Font License 1.1، مع تكبير رقم الصفر.\n\nمكتبات AndroidX وMedia3 من Google، ومنتقي الألوان ColorPicker من Jared Rummler: رخصة Apache 2.0.</string>

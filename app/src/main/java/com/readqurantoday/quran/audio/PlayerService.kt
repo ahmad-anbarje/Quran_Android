@@ -164,8 +164,7 @@ class PlayerService : Service() {
     }
 
     private fun reciterName(): String {
-        val voice = Recite.chosen(this) ?: return ""
-        return if (arabic()) voice.nameAr else voice.name
+        return Recite.chosen(this)?.called(this).orEmpty()
     }
 
     private fun openApp(): PendingIntent = PendingIntent.getActivity(

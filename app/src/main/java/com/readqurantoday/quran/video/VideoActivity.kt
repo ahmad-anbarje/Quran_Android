@@ -28,6 +28,7 @@ import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.markSegment
 import com.readqurantoday.quran.ui.notice
 import com.readqurantoday.quran.ui.opens
+import com.readqurantoday.quran.ui.pickReciter
 import com.readqurantoday.quran.ui.pickRow
 import com.readqurantoday.quran.ui.pickSurah
 import com.readqurantoday.quran.ui.sheet
@@ -114,10 +115,9 @@ class VideoActivity : CardsActivity(R.string.video_title) {
                 ask = ask.copy(to = it)
                 build()
             },
-            pickRow(R.string.reciter, Recite.reciters().firstOrNull { it.id == ask.reciter }?.nameAr.orEmpty()) {
-                val voices = voices(ask.surah)
-                sheet(getString(R.string.reciter), voices.map { Choice(it.nameAr, it.noteAr, it.id == ask.reciter) }) { i ->
-                    ask = ask.copy(reciter = voices[i].id)
+            pickRow(R.string.reciter, Recite.reciters().firstOrNull { it.id == ask.reciter }?.called(this).orEmpty()) {
+                pickReciter(ask.reciter, voices(ask.surah)) {
+                    ask = ask.copy(reciter = it.id)
                     build()
                 }
             }

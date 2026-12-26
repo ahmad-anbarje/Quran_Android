@@ -36,6 +36,7 @@
     <string name="search_hint">Сура, страница или аят…</string>
 
     <string name="reciter">Чтец</string>
+    <string name="reciter_sample">Послушать образец: %1$s</string>
     <string name="play">Воспроизвести</string>
     <string name="stop">Стоп</string>
     <string name="loading">Загрузка…</string>

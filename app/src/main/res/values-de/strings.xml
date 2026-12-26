@@ -36,6 +36,7 @@
     <string name="search_hint">Sure, Seite oder Vers…</string>
 
     <string name="reciter">Rezitator</string>
+    <string name="reciter_sample">Hörprobe von %1$s</string>
     <string name="play">Abspielen</string>
     <string name="stop">Stopp</string>
     <string name="loading">Wird geladen…</string>

@@ -36,6 +36,7 @@
     <string name="search_hint">Surah, halaman, atau ayat…</string>
 
     <string name="reciter">Qari</string>
+    <string name="reciter_sample">Dengarkan contoh %1$s</string>
     <string name="play">Putar</string>
     <string name="stop">Berhenti</string>
     <string name="loading">Memuat…</string>

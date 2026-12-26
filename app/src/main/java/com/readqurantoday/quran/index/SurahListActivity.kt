@@ -33,13 +33,12 @@ import com.readqurantoday.quran.settings.Settings
 import com.readqurantoday.quran.settings.SettingsPane
 import com.readqurantoday.quran.settings.welcomeLanguage
 import com.readqurantoday.quran.stats.StatsPane
-import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.LanguageActivity
 import com.readqurantoday.quran.ui.fillSurahTitle
 import com.readqurantoday.quran.ui.groundOf
 import com.readqurantoday.quran.ui.keepToColumn
 import com.readqurantoday.quran.ui.pageNamed
-import com.readqurantoday.quran.ui.sheet
+import com.readqurantoday.quran.ui.pickReciter
 import com.readqurantoday.quran.ui.showBars
 import com.readqurantoday.quran.ui.topOf
 
@@ -346,13 +345,8 @@ class SurahListActivity : LanguageActivity() {
 
     /* Open the reciter sheet. s is the surah whose row was tapped (null = settings row). */
     private fun pickReciter(s: Surahs.Surah?) {
-        val voices = Recite.reciters()
-        val now = Recite.chosen(this)?.id
-        sheet(
-            getString(R.string.reciter),
-            voices.map { Choice(it.nameAr, it.noteAr, it.id == now) }
-        ) { i ->
-            Recite.choose(this, voices[i].id)
+        pickReciter(Recite.chosen(this)?.id) { voice ->
+            Recite.choose(this, voice.id)
             if (Recite.playing != 0) Recite.start(this, Recite.playing)
             refreshLists()
         }

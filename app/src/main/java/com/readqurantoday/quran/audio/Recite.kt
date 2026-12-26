@@ -21,7 +21,16 @@ object Recite {
 
     private const val BUCKET = "https://audio.readqurantoday.com"
 
-    data class Reciter(val id: String, val name: String, val nameAr: String, val noteAr: String)
+    data class Reciter(val id: String, val name: String, val nameAr: String, val note: String, val noteAr: String) {
+
+        /** The name in the script the interface is read in. */
+        fun called(context: Context) = if (arabicScript(context)) nameAr else name
+
+        /** What tells this recording from another by the same reciter; empty for most. */
+        fun note(context: Context) = if (noteAr.isEmpty() || arabicScript(context)) noteAr else note
+
+        private fun arabicScript(context: Context) = Settings.language(context) in setOf("ar", "fa", "ur")
+    }
 
     private val all = ArrayList<Reciter>()
     private var fallback = ""
@@ -133,6 +142,7 @@ object Recite {
                     id = o.getString("id"),
                     name = o.optString("name"),
                     nameAr = o.optString("nameAr"),
+                    note = o.optString("note"),
                     noteAr = o.optString("noteAr")
                 )
             )

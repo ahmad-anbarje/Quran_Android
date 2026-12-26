@@ -1,70 +1,56 @@
 <ar>
-• تمييز الكلمات أثناء التلاوة أدق عند ماهر المعيقلي والعفاسي والدوسري والغامدي
-• إصلاح: آخر كلمة في مئات الآيات صارت تُميَّز في وقتها
-• تصحيح كتابة أربعة أسماء سور، وكلمة «سورة» قبل الاسم في البحث والأهداف
+• قارئان جديدان: سعود الشريم وعلي الحذيفي، مع تمييز كل كلمة أثناء التلاوة
+• استمع إلى مقطع بصوت كل قارئ قبل اختياره
 </ar>
 <en-US>
-• Words are highlighted more precisely during recitation by Al-Muaiqly, Alafasy, Ad-Dussary and Al-Ghamdi
-• Fixed: the last word of hundreds of ayahs is now highlighted on time
-• Four surah names corrected in Arabic
+• Two new reciters: Saud Al-Shuraim and Ali Al-Hudhaify, each word lit as it is recited
+• Hear a sample of each reciter before choosing
 </en-US>
 <bn-BD>
-• তিলাওয়াতের সময় চার কারির শব্দ হাইলাইট আরও নির্ভুল
-• ঠিক করা হয়েছে: শত শত আয়াতের শেষ শব্দ এখন সঠিক সময়ে হাইলাইট হয়
-• আরবিতে চারটি সূরার নাম সংশোধিত
+• দুজন নতুন কারী: সাউদ আশ-শুরাইম ও আলি আল-হুযাইফি, প্রতিটি শব্দ হাইলাইটসহ
+• বেছে নেওয়ার আগে প্রত্যেক কারীর নমুনা শুনুন
 </bn-BD>
 <de-DE>
-• Wörter werden bei vier Rezitatoren genauer hervorgehoben
-• Behoben: Das letzte Wort Hunderter Verse wird nun rechtzeitig hervorgehoben
-• Vier Surennamen auf Arabisch korrigiert
+• Zwei neue Rezitatoren: Saud Al-Shuraim und Ali Al-Hudhaify, jedes Wort wird hervorgehoben
+• Vor der Auswahl eine Hörprobe jedes Rezitators anhören
 </de-DE>
 <es-ES>
-• Las palabras se resaltan con más precisión en la recitación de cuatro recitadores
-• Corregido: la última palabra de cientos de aleyas se resalta a tiempo
-• Cuatro nombres de suras corregidos en árabe
+• Dos nuevos recitadores: Saud Al-Shuraim y Ali Al-Hudhaify, con cada palabra resaltada
+• Escuche una muestra de cada recitador antes de elegir
 </es-ES>
 <fa>
-• برجسته‌سازی کلمات هنگام تلاوت چهار قاری دقیق‌تر شد
-• رفع اشکال: آخرین کلمهٔ صدها آیه اکنون به‌موقع برجسته می‌شود
-• نام عربی چهار سوره اصلاح شد
+• دو قاری تازه: سعود الشریم و علی الحذیفی، با برجسته‌سازی هر کلمه
+• پیش از انتخاب، نمونه‌ای از صدای هر قاری را بشنوید
 </fa>
 <fr-FR>
-• Les mots sont surlignés avec plus de précision pour quatre récitateurs
-• Corrigé : le dernier mot de centaines de versets est surligné au bon moment
-• Quatre noms de sourates corrigés en arabe
+• Deux nouveaux récitateurs : Saud Al-Shuraim et Ali Al-Hudhaify, chaque mot surligné
+• Écoutez un extrait de chaque récitateur avant de choisir
 </fr-FR>
 <hi-IN>
-• चार क़ारियों की तिलावत में शब्द अब अधिक सटीकता से हाइलाइट होते हैं
-• ठीक किया गया: सैकड़ों आयतों का अंतिम शब्द अब सही समय पर हाइलाइट होता है
-• अरबी में चार सूरहों के नाम सुधारे गए
+• दो नए क़ारी: सऊद अश-शुरैम और अली अल-हुज़ैफ़ी, हर शब्द हाइलाइट के साथ
+• चुनने से पहले हर क़ारी का नमूना सुनें
 </hi-IN>
 <id>
-• Penyorotan kata saat tilawah lebih tepat untuk empat qari
-• Diperbaiki: kata terakhir pada ratusan ayat kini disorot tepat waktu
-• Empat nama surah dalam bahasa Arab dibetulkan
+• Dua qari baru: Saud Al-Shuraim dan Ali Al-Hudhaify, setiap kata disorot
+• Dengarkan contoh suara setiap qari sebelum memilih
 </id>
 <ms>
-• Penyerlahan perkataan semasa bacaan lebih tepat bagi empat qari
-• Dibaiki: perkataan terakhir dalam ratusan ayat kini diserlahkan tepat pada masanya
-• Empat nama surah dalam bahasa Arab dibetulkan
+• Dua qari baharu: Saud Al-Shuraim dan Ali Al-Hudhaify, setiap perkataan diserlahkan
+• Dengar contoh suara setiap qari sebelum memilih
 </ms>
 <ru-RU>
-• Слова точнее подсвечиваются при чтении четырёх чтецов
-• Исправлено: последнее слово сотен аятов подсвечивается вовремя
-• Исправлены арабские названия четырёх сур
+• Два новых чтеца: Сауд аш-Шурейм и Али аль-Хузейфи, с подсветкой каждого слова
+• Послушайте образец каждого чтеца перед выбором
 </ru-RU>
 <tr-TR>
-• Dört kârinin tilavetinde kelimeler daha doğru vurgulanıyor
-• Düzeltildi: yüzlerce ayetin son kelimesi artık zamanında vurgulanıyor
-• Dört surenin Arapça adı düzeltildi
+• İki yeni kâri: Suud eş-Şureym ve Ali el-Huzeyfî, her kelime vurgulanır
+• Seçmeden önce her kârinin örneğini dinleyin
 </tr-TR>
 <ur>
-• چار قاریوں کی تلاوت میں الفاظ اب زیادہ درستگی سے نمایاں ہوتے ہیں
-• درستی: سینکڑوں آیات کا آخری لفظ اب وقت پر نمایاں ہوتا ہے
-• چار سورتوں کے عربی نام درست کیے گئے
+• دو نئے قاری: سعود الشریم اور علی الحذیفی، ہر لفظ نمایاں ہونے کے ساتھ
+• انتخاب سے پہلے ہر قاری کا نمونہ سنیں
 </ur>
 <zh-CN>
-• 四位诵读者诵读时，单词高亮更加准确
-• 修复：数百节经文的最后一个单词现在会按时高亮
-• 更正了四个章节的阿拉伯语名称
+• 新增两位诵读者：沙特·舒赖姆和阿里·胡宰菲，逐词高亮
+• 选择前可试听每位诵读者
 </zh-CN>

@@ -24,6 +24,7 @@ import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.fileSize
 import com.readqurantoday.quran.ui.fillSurahTitle
 import com.readqurantoday.quran.ui.notice
+import com.readqurantoday.quran.ui.pickReciter
 import com.readqurantoday.quran.ui.sheet
 
 // Downloads screen for one reciter at a time; picking one here does not change the player's reciter
@@ -108,7 +109,7 @@ class DownloadsPane(
         val flying = Downloads.inFlight(host, reciter.id)
         val kept = Downloads.kept(host, reciter.id, flying.keys)
 
-        reciterValue.text = reciter.nameAr
+        reciterValue.text = reciter.called(host)
 
         // Nothing kept is said in words: zero surahs and zero bytes read as stray dots in Arabic figures
         keptValue.text = if (kept.isEmpty()) host.getString(R.string.dl_kept_none) else host.getString(
@@ -240,11 +241,8 @@ class DownloadsPane(
     // --- actions ---
 
     private fun pickReciter() {
-        val voices = Recite.reciters()
-        host.sheet(host.getString(R.string.reciter), voices.map {
-            Choice(it.nameAr, it.noteAr, it.id == reciter.id)
-        }) { i ->
-            reciter = voices[i]
+        host.pickReciter(reciter.id) {
+            reciter = it
             build()
         }
     }

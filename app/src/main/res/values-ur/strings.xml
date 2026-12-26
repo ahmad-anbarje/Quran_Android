@@ -36,6 +36,7 @@
     <string name="search_hint">سورت، صفحہ یا آیت…</string>
 
     <string name="reciter">قاری</string>
+    <string name="reciter_sample">%1$s کا نمونہ سنیں</string>
     <string name="play">چلائیں</string>
     <string name="stop">روکیں</string>
     <string name="loading">لوڈ ہو رہا ہے…</string>

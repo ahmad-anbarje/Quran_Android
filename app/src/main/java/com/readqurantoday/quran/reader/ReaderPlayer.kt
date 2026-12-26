@@ -17,6 +17,7 @@ import com.readqurantoday.quran.page.MushafPageView
 import com.readqurantoday.quran.settings.Settings
 import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.notice
+import com.readqurantoday.quran.ui.pickReciter
 import com.readqurantoday.quran.ui.sheet
 
 /** The reader's player: the chosen start word, the buttons and their look; the page itself is [reader]'s. */
@@ -259,11 +260,10 @@ class ReaderPlayer(
     private fun pickReciter() {
         // A voice can be chosen before anything is chosen to recite
         val surah = if (Recite.playing != 0) rc.readingSurah else pendingSurah
-        val voices = Recite.reciters()
         val now = Recite.chosen(host)?.id
-        host.sheet(host.getString(R.string.reciter), voices.map { Choice(it.nameAr, it.noteAr, it.id == now) }) { i ->
-            val id = voices[i].id
-            if (id == now) return@sheet
+        host.pickReciter(now) { voice ->
+            val id = voice.id
+            if (id == now) return@pickReciter
             Recite.choose(host, id)
             if (Recite.playing != 0) {
                 val keepAyah   = rc.litAyah

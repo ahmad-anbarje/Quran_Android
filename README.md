@@ -14,7 +14,7 @@ Native Kotlin and Android Views, no web view. The pages are drawn from the musha
 - Saved pages, recently read surahs, and a card that takes you back where you left off.
 
 **Recitation**
-- Five reciters, with the word being recited lit on the page as it is read.
+- Six reciters in seven recordings, each heard before it is chosen, with the word being recited lit on the page as it is read.
 - Hold a word to start from it, or play a whole surah or juz.
 - Repeat an ayah, a page, or a surah.
 - Keeps playing with the screen off, with full controls in the notification shade and on the lock screen: previous and next ayah, seek, pause, close.
@@ -61,7 +61,7 @@ For surah `<n>` (`<nnn>` is the same number padded to three digits) and reciter 
 | Timing, online | `https://readqurantoday.com/surah/<n>/<nnn>.<id>.timing.json` |
 | Timing, in this repo | `app/src/main/assets/surah/<n>/<nnn>.<id>.timing.json` |
 
-The app and the website use the same timing files: one per surah per recitation, 114 × 5.
+The app and the website use the same timing files: one per surah per recitation, 114 × 7.
 
 ### The recitations
 
@@ -72,6 +72,8 @@ The app and the website use the same timing files: one per surah per recitation,
 | `mishari-rashid-al-afasy` | Mishari Rashid al-Afasy | Murattal | QUL | [001.mp3](https://audio.readqurantoday.com/mishari-rashid-al-afasy/001.mp3) · [timing](https://readqurantoday.com/surah/1/001.mishari-rashid-al-afasy.timing.json) |
 | `yasser-ad-dussary` | Yasser Ad-Dussary | Murattal | QUL | [001.mp3](https://audio.readqurantoday.com/yasser-ad-dussary/001.mp3) · [timing](https://readqurantoday.com/surah/1/001.yasser-ad-dussary.timing.json) |
 | `saad-al-ghamdi` | Saad al-Ghamdi | Murattal | QUL | [001.mp3](https://audio.readqurantoday.com/saad-al-ghamdi/001.mp3) · [timing](https://readqurantoday.com/surah/1/001.saad-al-ghamdi.timing.json) |
+| `saud-al-shuraim` | Saud Al-Shuraim | Murattal | QUL | [001.mp3](https://audio.readqurantoday.com/saud-al-shuraim/001.mp3) · [timing](https://readqurantoday.com/surah/1/001.saud-al-shuraim.timing.json) |
+| `ali-al-hudhaify` | Ali Al-Hudhaify | Murattal | [quran-word-align](https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran) by Voltaro Studio (CC BY 4.0) | [001.mp3](https://audio.readqurantoday.com/ali-al-hudhaify/001.mp3) · [timing](https://readqurantoday.com/surah/1/001.ali-al-hudhaify.timing.json) |
 
 For any other surah, change the number. Al-Baqarah with Mishari al-Afasy, for example, is [002.mp3](https://audio.readqurantoday.com/mishari-rashid-al-afasy/002.mp3) with [002.mishari-rashid-al-afasy.timing.json](https://readqurantoday.com/surah/2/002.mishari-rashid-al-afasy.timing.json). The list the app offers is `app/src/main/assets/data/recitations.json`.
 

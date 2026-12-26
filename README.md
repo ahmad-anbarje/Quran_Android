@@ -14,7 +14,7 @@ Native Kotlin and Android Views, no web view. The pages are drawn from the musha
 - Saved pages, recently read surahs, and a card that takes you back where you left off.
 
 **Recitation**
-- Six reciters in seven recordings, each heard before it is chosen, with the word being recited lit on the page as it is read.
+- Six reciters in seven recordings, with the word being recited lit on the page as it is read.
 - Hold a word to start from it, or play a whole surah or juz.
 - Repeat an ayah, a page, or a surah.
 - Keeps playing with the screen off, with full controls in the notification shade and on the lock screen: previous and next ayah, seek, pause, close.

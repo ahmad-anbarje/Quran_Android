@@ -36,7 +36,6 @@
     <string name="search_hint">سوره، صفحه یا آیه…</string>
 
     <string name="reciter">قاری</string>
-    <string name="reciter_sample">شنیدن نمونه‌ای از %1$s</string>
     <string name="play">پخش</string>
     <string name="stop">توقف</string>
     <string name="loading">در حال بارگیری…</string>

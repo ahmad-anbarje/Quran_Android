@@ -37,7 +37,6 @@
     <string name="search_hint">Surah, page, or ayah…</string>
 
     <string name="reciter">Reciter</string>
-    <string name="reciter_sample">Hear a sample of %1$s</string>
     <string name="play">Play</string>
     <string name="stop">Stop</string>
     <string name="loading">Loading…</string>

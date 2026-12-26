@@ -36,7 +36,6 @@
     <string name="search_hint">Sura, página o aleya…</string>
 
     <string name="reciter">Recitador</string>
-    <string name="reciter_sample">Escuchar una muestra de %1$s</string>
     <string name="play">Reproducir</string>
     <string name="stop">Detener</string>
     <string name="loading">Cargando…</string>

@@ -36,7 +36,6 @@
     <string name="search_hint">Sourate, page ou verset…</string>
 
     <string name="reciter">Récitateur</string>
-    <string name="reciter_sample">Écouter un extrait de %1$s</string>
     <string name="play">Lire</string>
     <string name="stop">Arrêter</string>
     <string name="loading">Chargement…</string>

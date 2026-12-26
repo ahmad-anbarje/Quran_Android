@@ -52,7 +52,6 @@
 
     <!-- Listening. -->
     <string name="reciter">القارئ</string>
-    <string name="reciter_sample">الاستماع إلى مقطع بصوت %1$s</string>
     <string name="play">تشغيل</string>
     <string name="stop">إيقاف</string>
     <!-- Under the play button while the audio is still on its way. -->

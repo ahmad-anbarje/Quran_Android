@@ -1,56 +1,42 @@
 <ar>
 • قارئان جديدان: سعود الشريم وعلي الحذيفي، مع تمييز كل كلمة أثناء التلاوة
-• استمع إلى مقطع بصوت كل قارئ قبل اختياره
 </ar>
 <en-US>
 • Two new reciters: Saud Al-Shuraim and Ali Al-Hudhaify, each word lit as it is recited
-• Hear a sample of each reciter before choosing
 </en-US>
 <bn-BD>
 • দুজন নতুন কারী: সাউদ আশ-শুরাইম ও আলি আল-হুযাইফি, প্রতিটি শব্দ হাইলাইটসহ
-• বেছে নেওয়ার আগে প্রত্যেক কারীর নমুনা শুনুন
 </bn-BD>
 <de-DE>
 • Zwei neue Rezitatoren: Saud Al-Shuraim und Ali Al-Hudhaify, jedes Wort wird hervorgehoben
-• Vor der Auswahl eine Hörprobe jedes Rezitators anhören
 </de-DE>
 <es-ES>
 • Dos nuevos recitadores: Saud Al-Shuraim y Ali Al-Hudhaify, con cada palabra resaltada
-• Escuche una muestra de cada recitador antes de elegir
 </es-ES>
 <fa>
 • دو قاری تازه: سعود الشریم و علی الحذیفی، با برجسته‌سازی هر کلمه
-• پیش از انتخاب، نمونه‌ای از صدای هر قاری را بشنوید
 </fa>
 <fr-FR>
 • Deux nouveaux récitateurs : Saud Al-Shuraim et Ali Al-Hudhaify, chaque mot surligné
-• Écoutez un extrait de chaque récitateur avant de choisir
 </fr-FR>
 <hi-IN>
 • दो नए क़ारी: सऊद अश-शुरैम और अली अल-हुज़ैफ़ी, हर शब्द हाइलाइट के साथ
-• चुनने से पहले हर क़ारी का नमूना सुनें
 </hi-IN>
 <id>
 • Dua qari baru: Saud Al-Shuraim dan Ali Al-Hudhaify, setiap kata disorot
-• Dengarkan contoh suara setiap qari sebelum memilih
 </id>
 <ms>
 • Dua qari baharu: Saud Al-Shuraim dan Ali Al-Hudhaify, setiap perkataan diserlahkan
-• Dengar contoh suara setiap qari sebelum memilih
 </ms>
 <ru-RU>
 • Два новых чтеца: Сауд аш-Шурейм и Али аль-Хузейфи, с подсветкой каждого слова
-• Послушайте образец каждого чтеца перед выбором
 </ru-RU>
 <tr-TR>
 • İki yeni kâri: Suud eş-Şureym ve Ali el-Huzeyfî, her kelime vurgulanır
-• Seçmeden önce her kârinin örneğini dinleyin
 </tr-TR>
 <ur>
 • دو نئے قاری: سعود الشریم اور علی الحذیفی، ہر لفظ نمایاں ہونے کے ساتھ
-• انتخاب سے پہلے ہر قاری کا نمونہ سنیں
 </ur>
 <zh-CN>
 • 新增两位诵读者：沙特·舒赖姆和阿里·胡宰菲，逐词高亮
-• 选择前可试听每位诵读者
 </zh-CN>

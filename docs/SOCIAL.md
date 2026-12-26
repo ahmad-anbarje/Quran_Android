@@ -14,7 +14,8 @@ The site's settings and the app's About screen link all five (`index.html` `.set
 
 ## To do on the accounts
 - TikTok: rename to `readqurantoday` (or fix `offical`) once 30 days have passed, from 20 January 2027; then update the two links above.
-- Facebook: give the page the username `readqurantoday`; replace its old TikTok link (`@user8088575336163`).
+- Facebook: give the page the username `readqurantoday`.
+- Instagram (links change only in its phone app, five at most): the TikTok link still has the old address `@user8088575336163`; put Telegram in place of the Facebook link, which the page's own badge repeats.
 - TikTok shows a bio link only on a business account or from 1,000 followers.
 
 ## Bios

@@ -51,9 +51,6 @@ object Mushaf {
     val tajweed = Book("data/mushaf-tajweed.json", "v2", { "gt$it.txt" }, TajweedFonts)
 
     private var nameFamily: Typeface? = null
-    private var headTable: Book.Glyphs? = null
-    private var headFont: Font? = null
-    private var headFamily: Typeface? = null
 
     // Below normal priority, but not lowest, or a quick run of swipes outpaces it
     private val ahead = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
@@ -151,43 +148,11 @@ object Mushaf {
         return nameFamily
     }
 
-    /** The surah titles font (QCF4 BSML): each surah's printed title is one glyph. */
-    @Synchronized
-    fun heads(context: Context): Book.Glyphs? {
-        headTable?.let { return it }
-        headTable = readGlyphs(context, "gqh.txt")
-        return headTable
-    }
+    /** The surahs' printed titles (QCF4 BSML), as over each surah's first ayah. */
+    val titles = Titles("qh.ttf", "gqh.txt")
 
-    @Synchronized
-    fun headFace(context: Context): Font? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
-        headFont?.let { return it }
-        headFont = try {
-            Font.Builder(context.assets, "qh.ttf").build()
-        } catch (_: Exception) {
-            null
-        }
-        return headFont
-    }
-
-    @Synchronized
-    fun headTypeface(context: Context): Typeface? {
-        headFamily?.let { return it }
-        headFamily = try {
-            Typeface.createFromAsset(context.assets, "qh.ttf")
-        } catch (_: RuntimeException) {
-            null
-        }
-        return headFamily
-    }
-
-    /** Surah N's printed title in the titles font. */
-    fun headCode(surah: Int): Int = 0xF100 + surah - 1
-
-    /** The title glyphs' full height with their marks, in ems, and how far its middle stands above the baseline. */
-    const val HEAD_TALL = 1.54f
-    const val HEAD_RISE = 0.2f
+    /** The same with a space after the word سورة, for the page's head, where they are small. Made by tools/heads_apart.py. */
+    val titlesApart = Titles("heads/apart.ttf", "heads/apart.txt")
 
     /** Codepoint for surah N in the names face: E004 for surah 4, E114 for 114. */
     fun nameCode(surah: Int): Int = 0xE000 + Integer.parseInt(surah.toString().padStart(3, '0'), 16)

@@ -26,6 +26,7 @@ import com.readqurantoday.quran.data.Ayat
 import com.readqurantoday.quran.data.Book
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
+import com.readqurantoday.quran.data.Titles
 import com.readqurantoday.quran.data.wordReading
 import com.readqurantoday.quran.data.WordMeaning
 import com.readqurantoday.quran.settings.Settings
@@ -55,6 +56,9 @@ class MushafPageView @JvmOverloads constructor(
     }
 
     private val figures = MushafFigures(context)
+
+    // The juz and hizb numbers in the head, as large as the folio below
+    private val headFigures = MushafFigures(context, HEAD_DIGITS)
 
     private val markPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         isSubpixelText = true
@@ -868,10 +872,10 @@ class MushafPageView @JvmOverloads constructor(
                     atWord = 0
                     val mid = y - centreOffset
                     // As large as the text, unless its marks would then touch the cartouche
-                    val size = minOf(body, band.titleRoom(step * BAND_TALL) / Mushaf.HEAD_TALL)
+                    val size = minOf(body, band.titleRoom(step * BAND_TALL) / Titles.TALL)
                     if (adorned) band.draw(canvas, left + measure / 2f, mid, measure, step * BAND_TALL,
-                        titleWidth(line.surah, size), adornInk(), paperColour)
-                    title(canvas, line.surah, left + measure / 2f, size, mid + Mushaf.HEAD_RISE * size)
+                        Mushaf.titles.width(context, line.surah) * size, adornInk(), paperColour)
+                    title(canvas, Mushaf.titles, line.surah, left + measure / 2f, size, mid + Titles.RISE * size)
                 }
                 "basmalah" -> basmalah(canvas, lineWords[i], left + measure / 2f, body, y)
                 else -> if (line.words.isNotEmpty()) {
@@ -982,7 +986,7 @@ class MushafPageView @JvmOverloads constructor(
         val mid = inset + tall / 2f
         val foot = height - inset - footBand / 2f
         val titleSize = nameSize(label.textSize, tall)
-        val juzHalf = figures.width(headJuz, label) / 2f + pad
+        val juzHalf = headFigures.width(headJuz, label) / 2f + pad
         val surahHalf = nameWidth(headSurah, titleSize) / 2f + pad
         val juzAt = left + measure - juzHalf
         val surahAt = left + surahHalf
@@ -999,7 +1003,7 @@ class MushafPageView @JvmOverloads constructor(
         }
         label.textAlign = Paint.Align.CENTER
         frame.label(canvas, juzAt, mid, juzHalf, tall, edge, ink, fill)
-        figures.draw(canvas, headJuz, juzAt, mid - (label.ascent() + label.descent()) / 2f, label)
+        headFigures.draw(canvas, headJuz, juzAt, mid - (label.ascent() + label.descent()) / 2f, label)
         frame.label(canvas, surahAt, mid, surahHalf, tall, edge, ink, fill)
         headName(canvas, headSurah, surahAt, titleSize, mid)
         folioAt(canvas, foot)
@@ -1265,8 +1269,8 @@ class MushafPageView @JvmOverloads constructor(
         val titleSize = nameSize(label.textSize, tall)
 
         val ink = adornInk()
-        val juzHalf = if (headJuz.isEmpty()) 0f else figures.width(headJuz, label) / 2f + pad
-        val sideHalf = if (headSide.isEmpty()) 0f else figures.width(headSide, label) / 2f + pad
+        val juzHalf = if (headJuz.isEmpty()) 0f else headFigures.width(headJuz, label) / 2f + pad
+        val sideHalf = if (headSide.isEmpty()) 0f else headFigures.width(headSide, label) / 2f + pad
         val surahHalf = if (headSurah > 0) nameWidth(headSurah, titleSize) / 2f + pad else 0f
         val centre = left + measure / 2f
         border(canvas, headTop + depth, edge, ink, listOfNotNull(
@@ -1279,7 +1283,7 @@ class MushafPageView @JvmOverloads constructor(
         if (headJuz.isNotEmpty()) {
             val half = juzHalf
             if (adorned) frame.label(canvas, left + measure - half, mid, half, tall * SIDE_TALL, edge, ink, cartoucheFill(context, paperColour))
-            figures.draw(canvas, headJuz, left + measure - half, y, label)
+            headFigures.draw(canvas, headJuz, left + measure - half, y, label)
         }
 
         if (headSurah > 0) {
@@ -1290,7 +1294,7 @@ class MushafPageView @JvmOverloads constructor(
         if (headSide.isNotEmpty()) {
             val half = sideHalf
             if (adorned) frame.label(canvas, left + half, mid, half, tall * SIDE_TALL, edge, ink, cartoucheFill(context, paperColour))
-            figures.draw(canvas, headSide, left + half, y, label)
+            headFigures.draw(canvas, headSide, left + half, y, label)
         }
         label.textSize = full
     }
@@ -1325,7 +1329,7 @@ class MushafPageView @JvmOverloads constructor(
             label.textSize = full * fit
             titleSize = nameSize(label.textSize, tall)
             surahHalf = if (headSurah > 0) nameWidth(headSurah, titleSize) / 2f + pad else 0f
-            cornerHalf = if (corner.isEmpty()) 0f else figures.width(corner, label) / 2f + pad
+            cornerHalf = if (corner.isEmpty()) 0f else headFigures.width(corner, label) / 2f + pad
             places = headPlaces(from, to, surahHalf, cornerHalf, camera, pad)
             val over = places.surah + surahHalf + pad - (places.juz - cornerHalf)
             if (over <= 0f || surahHalf + cornerHalf <= 0f) break
@@ -1343,7 +1347,7 @@ class MushafPageView @JvmOverloads constructor(
         label.textAlign = Paint.Align.CENTER
         if (corner.isNotEmpty()) {
             if (adorned) frame.label(canvas, places.juz, mid, cornerHalf, tall, edge, ink, cartoucheFill(context, paperColour))
-            figures.draw(canvas, corner, places.juz, y, label)
+            headFigures.draw(canvas, corner, places.juz, y, label)
         }
         if (headSurah > 0) {
             if (adorned) frame.label(canvas, places.surah, mid, surahHalf, tall, edge, ink, cartoucheFill(context, paperColour))
@@ -1378,7 +1382,7 @@ class MushafPageView @JvmOverloads constructor(
 
     // The share of the labels' size at which the longest corner label and surah name each fit their side of the camera
     private fun upFit(from: Float, to: Float, pad: Float): Float {
-        val corner = figures.width(upCorner(
+        val corner = headFigures.width(upCorner(
             context.getString(R.string.head_juz, figures(JUZ_MOST, resources)),
             context.getString(R.string.head_hizb_three, figures(HIZB_MOST, resources))
         ), label)
@@ -1413,7 +1417,7 @@ class MushafPageView @JvmOverloads constructor(
     // The share of the labels' size at which the widest corner label and surah name sit side by side with a gap
     private fun headFit(measure: Float, pad: Float): Float {
         val longest = context.getString(R.string.head_hizb_three, figures(HIZB_MOST, resources))
-        val label = figures.width(longest, label)
+        val label = headFigures.width(longest, label)
         val title = longestName(this.label.textSize)
         // Either side of the centre: half the title, a corner label, three paddings and a gap
         val room = measure / 2f - pad * 3f - pad * HEAD_GAP
@@ -1442,45 +1446,33 @@ class MushafPageView @JvmOverloads constructor(
     // --- the running head's surah name: the mushaf's own title glyph, as the page writes it ---
 
     // Matched to the corner labels' size, kept within the cartouche's height
-    private fun nameSize(labelSize: Float, tall: Float) = minOf(labelSize * NAME_MATCH, tall * LABEL_CLEAR / Mushaf.HEAD_TALL) * PageTune.NAME.value(context)
+    private fun nameSize(labelSize: Float, tall: Float) = minOf(labelSize * NAME_MATCH, tall * LABEL_CLEAR / Titles.TALL) * PageTune.NAME.value(context)
 
-    private fun nameWidth(surah: Int, size: Float) = titleWidth(surah, size)
+    private fun nameWidth(surah: Int, size: Float) = Mushaf.titlesApart.width(context, surah) * size
 
     // The widest surah title per unit of size, for the head's fitting
-    private val longestPerSize by lazy {
-        Mushaf.heads(context)?.let { h -> (1..Mushaf.SURAHS).maxOf { h.advance(Mushaf.headCode(it)) } / h.upem } ?: 0f
-    }
+    private val longestPerSize by lazy { (1..Mushaf.SURAHS).maxOf { Mushaf.titlesApart.width(context, it) } }
 
     private fun longestName(labelSize: Float) = longestPerSize * labelSize * NAME_MATCH * PageTune.NAME.value(context)
 
     private fun headName(canvas: Canvas, surah: Int, centre: Float, size: Float, mid: Float) =
-        title(canvas, surah, centre, size, mid + Mushaf.HEAD_RISE * size)
+        title(canvas, Mushaf.titlesApart, surah, centre, size, mid + Titles.RISE * size)
 
-    private fun titleWidth(surah: Int, size: Float): Float {
-        if (surah <= 0) return 0f
-        val heads = Mushaf.heads(context) ?: return 0f
-        return heads.advance(Mushaf.headCode(surah)) * size / heads.upem
-    }
-
-    /* The surah's printed title, one glyph of the mushaf's own titles font, at the text's size. */
-    private fun title(canvas: Canvas, surah: Int, centre: Float, size: Float, y: Float) {
-        val heads = Mushaf.heads(context) ?: return
-        val cp = Mushaf.headCode(surah)
-        titlePaint.textSize = size
-        headGlyph(canvas, heads, cp, centre - heads.advance(cp) * size / heads.upem / 2f, y)
-    }
-
-    private fun headGlyph(canvas: Canvas, heads: Book.Glyphs, cp: Int, x: Float, y: Float) {
-        val id = heads.id(cp)
+    /* The surah's printed title, one glyph of [from], about [centre] on the baseline [y]. */
+    private fun title(canvas: Canvas, from: Titles, surah: Int, centre: Float, size: Float, y: Float) {
+        val cp = Titles.code(surah)
+        val id = from.glyphs(context)?.id(cp) ?: return
         if (id < 0) return
-        val face = Mushaf.headFace(context)
+        val x = centre - from.width(context, surah) * size / 2f
+        titlePaint.textSize = size
+        val face = from.face(context)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && face != null) {
             oneId[0] = id
             oneSpot[0] = x
             oneSpot[1] = y
             canvas.drawGlyphs(oneId, 0, oneSpot, 0, 1, face, titlePaint)
         } else {
-            titlePaint.typeface = Mushaf.headTypeface(context)
+            titlePaint.typeface = from.typeface(context)
             titlePaint.textAlign = Paint.Align.LEFT
             canvas.drawText(String(Character.toChars(cp)), x, y, titlePaint)
         }
@@ -1640,6 +1632,8 @@ class MushafPageView @JvmOverloads constructor(
         private const val LIT_ROUND = 0.12f
         // The folio cartouche's gap inside the foot band, in dp
         private const val FOOT_GAP = 3f
+        // The head's numbers against its words
+        private const val HEAD_DIGITS = 1.25f
         // The head's surah name against the corner labels' size
         private const val NAME_MATCH = 1.6f
         // The least gap between neighbouring cartouches, in paddings, and the highest hizb
@@ -1683,7 +1677,7 @@ class MushafPageView @JvmOverloads constructor(
         const val HEAD_UP_MIN = 22f
         const val UP_CLEAR = 6f
         // In the status band: the cartouches' share of the band's usual height, and what joins the juz and hizb
-        private const val UP_TALL = 0.82f
+        private const val UP_TALL = 0.9f
         private const val UP_JOIN = "   "
 
         /** The hizb, a quarter, half and three-quarters into it, as the header names them. */

@@ -6,8 +6,8 @@ import android.graphics.Paint
 import androidx.core.content.res.ResourcesCompat
 import com.readqurantoday.quran.R
 
-/** Writes a page's labels with their Arabic numbers in the mushaf's own digits, the rest in the label's face. */
-class MushafFigures(context: Context) {
+/** Writes a page's labels with their Arabic numbers in the mushaf's own digits, the rest in the label's face; [grown] enlarges the numbers alone. */
+class MushafFigures(context: Context, private val grown: Float = 1f) {
 
     private val face = ResourcesCompat.getFont(context, R.font.uthmanic_hafs)
     private val digits = Paint()
@@ -41,7 +41,7 @@ class MushafFigures(context: Context) {
     private fun dress(label: Paint) {
         digits.set(label)
         digits.typeface = face
-        digits.textSize = label.textSize * SCALE
+        digits.textSize = label.textSize * SCALE * grown
         digits.fontFeatureSettings = BARE
     }
 

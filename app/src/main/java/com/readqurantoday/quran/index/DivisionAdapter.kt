@@ -11,6 +11,7 @@ import com.readqurantoday.quran.R
 import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.fillSurahTitle
+import com.readqurantoday.quran.ui.starNumber
 
 // Juz, hizb or pages: each row opens, or recites from, the page it begins on
 class DivisionAdapter(
@@ -64,11 +65,10 @@ class DivisionAdapter(
     }
 
     override fun onBindViewHolder(holder: Row, position: Int) {
-        val res = holder.itemView.resources
         val number = position + 1
         val page = starts[position]
 
-        holder.num.text = figures(number, res)
+        holder.num.starNumber(number)
         holder.title.text = title(number)
         fillSurahs(if (surahsUnder) holder.under else holder.beside, surahsOf(number))
         // Where it lies follows its surahs, on whichever line they are

@@ -115,7 +115,7 @@ private class SurahChoices(private val current: Int, private val picked: (Int, I
 
     private fun bindSurah(holder: Row, s: Surahs.Surah) {
         val res = holder.itemView.resources
-        holder.num.text = figures(s.id, res)
+        holder.num.starNumber(s.id)
         fillSurahTitle(holder.title, s.id, R.dimen.surah_title_row)
         holder.english.text = res.getString(R.string.surah_english, s.english)
         holder.juz.text = juzOfSurah(s, res)

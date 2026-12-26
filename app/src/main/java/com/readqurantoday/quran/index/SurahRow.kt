@@ -16,6 +16,7 @@ import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.fullSp
 import com.readqurantoday.quran.ui.juzOfSurah
 import com.readqurantoday.quran.ui.pageNamed
+import com.readqurantoday.quran.ui.starNumber
 
 /** ViewHolder for the surah list. */
 class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
@@ -35,7 +36,7 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
 
     fun fill(s: Surahs.Surah) {
         val res = itemView.resources
-        num.text = figures(s.id, res)
+        num.starNumber(s.id)
         name.text = String(Character.toChars(Mushaf.nameCode(s.id)))
         name.contentDescription = res.getString(R.string.surah_named, s.name)
 

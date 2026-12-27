@@ -17,3 +17,9 @@ fun TextView.starNumber(n: Int) {
 
 // Of the star's width, what is clear of its notches at the digits' height
 private const val STAR_ROOM = 0.68f
+
+/** Grows a row's star with the phone's font setting, so its number stays inside. */
+fun TextView.growStar() {
+    val disc = (resources.getDimension(R.dimen.num_disc) * resources.configuration.fontScale).toInt()
+    if (disc > layoutParams.width) layoutParams = layoutParams.apply { width = disc; height = disc }
+}

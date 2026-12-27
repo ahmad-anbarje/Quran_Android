@@ -143,7 +143,7 @@
     <string name="speed_slow">0,75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1,25×</string>
-    <string name="set_group_help">Aide</string>
+    <string name="set_group_app">L\'application</string>
     <string name="set_report">Signaler un problème ou suggérer</string>
     <string name="report_subject">Problème dans %1$s</string>
     <string name="report_details">\n\nDécrivez le problème ci-dessus et joignez une capture d\'écran si possible.\n\n---\nVersion de l\'application : %1$s\nAndroid : %2$s (SDK %3$d)\nTéléphone : %4$s\nLangue : %5$s</string>
@@ -175,6 +175,10 @@
     <string name="fb_too_many">Trop de messages envoyés, réessayez plus tard</string>
     <string name="fb_failed">Envoi impossible pour le moment. L\'envoyer par e-mail ?</string>
     <string name="set_about">À propos</string>
+    <string name="set_rate">Noter sur Google Play</string>
+    <string name="set_share">Partager l\'application</string>
+    <string name="share_scan">À scanner avec l\'appareil photo d\'un autre téléphone pour obtenir l\'application</string>
+    <string name="share_send">Envoyer le lien</string>
     <string name="about_text">Le Coran tel qu\'écrit dans le Mushaf de Médine (quatrième édition) du Complexe du Roi Fahd pour l\'impression du Noble Coran, avec une récitation qui suit les mots.\n\nGratuit et open source.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_links">Liens</string>

@@ -23,6 +23,7 @@ import com.readqurantoday.quran.settings.Settings
 import com.readqurantoday.quran.settings.colorSheet
 import com.readqurantoday.quran.ui.CardsActivity
 import com.readqurantoday.quran.ui.Choice
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.markSegment
@@ -97,7 +98,7 @@ class VideoActivity : CardsActivity(R.string.video_title) {
         cards.removeAllViews()
         val ayahs = surah().ayahs
         layoutInflater.card(cards, 0, listOf(
-            pickRow(R.string.video_surah, surah().name) {
+            pickRow(R.string.video_surah, surah().called(resources)) {
                 pickSurah(getString(R.string.video_surah), ask.surah) { id, ayah ->
                     val s = checkNotNull(Surahs.of(id))
                     // An ayah found by its words opens the span there, as long as the one before

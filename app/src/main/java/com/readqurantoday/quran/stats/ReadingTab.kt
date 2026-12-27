@@ -10,6 +10,7 @@ import com.readqurantoday.quran.R
 import com.readqurantoday.quran.stats.StatCards.Companion.WEEK
 import com.readqurantoday.quran.stats.StatCards.Tile
 import com.readqurantoday.quran.data.Surahs
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.fillSurahTitle
@@ -159,7 +160,7 @@ class ReadingTab(private val cards: StatCards, private val rings: GoalRings, pri
             else host.getString(R.string.of_count, figures(day.counted(goal), res), figures(goal, res))
         val goalSurahs = Stats.goalPlan(host).surahsOn(weekdayOf(on))
         for (s in goalSurahs.mapNotNull(Surahs::of)) {
-            lines += host.getString(R.string.surah_named, s.name) to surahSaid(day.readOf(s), s.to - s.from + 1)
+            lines += host.getString(R.string.surah_named, s.called(res)) to surahSaid(day.readOf(s), s.to - s.from + 1)
         }
         val others = day.wholeSurahs().filter { it.id !in goalSurahs }
         if (others.isNotEmpty()) {

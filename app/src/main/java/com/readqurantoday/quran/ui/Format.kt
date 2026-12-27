@@ -5,6 +5,9 @@ import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
 
+/** Whether the interface is read in Arabic. */
+fun inArabic(resources: Resources): Boolean = resources.configuration.locales[0].language == "ar"
+
 /** Arabic-Eastern figures in Arabic locale, Latin digits elsewhere. */
 fun figures(n: Int, resources: Resources): String = localDigits(n.toString(), resources)
 
@@ -20,9 +23,13 @@ fun latinDigits(text: String): String = text.map {
 
 /** [text] with its Latin digits written as the locale writes them, e.g. a system-formatted date. */
 fun localDigits(text: String, resources: Resources): String {
-    if (resources.configuration.locales[0].language != "ar") return text
+    if (!inArabic(resources)) return text
     return text.map { if (it in '0'..'9') '٠' + (it - '0') else it }.joinToString("")
 }
+
+/** The surah's name in the script the interface is read in. */
+fun Surahs.Surah.called(resources: Resources): String =
+    if (resources.configuration.locales[0].language in setOf("ar", "fa", "ur")) name else english
 
 /** "Page 9" / «الصفحة ٩». */
 fun pageNamed(page: Int, resources: Resources): String = resources.getString(R.string.head_page, figures(page, resources))
@@ -43,7 +50,7 @@ fun fileSize(bytes: Long, resources: Resources): String {
     val tenths = (bytes + 50_000_000L) / 100_000_000L
     val said = when {
         bytes >= 1_000_000_000L -> {
-            val mark = if (resources.configuration.locales[0].language == "ar") "٫" else "."
+            val mark = if (inArabic(resources)) "٫" else "."
             resources.getString(R.string.size_gb, "${tenths / 10}$mark${tenths % 10}")
         }
         bytes >= 1_000_000L -> resources.getString(R.string.size_mb, ((bytes + 500_000L) / 1_000_000L).toString())

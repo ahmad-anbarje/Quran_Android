@@ -8,6 +8,7 @@ import androidx.core.net.toUri
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
+import com.readqurantoday.quran.ui.called
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -116,7 +117,7 @@ object Downloads {
         // An empty leftover would make DownloadManager save under another name
         if (target.exists() && target.length() == 0L) target.delete()
 
-        val name = Surahs.of(surah)?.name.orEmpty()
+        val name = Surahs.of(surah)?.called(context.resources).orEmpty()
         val request = DownloadManager.Request(Recite.urlFor(context, surah, reciter).toUri())
             .setTitle(context.getString(R.string.app_name))
             // Named by surah, not page, in the notification

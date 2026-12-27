@@ -30,6 +30,7 @@
 
         <!-- Padding here so the buttons can match the full row height -->
         <LinearLayout
+            android:id="@+id/div_name_area"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

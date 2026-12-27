@@ -1,42 +1,84 @@
 <ar>
-• قارئان جديدان: سعود الشريم وعلي الحذيفي، مع تمييز كل كلمة أثناء التلاوة
+• مشاركة التطبيق برمز QR أو رابط
+• تتوقف التلاوة عند المكالمات أو فصل السماعة
+• قائمة السور أوضح، وأسماء السور على سطر واحد في الشاشات الصغيرة
+• تحسينات في عرض اللغات
 </ar>
 <en-US>
-• Two new reciters: Saud Al-Shuraim and Ali Al-Hudhaify, each word lit as it is recited
+• Share the app with a QR code or a link
+• Recitation pauses for calls and when headphones are unplugged
+• Surah names stay on one line on small screens
+• Language display fixes
 </en-US>
 <bn-BD>
-• দুজন নতুন কারী: সাউদ আশ-শুরাইম ও আলি আল-হুযাইফি, প্রতিটি শব্দ হাইলাইটসহ
+• QR কোড বা লিঙ্ক দিয়ে অ্যাপ শেয়ার
+• কল এলে বা হেডফোন খুললে তিলাওয়াত থেমে যায়
+• ছোট স্ক্রিনে সূরার নাম এক লাইনে থাকে
+• ভাষা প্রদর্শনের সংশোধন
 </bn-BD>
 <de-DE>
-• Zwei neue Rezitatoren: Saud Al-Shuraim und Ali Al-Hudhaify, jedes Wort wird hervorgehoben
+• App per QR-Code oder Link teilen
+• Die Rezitation pausiert bei Anrufen und beim Abziehen der Kopfhörer
+• Surennamen bleiben auf kleinen Bildschirmen in einer Zeile
+• Korrekturen bei der Sprachanzeige
 </de-DE>
 <es-ES>
-• Dos nuevos recitadores: Saud Al-Shuraim y Ali Al-Hudhaify, con cada palabra resaltada
+• Compartir la aplicación con un código QR o un enlace
+• La recitación se pausa con las llamadas y al desconectar los auriculares
+• Los nombres de las suras caben en una línea en pantallas pequeñas
+• Correcciones en la visualización de idiomas
 </es-ES>
 <fa>
-• دو قاری تازه: سعود الشریم و علی الحذیفی، با برجسته‌سازی هر کلمه
+• هم‌رسانی برنامه با کد QR یا پیوند
+• تلاوت هنگام تماس یا جدا شدن هدفون متوقف می‌شود
+• نام سوره‌ها در صفحه‌های کوچک در یک خط می‌ماند
+• اصلاح نمایش زبان‌ها
 </fa>
 <fr-FR>
-• Deux nouveaux récitateurs : Saud Al-Shuraim et Ali Al-Hudhaify, chaque mot surligné
+• Partage de l’application par code QR ou lien
+• La récitation se met en pause lors des appels et au débranchement du casque
+• Les noms des sourates tiennent sur une ligne sur les petits écrans
+• Corrections de l’affichage des langues
 </fr-FR>
 <hi-IN>
-• दो नए क़ारी: सऊद अश-शुरैम और अली अल-हुज़ैफ़ी, हर शब्द हाइलाइट के साथ
+• QR कोड या लिंक से ऐप साझा करें
+• कॉल आने या हेडफ़ोन निकलने पर तिलावत रुक जाती है
+• छोटी स्क्रीन पर सूरह के नाम एक पंक्ति में रहते हैं
+• भाषा प्रदर्शन में सुधार
 </hi-IN>
 <id>
-• Dua qari baru: Saud Al-Shuraim dan Ali Al-Hudhaify, setiap kata disorot
+• Bagikan aplikasi dengan kode QR atau tautan
+• Bacaan berhenti sejenak saat ada panggilan atau headphone dilepas
+• Nama surah tetap satu baris di layar kecil
+• Perbaikan tampilan bahasa
 </id>
 <ms>
-• Dua qari baharu: Saud Al-Shuraim dan Ali Al-Hudhaify, setiap perkataan diserlahkan
+• Kongsi aplikasi dengan kod QR atau pautan
+• Bacaan dijeda semasa panggilan atau apabila fon kepala ditanggalkan
+• Nama surah kekal satu baris pada skrin kecil
+• Pembaikan paparan bahasa
 </ms>
 <ru-RU>
-• Два новых чтеца: Сауд аш-Шурейм и Али аль-Хузейфи, с подсветкой каждого слова
+• Поделиться приложением через QR-код или ссылку
+• Чтение приостанавливается при звонке и отключении наушников
+• Названия сур помещаются в одну строку на небольших экранах
+• Исправлено отображение языков
 </ru-RU>
 <tr-TR>
-• İki yeni kâri: Suud eş-Şureym ve Ali el-Huzeyfî, her kelime vurgulanır
+• Uygulamayı QR kodu veya bağlantıyla paylaşma
+• Aramada veya kulaklık çıkarılınca tilavet duraklar
+• Sure adları küçük ekranlarda tek satırda kalır
+• Dil gösterimi düzeltmeleri
 </tr-TR>
 <ur>
-• دو نئے قاری: سعود الشریم اور علی الحذیفی، ہر لفظ نمایاں ہونے کے ساتھ
+• QR کوڈ یا لنک سے ایپ شیئر کریں
+• کال آنے یا ہیڈفون نکلنے پر تلاوت رک جاتی ہے
+• چھوٹی اسکرین پر سورتوں کے نام ایک سطر میں رہتے ہیں
+• زبانوں کی نمائش میں درستیاں
 </ur>
 <zh-CN>
-• 新增两位诵读者：沙特·舒赖姆和阿里·胡宰菲，逐词高亮
+• 通过二维码或链接分享应用
+• 来电或拔下耳机时，诵读会自动暂停
+• 小屏幕上章节名称保持单行显示
+• 修正语言显示问题
 </zh-CN>

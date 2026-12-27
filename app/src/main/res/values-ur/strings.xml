@@ -140,7 +140,7 @@
     <string name="speed_slow">0.75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1.25×</string>
-    <string name="set_group_help">مدد</string>
+    <string name="set_group_app">ایپ</string>
     <string name="set_report">مسئلے کی اطلاع یا تجویز</string>
     <string name="report_subject">%1$s میں مسئلہ</string>
     <string name="report_details">\n\nاوپر مسئلہ بیان کریں، اور ممکن ہو تو اسکرین شاٹ منسلک کریں۔\n\n---\nایپ ورژن: %1$s\nاینڈرائیڈ: %2$s (SDK %3$d)\nفون: %4$s\nزبان: %5$s</string>
@@ -172,6 +172,10 @@
     <string name="fb_too_many">بہت زیادہ پیغامات بھیجے گئے، براہ کرم بعد میں کوشش کریں</string>
     <string name="fb_failed">ابھی بھیجا نہیں جا سکا۔ ای میل سے بھیجیں؟</string>
     <string name="set_about">تعارف</string>
+    <string name="set_rate">Google Play پر درجہ بندی</string>
+    <string name="set_share">ایپ شیئر کریں</string>
+    <string name="share_scan">ایپ حاصل کرنے کے لیے دوسرے فون کے کیمرے سے اسکین کریں</string>
+    <string name="share_send">لنک بھیجیں</string>
     <string name="about_text">قرآن مجید، شاہ فہد قرآن پرنٹنگ کمپلیکس کے مصحف مدینہ (چوتھا ایڈیشن) کے رسم میں، الفاظ کے ساتھ چلنے والی تلاوت کے ساتھ۔\n\nمفت اور اوپن سورس۔</string>
     <string name="about_version">ورژن %1$s</string>
     <string name="about_links">روابط</string>

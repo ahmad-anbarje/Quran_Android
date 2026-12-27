@@ -7,6 +7,7 @@ import androidx.core.net.toUri
 
 const val SITE_URL = "https://readqurantoday.com/"
 const val PRIVACY_URL = "https://readqurantoday.com/privacy/"
+const val STORE_URL = "https://play.google.com/store/apps/details?id=com.readqurantoday.quran"
 const val SOURCE_URL = "https://github.com/ahmad-anbarje/Quran_Android"
 const val DOCKER_URL = "https://hub.docker.com/r/ahmadanbarje/quran"
 const val INSTAGRAM_URL = "https://www.instagram.com/readqurantoday/"

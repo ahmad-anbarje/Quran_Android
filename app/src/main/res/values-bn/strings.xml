@@ -140,7 +140,7 @@
     <string name="speed_slow">0.75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1.25×</string>
-    <string name="set_group_help">সাহায্য</string>
+    <string name="set_group_app">অ্যাপ</string>
     <string name="set_report">সমস্যা জানান বা পরামর্শ দিন</string>
     <string name="report_subject">%1$s-এ সমস্যা</string>
     <string name="report_details">\n\nউপরে সমস্যাটি বর্ণনা করুন, এবং সম্ভব হলে একটি স্ক্রিনশট যুক্ত করুন।\n\n---\nঅ্যাপ সংস্করণ: %1$s\nAndroid: %2$s (SDK %3$d)\nফোন: %4$s\nভাষা: %5$s</string>
@@ -172,6 +172,10 @@
     <string name="fb_too_many">অনেক বেশি বার্তা পাঠানো হয়েছে, পরে চেষ্টা করুন</string>
     <string name="fb_failed">এখন পাঠানো যায়নি। ইমেইলে পাঠাবেন?</string>
     <string name="set_about">পরিচিতি</string>
+    <string name="set_rate">Google Play-তে রেটিং</string>
+    <string name="set_share">অ্যাপটি শেয়ার করুন</string>
+    <string name="share_scan">অ্যাপটি পেতে অন্য ফোনের ক্যামেরা দিয়ে স্ক্যান করুন</string>
+    <string name="share_send">লিঙ্ক পাঠান</string>
     <string name="about_text">বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্সের মদীনা মুসহাফ (চতুর্থ সংস্করণ) অনুযায়ী লেখা কুরআন, শব্দের সাথে সাথে চলা তিলাওয়াতসহ।\n\nবিনামূল্যে ও ওপেন সোর্স।</string>
     <string name="about_version">সংস্করণ %1$s</string>
     <string name="about_links">লিংক</string>

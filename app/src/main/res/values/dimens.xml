@@ -42,6 +42,8 @@
     <!-- A sheet: the room at its sides, the least a choice stands, and the pill behind the choice in force -->
     <dimen name="sheet_margin">20dp</dimen>
     <dimen name="sheet_row_height">54dp</dimen>
+    <!-- The least room under a sheet's last row or button, above the navigation bar -->
+    <dimen name="sheet_foot">16dp</dimen>
     <dimen name="sheet_pill_inset">8dp</dimen>
     <dimen name="sheet_pill_gap">2dp</dimen>
 
@@ -78,6 +80,8 @@
     <dimen name="surah_english">@dimen/text_body</dimen>
     <!-- Between a surah's juz and its pages, stacked beside the row's buttons -->
     <dimen name="meta_stack_gap">5dp</dimen>
+    <!-- The same two side by side under the name, on a narrow phone -->
+    <dimen name="meta_line_gap">10dp</dimen>
     <dimen name="row_meta">@dimen/text_meta</dimen>
     <!-- The accent value at the end of a settings or statistics row -->
     <dimen name="row_value">@dimen/text_body</dimen>
@@ -170,6 +174,8 @@
     <dimen name="quarter_icon">15dp</dimen>
     <dimen name="quarter_text">@dimen/text_meta</dimen>
     <dimen name="quarter_gap">4dp</dimen>
+    <!-- A pie over its page number, on a narrow phone -->
+    <dimen name="quarter_pie_gap">1dp</dimen>
     <dimen name="quarter_chip_height">36dp</dimen>
     <!-- The Tajweed card's round button to hear its word -->
     <dimen name="word_listen">44dp</dimen>

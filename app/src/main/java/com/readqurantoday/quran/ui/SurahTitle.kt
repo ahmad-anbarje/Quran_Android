@@ -26,7 +26,7 @@ fun fillSurahTitle(title: View, surah: Int, @DimenRes size: Int) {
     name.text = String(Character.toChars(Mushaf.nameCode(surah)))
     word.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     Surahs.of(surah)?.let {
-        name.contentDescription = title.resources.getString(R.string.surah_named, it.name)
+        name.contentDescription = title.resources.run { getString(R.string.surah_named, it.called(this)) }
     }
 }
 

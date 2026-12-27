@@ -8,37 +8,19 @@ Made by `python tools/render_store_art.py` into `store/`:
 
 - `icon-512.png` — app icon (512×512)
 - `feature-graphic-1024x500.png` — feature graphic
+- `trailer-cover-1280x720.png` — the promo video's cover on YouTube, which Play's website shows behind the app's name; set with `../Quran_Ad/publish/cover.py`
 
 Screenshots: take at least 2 phone screenshots on the device (menu, reader, player, dark mode, downloads).
 
 ### Taking screenshots
 
-The set lives in `store/screenshots/ar/` and `store/screenshots/en/`, 2–8 per language, numbered in upload order. Play takes exactly 9:16 (or 16:9), each side 320–3840 px, so a tall phone (1440×3120) is shot at 1080×1920 instead:
+The set lives in `store/screenshots/<language>/`, 2–8 per language, numbered in the order Play shows them, exactly 1080×1920 PNG or JPEG without transparency. `python tools/play_screenshots.py push` puts them on Play. Every language has its own words over the picture; the screens under them are English in all but Arabic.
 
-```bash
-adb shell wm size 1080x1920
-adb shell wm density 420
-```
+They are made in `../Quran_Ad`: each is a line of words over a real screen (`src/store/Shot.tsx`, words in `src/store/words.ts`, `node store.mjs`). `phone.py` there takes the screens from the phone; the bars hide by themselves after a few seconds, so shots of the bars come right after a tap.
 
-Then, with the `.dev` build installed:
+### Promo video
 
-```bash
-adb shell screencap -p /sdcard/s.png
-adb pull /sdcard/s.png
-```
-
-Put the phone back afterwards; a restart does not undo either:
-
-```bash
-adb shell wm size reset
-adb shell wm density reset
-```
-
-Play takes PNG only without transparency, and `screencap` writes it with an alpha channel: save each one again as 24-bit before uploading.
-
-Tips: a tap opens the menus but they close themselves a moment later, so open them and capture straight away. A recitation started mid-page puts the lit word, with its phonetic label, in the middle of the shot.
-
-### Promo video (optional)
+In place since 27 Dec 2026, made in `../Quran_Ad` (`AdWide`): its link is `video.txt` in each `metadata/android/<language>/`, pushed with the texts.
 
 Play takes a YouTube link, not a file: **Grow users → Store presence → Main store listing → Video**. It plays above the screenshots, from the feature graphic.
 

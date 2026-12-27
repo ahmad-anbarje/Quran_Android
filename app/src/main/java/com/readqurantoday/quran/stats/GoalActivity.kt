@@ -11,6 +11,7 @@ import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.ui.CardsActivity
 import com.readqurantoday.quran.ui.Choice
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.markChoice
 import com.readqurantoday.quran.ui.markSegment
@@ -152,10 +153,10 @@ class GoalActivity : CardsActivity(R.string.goal_title) {
 
     private fun surahRow(): View = layoutInflater.inflate(R.layout.row_progress, cards, false).apply {
         findViewById<TextView>(R.id.prog_label).setText(R.string.goal_amount_surah)
-        findViewById<TextView>(R.id.prog_value).text = draft.surahs.mapNotNull { Surahs.of(it) }.map { getString(R.string.surah_named, it.name) }
+        findViewById<TextView>(R.id.prog_value).text = draft.surahs.mapNotNull { Surahs.of(it) }.map { getString(R.string.surah_named, it.called(resources)) }
             .joinToString(getString(R.string.and_join))
         opens {
-            sheet(getString(R.string.goal_amount_surah), Surahs.list().map { Choice(it.name, on = draft.surahs == listOf(it.id)) }) { i ->
+            sheet(getString(R.string.goal_amount_surah), Surahs.list().map { Choice(it.called(resources), on = draft.surahs == listOf(it.id)) }) { i ->
                 draft = draft.copy(surahs = listOf(Surahs.list()[i].id))
                 build()
             }

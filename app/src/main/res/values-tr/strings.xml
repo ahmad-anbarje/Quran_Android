@@ -140,7 +140,7 @@
     <string name="speed_slow">0.75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1.25×</string>
-    <string name="set_group_help">Yardım</string>
+    <string name="set_group_app">Uygulama</string>
     <string name="set_report">Sorun bildir veya öneride bulun</string>
     <string name="report_subject">%1$s uygulamasında sorun</string>
     <string name="report_details">\n\nSorunu yukarıda açıklayın ve mümkünse bir ekran görüntüsü ekleyin.\n\n---\nUygulama sürümü: %1$s\nAndroid: %2$s (SDK %3$d)\nTelefon: %4$s\nDil: %5$s</string>
@@ -172,6 +172,10 @@
     <string name="fb_too_many">Çok fazla mesaj gönderildi, lütfen daha sonra deneyin</string>
     <string name="fb_failed">Şu anda gönderilemedi. E-postayla gönderilsin mi?</string>
     <string name="set_about">Hakkında</string>
+    <string name="set_rate">Google Play\'de değerlendir</string>
+    <string name="set_share">Uygulamayı paylaş</string>
+    <string name="share_scan">Uygulamayı indirmek için başka bir telefonun kamerasıyla taratın</string>
+    <string name="share_send">Bağlantıyı gönder</string>
     <string name="about_text">Kral Fahd Kur\'an-ı Kerim Basım Kompleksi\'nin Medine Mushafı\'nda (dördüncü baskı) yazıldığı şekliyle Kur\'an, kelimeleri takip eden tilavetle.\n\nÜcretsiz ve açık kaynak.</string>
     <string name="about_version">Sürüm %1$s</string>
     <string name="about_links">Bağlantılar</string>

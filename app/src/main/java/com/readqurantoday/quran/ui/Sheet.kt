@@ -3,15 +3,18 @@ package com.readqurantoday.quran.ui
 import android.app.Activity
 import android.app.Dialog
 import android.graphics.Typeface
+import android.os.Build
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import com.readqurantoday.quran.R
 
@@ -79,10 +82,10 @@ fun Activity.askNumber(title: String, keep: String, current: Int, range: IntRang
     }
     box.setOnEditorActionListener { _, _, _ -> save(); true }
 
-    raise(dialog, view)
-    // The sheet is for typing, so the keyboard comes up with it
+    // Asked before the sheet shows, or the keyboard may not come up with it
     box.requestFocus()
-    dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+    dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+    raise(dialog, view)
 }
 
 /** A sheet with nothing to choose — it only has something to say. */
@@ -94,18 +97,36 @@ fun Activity.notice(said: String) {
     raise(dialog, view)
 }
 
+// The sheet reaches the screen's edge, but what is on it stops above the navigation bar, and above the keyboard
+private fun clearFoot(view: View) {
+    val foot = maxOf(view.paddingBottom, view.resources.getDimensionPixelSize(R.dimen.sheet_foot))
+    view.updatePadding(bottom = foot)
+    ViewCompat.setOnApplyWindowInsetsListener(view) { _, insets ->
+        view.updatePadding(bottom = foot + insets.getInsets(WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.ime()).bottom)
+        insets
+    }
+}
+
 // Leaves the host's system bars as they are, so a sheet does not bring back hidden bars
 internal fun Activity.raise(dialog: Dialog, view: View) {
+    clearFoot(view)
     // Slid down by its grip as well as closed by a tap outside
     dialog.setContentView(SheetDrag(this) { dialog.dismiss() }.apply { addView(view) })
 
+    // Asked of the status bar alone: systemBars() also counts a caption bar, which phones never show
     val bare = ViewCompat.getRootWindowInsets(window.decorView)
-        ?.isVisible(WindowInsetsCompat.Type.systemBars()) == false
+        ?.isVisible(WindowInsetsCompat.Type.statusBars()) == false
 
     dialog.window?.let { pane ->
         pane.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         pane.setGravity(Gravity.BOTTOM)
-        if (bare) WindowCompat.setDecorFitsSystemWindows(pane, false)
+        // Before Android 11 only the window resizing makes room for the keyboard
+        if (bare || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) WindowCompat.setDecorFitsSystemWindows(pane, false)
+        @Suppress("DEPRECATION")
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) pane.setSoftInputMode(pane.attributes.softInputMode or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        // The bar's buttons stay readable on a light sheet and a dark one
+        WindowInsetsControllerCompat(pane, pane.decorView).isAppearanceLightNavigationBars =
+            WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars
     }
 
     dialog.show()

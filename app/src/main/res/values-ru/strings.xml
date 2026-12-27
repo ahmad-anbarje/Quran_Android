@@ -36,7 +36,7 @@
     <string name="search_hint">Сура, страница или аят…</string>
 
     <string name="reciter">Чтец</string>
-    <string name="play">Воспроизвести</string>
+    <string name="play">Слушать</string>
     <string name="stop">Стоп</string>
     <string name="loading">Загрузка…</string>
     <string name="repeat">Повтор</string>
@@ -146,7 +146,7 @@
     <string name="speed_slow">0,75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1,25×</string>
-    <string name="set_group_help">Помощь</string>
+    <string name="set_group_app">Приложение</string>
     <string name="set_report">Сообщить о проблеме или предложить</string>
     <string name="report_subject">Проблема в %1$s</string>
     <string name="report_details">\n\nОпишите проблему выше и, если возможно, приложите снимок экрана.\n\n---\nВерсия приложения: %1$s\nAndroid: %2$s (SDK %3$d)\nТелефон: %4$s\nЯзык: %5$s</string>
@@ -178,6 +178,10 @@
     <string name="fb_too_many">Слишком много сообщений, попробуйте позже</string>
     <string name="fb_failed">Сейчас отправить не удалось. Отправить по почте?</string>
     <string name="set_about">О приложении</string>
+    <string name="set_rate">Оценить в Google Play</string>
+    <string name="set_share">Поделиться приложением</string>
+    <string name="share_scan">Отсканируйте камерой другого телефона, чтобы установить приложение</string>
+    <string name="share_send">Отправить ссылку</string>
     <string name="about_text">Коран в написании Мединского мусхафа (четвёртое издание) Комплекса короля Фахда по изданию Священного Корана, с чтением, которое следует за словами.\n\nБесплатно и с открытым исходным кодом.</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_links">Ссылки</string>
@@ -230,7 +234,7 @@
     </plurals>
     <string name="sec_reading">Чтение</string>
     <string name="sec_khatma">Хатм</string>
-    <string name="sec_listening">Прослушивание</string>
+    <string name="sec_listening">Слушание</string>
     <string name="stats_page_times">Время на каждой странице, прочитанной сегодня</string>
     <string name="chart_today">Сегодня</string>
     <string name="stats_read_month">Время чтения в этом месяце</string>
@@ -351,7 +355,7 @@
     <string name="day_done_by_hand">Включая цель, отмеченную выполненной вручную</string>
     <string name="chart_goal_word">Цель</string>
     <string name="chart_goal_of">Цель %1$s</string>
-    <string name="ring_days_met">Дни с выполненной целью</string>
+    <string name="ring_days_met">Выполнено дней</string>
     <string name="ring_pages_learned">Выучено страниц</string>
     <string name="ring_of_quran">от Корана</string>
     <string name="stats_speed_today">Скорость чтения</string>

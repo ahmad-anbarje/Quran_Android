@@ -1,5 +1,5 @@
 # Keeps the Google Play store listing in metadata/android/<language>/, in fastlane's layout:
-# title.txt (≤ 30), short_description.txt (≤ 80), full_description.txt (≤ 4000).
+# title.txt (≤ 30), short_description.txt (≤ 80), full_description.txt (≤ 4000), video.txt (a YouTube link).
 # Usage: python tools/play_listing.py pull   (Play → files)
 #        python tools/play_listing.py push   (files → Play: only the languages that differ, checked first)
 import argparse, os
@@ -7,7 +7,7 @@ from play_api import PACKAGE, ROOT, publisher
 
 DIR = os.path.join(ROOT, 'metadata', 'android')
 FIELDS = {'title': ('title.txt', 30), 'shortDescription': ('short_description.txt', 80),
-          'fullDescription': ('full_description.txt', 4000)}
+          'fullDescription': ('full_description.txt', 4000), 'video': ('video.txt', 200)}
 
 ask = argparse.ArgumentParser()
 ask.add_argument('direction', choices=['pull', 'push'])

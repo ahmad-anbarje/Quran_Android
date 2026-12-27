@@ -140,7 +140,7 @@
     <string name="speed_slow">0.75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1.25×</string>
-    <string name="set_group_help">راهنما</string>
+    <string name="set_group_app">برنامه</string>
     <string name="set_report">گزارش مشکل یا پیشنهاد</string>
     <string name="report_subject">مشکل در %1$s</string>
     <string name="report_details">\n\nمشکل را در بالا شرح دهید و در صورت امکان تصویر صفحه پیوست کنید.\n\n---\nنسخهٔ برنامه: %1$s\nاندروید: %2$s (SDK %3$d)\nگوشی: %4$s\nزبان: %5$s</string>
@@ -172,6 +172,10 @@
     <string name="fb_too_many">پیام‌های زیادی فرستاده شده، لطفاً بعداً تلاش کنید</string>
     <string name="fb_failed">اکنون فرستاده نشد. با ایمیل فرستاده شود؟</string>
     <string name="set_about">درباره</string>
+    <string name="set_rate">امتیازدهی در Google Play</string>
+    <string name="set_share">هم‌رسانی برنامه</string>
+    <string name="share_scan">برای دریافت برنامه، با دوربین گوشی دیگر اسکن شود</string>
+    <string name="share_send">ارسال پیوند</string>
     <string name="about_text">قرآن به رسم مصحف مدینه (ویرایش چهارم) از مجتمع ملک فهد برای چاپ قرآن کریم، با تلاوتی که واژه‌به‌واژه همراه می‌شود.\n\nرایگان و متن‌باز.</string>
     <string name="about_version">نسخهٔ %1$s</string>
     <string name="about_links">پیوندها</string>

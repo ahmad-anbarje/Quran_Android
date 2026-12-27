@@ -1,5 +1,6 @@
 package com.readqurantoday.quran.index
 
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +12,7 @@ import com.readqurantoday.quran.R
 import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.fillSurahTitle
+import com.readqurantoday.quran.ui.growStar
 import com.readqurantoday.quran.ui.starNumber
 
 // Juz, hizb or pages: each row opens, or recites from, the page it begins on
@@ -19,7 +21,7 @@ class DivisionAdapter(
     private val title: (Int) -> String,
     private val where: (Int) -> String,
     private val surahsOf: (Int) -> List<Int>,
-    // Juz and pages name their surahs on the quiet line, the number alone above; hizb beside the title
+    // Juz and pages name their surahs on the quiet line, the number alone above; hizb beside the title where it fits
     private val surahsUnder: Boolean,
     private val quarters: ((Int) -> List<Int>)?,
     private val onOpen: (Int) -> Unit,
@@ -31,10 +33,11 @@ class DivisionAdapter(
     // Everything a bind touches, found once; a fling binds many rows a second
     class Row(v: View) : RecyclerView.ViewHolder(v) {
         val num: TextView = v.findViewById(R.id.div_num)
+        val nameArea: View = v.findViewById(R.id.div_name_area)
         val title: TextView = v.findViewById(R.id.div_title)
         val beside: LinearLayout = v.findViewById(R.id.div_surahs)
         val under: LinearLayout = v.findViewById(R.id.div_surahs_under)
-        val underLine: View = v.findViewById(R.id.div_under)
+        val underLine: LinearLayout = v.findViewById(R.id.div_under)
         val where: TextView = v.findViewById(R.id.div_where)
         val whereBeside: TextView = v.findViewById(R.id.div_where_beside)
         val quarterLine: View = v.findViewById(R.id.div_quarters)
@@ -45,10 +48,15 @@ class DivisionAdapter(
         val playButton = PlayButton(v)
     }
 
+    private var fit: DivisionFit? = null
+
     override fun getItemCount() = starts.size
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Row {
         val row = Row(LayoutInflater.from(parent.context).inflate(R.layout.row_division, parent, false))
+        row.num.growStar()
+        val fit = fit ?: divisionFit(parent, row, text(parent), surahsUnder)?.also { fit = it } ?: DivisionFit(surahsUnder)
+        if (fit.whereBelow) whereBelow(row)
         // The pies are the same on every row, so they are set once, not on each bind
         if (quarters != null) {
             val size = parent.resources.getDimensionPixelSize(R.dimen.quarter_icon)
@@ -58,25 +66,47 @@ class DivisionAdapter(
                     setBounds(0, 0, size, size)
                     setTint(tint)
                 }
-                chip.setCompoundDrawablesRelative(pie, null, null, null)
+                if (fit.piesOver) {
+                    chip.compoundDrawablePadding = parent.resources.getDimensionPixelSize(R.dimen.quarter_pie_gap)
+                    chip.setCompoundDrawablesRelative(null, pie, null, null)
+                } else {
+                    chip.setCompoundDrawablesRelative(pie, null, null, null)
+                }
             }
         }
         return row
     }
 
+    private fun text(list: ViewGroup): DivisionText {
+        val numbers = 1..starts.size
+        return DivisionText(
+            titles = numbers.map(title),
+            wheres = numbers.map(where),
+            surahs = numbers.flatMapTo(HashSet(), surahsOf),
+            quarterPages = quarters?.let { of -> numbers.flatMap(of).map { figures(it, list.resources) } }.orEmpty()
+        )
+    }
+
+    private fun whereBelow(row: Row) {
+        row.underLine.orientation = LinearLayout.VERTICAL
+        row.underLine.gravity = Gravity.START
+        row.where.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+    }
+
     override fun onBindViewHolder(holder: Row, position: Int) {
         val number = position + 1
         val page = starts[position]
+        val under = fit?.surahsUnder ?: surahsUnder
 
         holder.num.starNumber(number)
         holder.title.text = title(number)
-        fillSurahs(if (surahsUnder) holder.under else holder.beside, surahsOf(number))
+        fillSurahs(if (under) holder.under else holder.beside, surahsOf(number))
         // Where it lies follows its surahs, on whichever line they are
         val said = where(number)
-        holder.where.text = if (surahsUnder) said else ""
-        holder.whereBeside.text = if (surahsUnder) "" else said
-        holder.whereBeside.visibility = if (surahsUnder || said.isEmpty()) View.GONE else View.VISIBLE
-        holder.underLine.visibility = if (surahsUnder) View.VISIBLE else View.GONE
+        holder.where.text = if (under) said else ""
+        holder.whereBeside.text = if (under) "" else said
+        holder.whereBeside.visibility = if (under || said.isEmpty()) View.GONE else View.VISIBLE
+        holder.underLine.visibility = if (under) View.VISIBLE else View.GONE
         fillQuarters(holder, quarters?.invoke(number).orEmpty())
 
         // The seam belongs between two rows, not under the last one

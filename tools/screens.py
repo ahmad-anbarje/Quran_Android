@@ -22,10 +22,14 @@ APP = 'com.readqurantoday.quran.dev'
 SDK = os.environ.get('ANDROID_HOME') or os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Android', 'Sdk')
 ADB = os.path.join(SDK, 'platform-tools', 'adb')
 
+# A density that makes the phone's own panel this many dp wide
+WIDTHS = {'narrow': 320, 'compact': 360}
+
 # name: (size in px or None for the phone's own, density or None, font scale); sizes in dp are what layouts see
 # Landscape poses squeeze a portrait panel, so their top gap is the phone's camera cutout, not the app
 PROFILES = {
     'phone': (None, None, 1.0),
+    'small': (None, 'compact', 1.0),           # a 360dp phone, the commonest narrow one
     'small-big-font': (None, 'narrow', 1.5),   # a 320dp phone with the largest font
     'foldable': ('1768x2208', 420, 1.0),       # a book-style foldable opened, about 670x840dp
     'tablet': ('1600x2560', 320, 1.0),         # 800x1280dp
@@ -114,8 +118,8 @@ def sheet(frames, path):
 def pose(size, density, font):
     w, _ = map(int, re.search(r'Physical size: (\d+)x(\d+)', shell('wm', 'size')).groups())
     own = int(re.search(r'Physical density: (\d+)', shell('wm', 'density')).group(1))
-    if density == 'narrow':
-        density = w * 160 // 320
+    if density in WIDTHS:
+        density = w * 160 // WIDTHS[density]
     if size:
         shell('wm', 'size', size)
     shell('wm', 'density', str(density or own))

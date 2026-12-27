@@ -10,6 +10,7 @@ import com.readqurantoday.quran.R
 import com.readqurantoday.quran.audio.Recite
 import com.readqurantoday.quran.data.Search
 import com.readqurantoday.quran.data.Surahs
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.figures
 
 // Surah list, or search results in sections when something is typed
@@ -54,6 +55,10 @@ class SurahAdapter(
         val playButton = PlayButton(v)
     }
 
+    private var fit: SurahFit? = null
+
+    private fun fitFor(list: ViewGroup) = fit ?: surahFit(list, all, names)?.also { fit = it } ?: SurahFit()
+
     private val whole = all.map { Search.Hit.Name(it) }
     private var shown: List<Search.Hit> = if (blankShowsAll) whole else emptyList()
 
@@ -81,7 +86,7 @@ class SurahAdapter(
             T_PAGE  -> Page(blow.inflate(R.layout.item_search_page, parent, false))
             T_NONE  -> None(blow.inflate(R.layout.item_search_none, parent, false))
             T_VERSE -> Verse(blow.inflate(R.layout.item_search_ayah, parent, false))
-            else    -> SurahRow(blow.inflate(R.layout.item_surah, parent, false), names)
+            else    -> SurahRow(blow.inflate(R.layout.item_surah, parent, false), names, fitFor(parent))
         }
     }
 
@@ -112,7 +117,7 @@ class SurahAdapter(
         val ctx = row.context
         holder.title.text = ctx.getString(R.string.search_page, figures(page, ctx.resources))
         val surah = Surahs.headOfPage(page)
-        holder.where.text = if (surah == null) "" else ctx.getString(R.string.search_page_in, surah.name)
+        holder.where.text = if (surah == null) "" else ctx.getString(R.string.search_page_in, surah.called(ctx.resources))
         holder.where.visibility = if (surah == null) View.GONE else View.VISIBLE
         row.setOnClickListener { onPage(page) }
         holder.play.setOnClickListener { onPlayPage(page) }

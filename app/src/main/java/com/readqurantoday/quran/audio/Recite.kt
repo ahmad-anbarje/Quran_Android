@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import androidx.core.net.toUri
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -187,6 +189,16 @@ object Recite {
     var failed = false
         private set
 
+    // Pauses for a call, another app's sound or headphones pulled out, and keeps streaming with the screen off
+    private fun newPlayer(app: Context) = ExoPlayer.Builder(app)
+        .setAudioAttributes(
+            AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(),
+            /* handleAudioFocus = */ true
+        )
+        .setHandleAudioBecomingNoisy(true)
+        .setWakeMode(C.WAKE_MODE_NETWORK)
+        .build()
+
     fun start(context: Context, surah: Int, from: Int = 0, andPlay: Boolean = true) {
         if (surah <= 0) return
         val voice = chosen(context) ?: return
@@ -201,7 +213,7 @@ object Recite {
             Uri.fromFile(Downloads.file(context, surah, voice.id))
         else urlFor(context.applicationContext, surah, voice.id).toUri()
 
-        player = ExoPlayer.Builder(context.applicationContext).build().apply {
+        player = newPlayer(context.applicationContext).apply {
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(state: Int) {
                     if (state == Player.STATE_ENDED) {
@@ -227,8 +239,9 @@ object Recite {
                 }
 
                 override fun onPlayerError(error: PlaybackException) {
-                    stop()
+                    // Set first: the screen asks for it as it hears of the stop
                     failed = true
+                    stop()
                 }
 
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -295,8 +308,9 @@ object Recite {
         startAyah(context, surah, if (Ayat.ready) Ayat.ayahAt(page).coerceAtLeast(1) else 1)
     }
 
-    // Play pressed but no sound yet; shows the spinner
-    fun waiting() = wantsToPlay() && !isPlaying()
+    // Play pressed but no sound yet; shows the spinner. Held back by a call is not loading
+    fun waiting() = wantsToPlay() && !isPlaying() &&
+        player?.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE
 
     fun stop() {
         val ctx = app

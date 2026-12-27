@@ -12,14 +12,17 @@ import androidx.recyclerview.widget.RecyclerView
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.fullSp
+import com.readqurantoday.quran.ui.growStar
+import com.readqurantoday.quran.ui.inArabic
 import com.readqurantoday.quran.ui.juzOfSurah
 import com.readqurantoday.quran.ui.pageNamed
 import com.readqurantoday.quran.ui.starNumber
 
-/** ViewHolder for the surah list. */
-class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
+/** ViewHolder for the surah list; [fit] is how its rows share the list's width, the same for all of them. */
+class SurahRow(v: View, names: Typeface?, fit: SurahFit) : RecyclerView.ViewHolder(v) {
 
     val num: TextView  = v.findViewById(R.id.num)
     val word: TextView = v.findViewById(R.id.word)
@@ -38,7 +41,7 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
         val res = itemView.resources
         num.starNumber(s.id)
         name.text = String(Character.toChars(Mushaf.nameCode(s.id)))
-        name.contentDescription = res.getString(R.string.surah_named, s.name)
+        name.contentDescription = res.getString(R.string.surah_named, s.called(res))
 
         english.text = res.getString(R.string.surah_english, s.english)
 
@@ -54,7 +57,7 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
     init {
         for (t in listOf(word, name)) {
             t.typeface = names
-            t.setTextSize(TypedValue.COMPLEX_UNIT_PX, v.resources.fullSp(R.dimen.surah_title))
+            t.setTextSize(TypedValue.COMPLEX_UNIT_PX, v.resources.fullSp(R.dimen.surah_title) * fit.titleScale)
             /* No hinting: same treatment as the page glyphs. */
             t.paint.hinting = Paint.HINTING_OFF
             t.paint.isLinearText = true
@@ -62,40 +65,40 @@ class SurahRow(v: View, names: Typeface?) : RecyclerView.ViewHolder(v) {
         word.text = String(Character.toChars(Mushaf.SURAH_WORD))
         /* One title to a screen reader, not two glyph runs. */
         word.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        roomForLargeText(v)
+        num.growStar()
+        // An Arabic reader has the name already
+        if (inArabic(v.resources)) english.visibility = View.GONE
+        if (fit.metaUnder) metaUnder(v, fit.metaInLine)
     }
 
-    // Text keeps the size the phone's font gives it; the row makes room for it instead of cutting it off
-    private fun roomForLargeText(v: View) {
-        // The number's mark grows with the text inside it
-        val disc = (v.resources.getDimension(R.dimen.num_disc) * v.resources.configuration.fontScale).toInt()
-        if (disc > num.layoutParams.width) num.layoutParams = num.layoutParams.apply { width = disc; height = disc }
-
-        val nameArea = v.findViewById<LinearLayout>(R.id.name_area)
-        // Past this the juz and pages leave no room beside the name, so they go under it and the English name may take two lines
-        if (v.resources.configuration.fontScale > STACK_FROM) {
-            val meta = v.findViewById<LinearLayout>(R.id.meta)
-            (meta.parent as ViewGroup).removeView(meta)
-            meta.gravity = Gravity.START
-            nameArea.addView(meta, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = english.layoutParams.let { (it as ViewGroup.MarginLayoutParams).topMargin }
-            })
-            english.maxLines = 2
-        }
-
-        // A name still wider than its room puts سورة above it rather than lose its end
-        val title = v.findViewById<LinearLayout>(R.id.title)
-        nameArea.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-            val wide = word.paint.measureText(word.text, 0, word.text.length) + name.paint.measureText(name.text, 0, name.text.length) +
-                (name.layoutParams as ViewGroup.MarginLayoutParams).marginStart
-            val stacked = wide > nameArea.width && nameArea.width > 0
-            val want = if (stacked) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
-            if (title.orientation != want) title.post { title.orientation = want }
-        }
+    /** The room the name has in a row [width] wide. */
+    fun nameRoom(width: Int): Int {
+        itemView.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
+        return itemView.findViewById<View>(R.id.name_area).measuredWidth
     }
 
-    private companion object {
-        // The font scale past which the row stacks
-        const val STACK_FROM = 1.1f
+    fun titleWidth() = word.paint.measureText(word.text.toString()) + name.paint.measureText(name.text.toString()) +
+        (name.layoutParams as ViewGroup.MarginLayoutParams).marginStart
+
+    fun englishWidth() = english.paint.measureText(english.text.toString())
+
+    fun metaWidth() = metaJuz.paint.measureText(metaJuz.text.toString()) + metaPages.paint.measureText(metaPages.text.toString()) +
+        itemView.resources.getDimension(R.dimen.meta_line_gap)
+
+    // The juz and pages under the name, side by side where they fit; the English name may then take two lines
+    private fun metaUnder(v: View, inLine: Boolean) {
+        val meta = v.findViewById<LinearLayout>(R.id.meta)
+        (meta.parent as ViewGroup).removeView(meta)
+        meta.gravity = Gravity.START
+        if (inLine) {
+            meta.orientation = LinearLayout.HORIZONTAL
+            metaPages.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                marginStart = v.resources.getDimensionPixelSize(R.dimen.meta_line_gap)
+            }
+        }
+        v.findViewById<LinearLayout>(R.id.name_area).addView(meta, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            topMargin = v.resources.getDimensionPixelSize(R.dimen.meta_stack_gap)
+        })
+        english.maxLines = 2
     }
 }

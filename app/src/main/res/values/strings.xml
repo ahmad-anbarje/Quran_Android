@@ -175,7 +175,7 @@
     <string name="dl_folder_failed">تعذّر فتح المجلد، افتح مدير الملفات ثم Download ثم Quran</string>
     <string name="dl_save_failed">تعذّر الحفظ في الهاتف</string>
     <string name="dl_save_denied">يلزم إذن التخزين للحفظ في الهاتف</string>
-    <string name="set_group_help">المساعدة</string>
+    <string name="set_group_app">التطبيق</string>
     <string name="set_report">الإبلاغ عن مشكلة أو اقتراح</string>
     <string name="report_subject">مشكلة في تطبيق %1$s</string>
     <string name="report_details">\n\nاكتب المشكلة أعلاه، وإن أمكن أرفق صورة للشاشة.\n\n---\nإصدار التطبيق: %1$s\nأندرويد: %2$s (SDK %3$d)\nالهاتف: %4$s\nاللغة: %5$s</string>
@@ -208,12 +208,17 @@
     <string name="fb_too_many">أرسلت رسائل كثيرة، حاول لاحقًا</string>
     <string name="fb_failed">تعذّر الإرسال الآن. هل تريد إرسالها بالبريد الإلكتروني؟</string>
     <string name="set_about">عن التطبيق</string>
+    <string name="set_rate">تقييم التطبيق على Google Play</string>
+    <string name="set_share">مشاركة التطبيق</string>
+    <string name="share_scan">يُمسح الرمز بكاميرا هاتف آخر لتنزيل التطبيق</string>
+    <string name="share_send">إرسال الرابط</string>
     <string name="about_text">القرآن الكريم كما هو مكتوب في مصحف المدينة (الإصدار الرابع) من مجمع الملك فهد لطباعة المصحف الشريف، مع تلاوة تتبع الكلمات.\n\nتطبيق مجاني ومفتوح المصدر.</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_links">روابط</string>
     <string name="about_source">للمطورين</string>
     <string name="about_docker">صورة Docker</string>
     <string name="set_website">الموقع الإلكتروني</string>
+    <string name="github" translatable="false">GitHub</string>
     <string name="instagram" translatable="false">Instagram</string>
     <string name="facebook" translatable="false">Facebook</string>
     <string name="threads" translatable="false">Threads</string>

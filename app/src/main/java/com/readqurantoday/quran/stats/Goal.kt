@@ -5,6 +5,7 @@ import android.content.res.Resources
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Mushaf
 import com.readqurantoday.quran.data.Surahs
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.pagesSaid
 import java.util.Calendar
@@ -45,7 +46,7 @@ data class Goal(val kind: Kind, val amount: Int, val surahs: List<Int>, val days
         val what = when (kind) {
             Kind.PAGES -> pagesSaid(amount, res)
             Kind.JUZ -> res.getQuantityString(R.plurals.juz_count, amount, figures(amount, res))
-            Kind.SURAHS -> surahs.mapNotNull { Surahs.of(it) }.map { res.getString(R.string.surah_named, it.name) }
+            Kind.SURAHS -> surahs.mapNotNull { Surahs.of(it) }.map { res.getString(R.string.surah_named, it.called(res)) }
                 .joinToString(res.getString(R.string.and_join))
             Kind.KHATMA -> ""
         }

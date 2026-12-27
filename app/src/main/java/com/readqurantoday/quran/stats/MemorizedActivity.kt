@@ -9,6 +9,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.ui.CardsActivity
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.fillSurahTitle
@@ -60,7 +61,7 @@ class MemorizedActivity : CardsActivity(R.string.hifz_mine) {
         // Whole: known from before, all at once. In part: its pages one by one, and those count toward today
         row.findViewById<TextView>(R.id.hifz_full).apply {
             mark(this, whole)
-            contentDescription = getString(R.string.hifz_full_said, surah.name)
+            contentDescription = getString(R.string.hifz_full_said, surah.called(resources))
             setOnClickListener {
                 Hifz.setSurah(this@MemorizedActivity, surah, known = !whole)
                 refresh()
@@ -70,7 +71,7 @@ class MemorizedActivity : CardsActivity(R.string.hifz_mine) {
             // A surah of one page is known whole or not at all
             visibility = if (all == 1) View.GONE else View.VISIBLE
             mark(this, done in 1 until all)
-            contentDescription = getString(R.string.hifz_part_said, surah.name)
+            contentDescription = getString(R.string.hifz_part_said, surah.called(resources))
             setOnClickListener { pickPages(surah) }
         }
     }
@@ -89,7 +90,7 @@ class MemorizedActivity : CardsActivity(R.string.hifz_mine) {
     private fun pickPages(surah: Surahs.Surah) {
         val was = Hifz.bySurah(this)[surah.id]?.keys.orEmpty()
         val pages = (surah.from..surah.to).toList()
-        pickPages(getString(R.string.surah_named, surah.name), getString(R.string.hifz_pages_ask), pages, was) { now ->
+        pickPages(getString(R.string.surah_named, surah.called(resources)), getString(R.string.hifz_pages_ask), pages, was) { now ->
             Hifz.setPages(this, surah, marked = now - was, unmarked = was - now)
             refresh()
         }

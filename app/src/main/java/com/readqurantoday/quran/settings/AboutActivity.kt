@@ -11,6 +11,7 @@ import com.readqurantoday.quran.ui.CardsActivity
 import com.readqurantoday.quran.ui.DOCKER_URL
 import com.readqurantoday.quran.ui.FACEBOOK_URL
 import com.readqurantoday.quran.ui.INSTAGRAM_URL
+import com.readqurantoday.quran.ui.PRIVACY_URL
 import com.readqurantoday.quran.ui.SITE_URL
 import com.readqurantoday.quran.ui.SOURCE_URL
 import com.readqurantoday.quran.ui.TELEGRAM_URL
@@ -28,11 +29,16 @@ class AboutActivity : CardsActivity(R.string.set_about) {
         val intro = layoutInflater.inflate(R.layout.part_about_intro, into, false)
         intro.findViewById<TextView>(R.id.about_version).text = getString(R.string.about_version, appVersion(this))
         layoutInflater.card(into, 0, listOf(intro))
-        layoutInflater.card(into, R.string.about_privacy, listOf(note(into, R.string.stats_private)))
         layoutInflater.card(into, R.string.about_links, listOf(
             brands(into),
-            link(into, R.drawable.ic_globe, R.string.set_website, SITE_URL),
-            link(into, R.drawable.ic_code, R.string.about_source, SOURCE_URL),
+            link(into, R.drawable.ic_globe, R.string.set_website, SITE_URL)
+        ))
+        layoutInflater.card(into, R.string.about_privacy, listOf(
+            note(into, R.string.stats_private),
+            link(into, R.drawable.ic_shield, R.string.set_privacy, PRIVACY_URL)
+        ))
+        layoutInflater.card(into, R.string.about_source, listOf(
+            link(into, R.drawable.ic_code, R.string.github, SOURCE_URL),
             link(into, R.drawable.ic_docker, R.string.about_docker, DOCKER_URL)
         ))
         layoutInflater.card(into, R.string.set_credits, listOf(note(into, R.string.credits_text)))

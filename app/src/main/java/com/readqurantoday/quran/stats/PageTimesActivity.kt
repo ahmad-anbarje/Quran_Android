@@ -6,6 +6,7 @@ import android.widget.TextView
 import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.ui.CardsActivity
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.markSegment
 import com.readqurantoday.quran.ui.pageNamed
@@ -45,7 +46,7 @@ class PageTimesActivity : CardsActivity(R.string.stats_page_times) {
             Order.QUICKEST -> sec.entries.sortedBy { it.value }
         }
         layoutInflater.card(cards, R.string.pt_sort, listOf(orders()) + listed.map { (page, s) ->
-            row(pageNamed(page, resources), spentExact(s, resources), Surahs.ofPage(page)?.name.orEmpty())
+            row(pageNamed(page, resources), spentExact(s, resources), Surahs.ofPage(page)?.called(resources).orEmpty())
         })
     }
 
@@ -73,7 +74,7 @@ class PageTimesActivity : CardsActivity(R.string.stats_page_times) {
     // The page, then its surah after an Arabic comma: a dot beside a figure reads as a zero
     private fun where(page: Int): String {
         val at = pageNamed(page, resources)
-        val surah = Surahs.ofPage(page)?.name ?: return at
+        val surah = Surahs.ofPage(page)?.called(resources) ?: return at
         return getString(R.string.page_in_surah, at, surah)
     }
 

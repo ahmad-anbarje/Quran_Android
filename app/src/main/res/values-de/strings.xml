@@ -140,7 +140,7 @@
     <string name="speed_slow">0,75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1,25×</string>
-    <string name="set_group_help">Hilfe</string>
+    <string name="set_group_app">Die App</string>
     <string name="set_report">Problem melden oder Vorschlag machen</string>
     <string name="report_subject">Problem in %1$s</string>
     <string name="report_details">\n\nDas Problem oben beschreiben und nach Möglichkeit einen Screenshot anhängen.\n\n---\nApp-Version: %1$s\nAndroid: %2$s (SDK %3$d)\nTelefon: %4$s\nSprache: %5$s</string>
@@ -172,6 +172,10 @@
     <string name="fb_too_many">Zu viele Nachrichten gesendet, bitte später erneut versuchen</string>
     <string name="fb_failed">Senden gerade nicht möglich. Per E-Mail senden?</string>
     <string name="set_about">Über</string>
+    <string name="set_rate">Bei Google Play bewerten</string>
+    <string name="set_share">App teilen</string>
+    <string name="share_scan">Mit der Kamera eines anderen Handys scannen, um die App zu laden</string>
+    <string name="share_send">Link senden</string>
     <string name="about_text">Der Koran, wie er im Medina-Mushaf (vierte Ausgabe) des König-Fahd-Komplexes zum Druck des edlen Korans geschrieben ist, mit einer Rezitation, die den Wörtern folgt.\n\nKostenlos und quelloffen.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_links">Links</string>
@@ -290,7 +294,7 @@
     <string name="pages_all">Alle wählen</string>
     <string name="pages_none">Alle abwählen</string>
     <string name="hifz_mine_add">Hinzufügen</string>
-    <string name="sec_hifz">Auswendiglernen</string>
+    <string name="sec_hifz">Memorieren</string>
     <string name="khatma_goal">Fertig bis</string>
     <string name="khatma_expected">Voraussichtliches Ende</string>
     <string name="khatma_per_day">%1$s pro Tag</string>

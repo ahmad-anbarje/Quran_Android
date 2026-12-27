@@ -140,7 +140,7 @@
     <string name="speed_slow">0.75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1.25×</string>
-    <string name="set_group_help">सहायता</string>
+    <string name="set_group_app">ऐप</string>
     <string name="set_report">समस्या बताएँ या सुझाव दें</string>
     <string name="report_subject">%1$s में समस्या</string>
     <string name="report_details">\n\nऊपर समस्या का वर्णन करें, और हो सके तो स्क्रीनशॉट संलग्न करें।\n\n---\nऐप संस्करण: %1$s\nAndroid: %2$s (SDK %3$d)\nफ़ोन: %4$s\nभाषा: %5$s</string>
@@ -172,6 +172,10 @@
     <string name="fb_too_many">बहुत अधिक संदेश भेजे गए, कृपया बाद में प्रयास करें</string>
     <string name="fb_failed">अभी भेजा नहीं जा सका। ईमेल से भेजें?</string>
     <string name="set_about">परिचय</string>
+    <string name="set_rate">Google Play पर रेटिंग</string>
+    <string name="set_share">ऐप साझा करें</string>
+    <string name="share_scan">ऐप पाने के लिए दूसरे फ़ोन के कैमरे से स्कैन करें</string>
+    <string name="share_send">लिंक भेजें</string>
     <string name="about_text">क़ुरआन, किंग फ़हद क़ुरआन मुद्रण परिसर के मदीना मुसहफ़ (चौथा संस्करण) के अनुसार लिखा हुआ, शब्दों के साथ चलने वाली तिलावत सहित।\n\nनिःशुल्क और ओपन सोर्स।</string>
     <string name="about_version">संस्करण %1$s</string>
     <string name="about_links">लिंक</string>

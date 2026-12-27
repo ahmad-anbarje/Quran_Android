@@ -137,7 +137,7 @@
     <string name="speed_slow">0.75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1.25×</string>
-    <string name="set_group_help">帮助</string>
+    <string name="set_group_app">应用</string>
     <string name="set_report">报告问题或提出建议</string>
     <string name="report_subject">%1$s 中的问题</string>
     <string name="report_details">\n\n请在上方描述问题，如可能请附上截图。\n\n---\n应用版本：%1$s\nAndroid：%2$s（SDK %3$d）\n手机：%4$s\n语言：%5$s</string>
@@ -169,6 +169,10 @@
     <string name="fb_too_many">发送的消息过多，请稍后再试</string>
     <string name="fb_failed">暂时无法发送。改用电子邮件发送？</string>
     <string name="set_about">关于</string>
+    <string name="set_rate">在 Google Play 上评分</string>
+    <string name="set_share">分享应用</string>
+    <string name="share_scan">用另一部手机的相机扫描即可下载应用</string>
+    <string name="share_send">发送链接</string>
     <string name="about_text">按照法赫德国王古兰经印刷厂《麦地那版古兰经》（第四版）书写的古兰经，配有逐词跟随的诵读。\n\n免费且开源。</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_links">链接</string>

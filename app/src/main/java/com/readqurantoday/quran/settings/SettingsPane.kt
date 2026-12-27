@@ -20,12 +20,13 @@ import com.readqurantoday.quran.page.MushafPageView
 import com.readqurantoday.quran.reader.showTajweedLegend
 import com.readqurantoday.quran.ui.Choice
 import com.readqurantoday.quran.ui.IconChoice
-import com.readqurantoday.quran.ui.PRIVACY_URL
+import com.readqurantoday.quran.ui.STORE_URL
 import com.readqurantoday.quran.ui.actionRow
 import com.readqurantoday.quran.ui.card
 import com.readqurantoday.quran.ui.iconChoices
 import com.readqurantoday.quran.ui.markSegment
 import com.readqurantoday.quran.ui.openLink
+import com.readqurantoday.quran.ui.shareApp
 import com.readqurantoday.quran.ui.sheet
 import com.readqurantoday.quran.ui.switchRow
 import com.readqurantoday.quran.video.VideoActivity
@@ -63,10 +64,11 @@ class SettingsPane(private val host: Activity, private val into: LinearLayout) {
             rows.add(quranIdRow { general(openStyle, openDownloads) })
         }
 
-        group(R.string.set_group_help) { rows ->
-            rows.add(linkRow(R.string.set_about, { host.startActivity(Intent(host, AboutActivity::class.java)) }))
+        group(R.string.set_group_app) { rows ->
+            rows.add(linkRow(R.string.set_share, { host.shareApp() }))
+            rows.add(linkRow(R.string.set_rate, { host.openLink(STORE_URL) }))
             rows.add(linkRow(R.string.set_report, { host.startActivity(Intent(host, FeedbackActivity::class.java)) }))
-            rows.add(linkRow(R.string.set_privacy, { host.openLink(PRIVACY_URL) }))
+            rows.add(linkRow(R.string.set_about, { host.startActivity(Intent(host, AboutActivity::class.java)) }))
         }
     }
 

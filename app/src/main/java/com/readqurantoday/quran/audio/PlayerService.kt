@@ -22,6 +22,7 @@ import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.reader.ReaderActivity
 import com.readqurantoday.quran.settings.Settings
+import com.readqurantoday.quran.ui.called
 
 // Keeps the player notification and the system media controls alive while audio plays; playback itself lives in Recite
 class PlayerService : Service() {
@@ -156,11 +157,9 @@ class PlayerService : Service() {
     // Names follow the app's language, which may differ from the phone's
     private fun words() = Settings.inLanguage(this)
 
-    private fun arabic() = Settings.language(this) == "ar"
-
     private fun surahName(): String {
         val s = Surahs.list().firstOrNull { it.id == surahId } ?: return ""
-        return words().getString(R.string.surah_named, if (arabic()) s.name else s.english)
+        return words().run { getString(R.string.surah_named, s.called(resources)) }
     }
 
     private fun reciterName(): String {

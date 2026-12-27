@@ -1,4 +1,5 @@
-"""Render Play Store art from the launcher icon's vector paths: the 512px icon, the 1024x500 feature graphic and the developer page header.
+"""Render Play Store art from the launcher icon's vector paths: the 512px icon, the 1024x500 feature graphic,
+the developer page header and the cover of the YouTube trailer.
 
     python tools/render_store_art.py
 
@@ -8,7 +9,7 @@ import os
 import re
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 MAIN = os.path.join(ROOT, 'app', 'src', 'main')
@@ -140,6 +141,21 @@ def side_by_side(first, second, width, height, max_w, max_h, gap_ratio=0.35):
     return placed
 
 
+def trailer_cover(polys):
+    """Play lays the trailer's cover behind the app's name, fading its sides and lower half: the words sit high in the middle."""
+    W, H, middle = 1280, 720, 300
+    minx, maxx, miny, maxy = bounds(polys)
+    scale = 500 / (maxy - miny)
+    alpha = coverage(transformed(polys, scale, W / 2 - (minx + maxx) / 2 * scale, middle - (miny + maxy) / 2 * scale), W, H)
+    glow = np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(26)), dtype=np.float64)[..., None] / 255
+    y, x = np.mgrid[0:H, 0:W]
+    far = np.clip(np.hypot((x - W / 2) / 820, (y - middle) / 560), 0, 1)
+    ground = np.stack([np.interp(far, (0, 0.5, 1), stops) for stops in zip((0x2F, 0x9B, 0xD8), GROUND, (0x0B, 0x2C, 0x43))], axis=-1)
+    ground += (255 - ground) * glow * 0.35
+    alpha = alpha[..., None]
+    return Image.fromarray((ground * (1 - alpha) + np.array(INK) * alpha).round().astype(np.uint8), 'RGB')
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     polys = glyph_paths()
@@ -173,6 +189,7 @@ def main():
     first, second = word_lines(polys)
     header = paint(W, H, side_by_side(first, second, W, H, max_w=2000, max_h=520))
     header.save(os.path.join(OUT, 'developer-header-4096x2304.png'), optimize=True)
+    trailer_cover(polys).save(os.path.join(OUT, 'trailer-cover-1280x720.png'))
     print('wrote', os.listdir(OUT))
 
 

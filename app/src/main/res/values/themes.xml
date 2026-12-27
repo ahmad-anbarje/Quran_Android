@@ -2,6 +2,8 @@
 <resources>
     <!-- What every version shares. Cairo is set here so every screen uses it -->
     <style name="Base.Theme.Quran" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <!-- The text cursor and selection handles take the look's colour -->
+        <item name="colorAccent">@color/accent</item>
         <!-- Paper before the first draw, so nothing flashes -->
         <item name="android:windowBackground">@color/paper</item>
         <item name="android:fontFamily">@font/cairo</item>
@@ -20,6 +22,8 @@
 
     <!-- Bottom sheet dialog: no frame and no title -->
     <style name="SheetDialog" parent="Theme.AppCompat.DayNight.Dialog">
+        <!-- The text cursor and selection handles take the look's colour -->
+        <item name="colorAccent">@color/accent</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <!-- Dialogs do not inherit Theme.Quran, so Cairo is set again -->
         <item name="android:fontFamily">@font/cairo</item>

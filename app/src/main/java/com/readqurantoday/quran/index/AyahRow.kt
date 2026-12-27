@@ -9,6 +9,7 @@ import com.readqurantoday.quran.R
 import com.readqurantoday.quran.data.Search
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.data.pointedMatch
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.figures
 
 /** An ayah found by search in [row] (item_search_ayah): its text with the match marked, then where it is. */
@@ -23,7 +24,7 @@ fun fillAyahRow(row: View, hit: Search.Hit.Verse) {
     }
     row.findViewById<TextView>(R.id.ayah_text).text = text
 
-    val name = Surahs.of(a.surah)?.name.orEmpty()
+    val name = Surahs.of(a.surah)?.called(ctx.resources).orEmpty()
     row.findViewById<TextView>(R.id.ayah_ref).text =
         ctx.getString(R.string.search_ayah_ref, name, figures(a.ayah, ctx.resources))
 }

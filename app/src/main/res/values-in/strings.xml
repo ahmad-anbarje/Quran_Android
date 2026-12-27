@@ -137,7 +137,7 @@
     <string name="speed_slow">0.75×</string>
     <string name="speed_normal">1×</string>
     <string name="speed_fast">1.25×</string>
-    <string name="set_group_help">Bantuan</string>
+    <string name="set_group_app">Aplikasi</string>
     <string name="set_report">Laporkan masalah atau beri saran</string>
     <string name="report_subject">Masalah di %1$s</string>
     <string name="report_details">\n\nJelaskan masalahnya di atas, dan lampirkan tangkapan layar jika memungkinkan.\n\n---\nVersi aplikasi: %1$s\nAndroid: %2$s (SDK %3$d)\nPonsel: %4$s\nBahasa: %5$s</string>
@@ -169,6 +169,10 @@
     <string name="fb_too_many">Terlalu banyak pesan terkirim, coba lagi nanti</string>
     <string name="fb_failed">Tidak dapat mengirim sekarang. Kirim lewat email?</string>
     <string name="set_about">Tentang</string>
+    <string name="set_rate">Beri nilai di Google Play</string>
+    <string name="set_share">Bagikan aplikasi</string>
+    <string name="share_scan">Pindai dengan kamera ponsel lain untuk mendapatkan aplikasi</string>
+    <string name="share_send">Kirim tautan</string>
     <string name="about_text">Al-Qur\'an sebagaimana tertulis dalam Mushaf Madinah (edisi keempat) dari Kompleks Percetakan Al-Qur\'an Raja Fahd, dengan bacaan yang mengikuti kata demi kata.\n\nGratis dan sumber terbuka.</string>
     <string name="about_version">Versi %1$s</string>
     <string name="about_links">Tautan</string>

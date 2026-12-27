@@ -1318,8 +1318,11 @@ class MushafPageView @JvmOverloads constructor(
         val to = minOf(left + measure, width - inset)
         val pad = tall * LABEL_PAD
         // One size on every page: what the longest corner label and surah name fit at, either side of the camera
+        val rooms = upRooms(from, to, pad)
+        var fit = upFit(rooms)
         val corner = upCorner(headJuz, if (headSide == headPage) "" else headSide)
-        var fit = upFit(from, to, pad)
+        // A label wider than its side at that size is drawn narrower, not smaller
+        label.textScaleX = if (corner.isEmpty()) 1f else minOf(1f, rooms.corner / (headFigures.width(corner, label) * fit))
         var titleSize: Float
         var surahHalf: Float
         var cornerHalf: Float
@@ -1355,6 +1358,7 @@ class MushafPageView @JvmOverloads constructor(
         }
         if (Settings.headGuides(context)) headGuides(canvas, rule)
         label.textSize = full
+        label.textScaleX = 1f
     }
 
     // The ornamental border round the text, its inner top rule at [top] and the labels its head's almonds break round in [headGaps], unless the reader turned it off
@@ -1372,28 +1376,41 @@ class MushafPageView @JvmOverloads constructor(
     // The folio's cartouche, measured at the folio's own size
     private fun folioGap(): LabelGap {
         val full = label.textSize
+        val narrowed = label.textScaleX
         label.textSize = PageTune.FOLIO.value(context) * resources.displayMetrics.density
+        label.textScaleX = 1f
         val half = folioHalf()
         label.textSize = full
+        label.textScaleX = narrowed
         return LabelGap(width / 2f - half, width / 2f + half, footMid())
     }
 
     private fun upCorner(juz: String, hizb: String) = listOf(juz, hizb).filter { it.isNotEmpty() }.joinToString(UP_JOIN)
 
-    // The share of the labels' size at which the longest corner label and surah name each fit their side of the camera
-    private fun upFit(from: Float, to: Float, pad: Float): Float {
-        val corner = headFigures.width(upCorner(
-            context.getString(R.string.head_juz, figures(JUZ_MOST, resources)),
-            context.getString(R.string.head_hizb_three, figures(HIZB_MOST, resources))
-        ), label)
-        val title = longestName(label.textSize)
+    private class UpRooms(val surah: Float, val corner: Float)
+
+    // The width a surah name and a corner label may each fill at their side of the camera
+    private fun upRooms(from: Float, to: Float, pad: Float): UpRooms {
         val cam = camera
         val third = (to - from) / 3f
         // A camera in the middle splits the band; one in a corner leaves the rest to share
-        val (leftRoom, rightRoom) = if (cam != null && (cam.start + cam.endInclusive) / 2f in (from + third)..(to - third))
-            (cam.start - from) to (to - cam.endInclusive)
-        else ((to - from - (cam?.let { it.endInclusive - it.start } ?: 0f)) / 2f).let { it to it }
-        return minOf(1f, (leftRoom - pad * 3f) / title, (rightRoom - pad * 3f) / corner)
+        if (cam != null && (cam.start + cam.endInclusive) / 2f in (from + third)..(to - third))
+            return UpRooms(cam.start - from - pad * 3f, to - cam.endInclusive - pad * 3f)
+        val half = (to - from - (cam?.let { it.endInclusive - it.start } ?: 0f)) / 2f - pad * 3f
+        return UpRooms(half, half)
+    }
+
+    // The share of the labels' size every page's head is written at: what the longest corner label and surah name fit at,
+    // or beside a wide camera a usual phone's share, as far as the longest corner label can be narrowed to it
+    private fun upFit(rooms: UpRooms): Float {
+        val whole = rooms.corner / (longestCorner * label.textSize)
+        return minOf(1f, rooms.surah / longestName(label.textSize), maxOf(whole, minOf(HEAD_STEADY, whole / NARROWEST)))
+    }
+
+    // The widest juz and hizb label per unit of size
+    private val longestCorner by lazy {
+        val juz = context.getString(R.string.head_juz, figures(JUZ_MOST, resources))
+        HIZB_MARKS.maxOf { headFigures.width(upCorner(juz, context.getString(it, figures(HIZB_MOST, resources))), label) } / label.textSize
     }
 
     // How far in from the screen's rounded corner a label must start whose top is at [top]
@@ -1636,6 +1653,9 @@ class MushafPageView @JvmOverloads constructor(
         private const val HEAD_DIGITS = 1.25f
         // The head's surah name against the corner labels' size
         private const val NAME_MATCH = 1.6f
+        // The share of the labels' size a usual phone's head is written at, and how far a long label may be narrowed to keep it
+        private const val HEAD_STEADY = 0.8f
+        private const val NARROWEST = 0.75f
         // The least gap between neighbouring cartouches, in paddings, and the highest hizb
         private const val HEAD_GAP = 0.5f
         private const val HIZB_MOST = 60

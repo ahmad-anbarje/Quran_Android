@@ -41,6 +41,7 @@
 
         <TextView
             style="@style/IconLabel"
+            android:paddingHorizontal="2dp"
             android:id="@+id/play_label"
             android:duplicateParentState="true"
             android:text="@string/play"
@@ -68,6 +69,7 @@
 
         <TextView
             style="@style/IconLabel"
+            android:paddingHorizontal="2dp"
             android:duplicateParentState="true"
             android:text="@string/reciter"
             android:textColor="@color/icon_btn" />

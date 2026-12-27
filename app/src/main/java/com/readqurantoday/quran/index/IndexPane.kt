@@ -12,6 +12,7 @@ import com.readqurantoday.quran.data.Openings
 import com.readqurantoday.quran.data.Surahs
 import com.readqurantoday.quran.ui.DirectionFirst
 import com.readqurantoday.quran.ui.SwipeTabs
+import com.readqurantoday.quran.ui.called
 import com.readqurantoday.quran.ui.figures
 import com.readqurantoday.quran.ui.juzNamed
 import com.readqurantoday.quran.ui.keepToColumn
@@ -71,7 +72,7 @@ class IndexPane(
 
     // What the bubble beside a dragged handle says, for each list: the row at the top of the list
     private fun dragLabel(list: Int): (Int) -> String = when (list) {
-        SURAHS -> { at -> Surahs.list().getOrNull(at)?.let { host.getString(R.string.surah_named, it.name) }.orEmpty() }
+        SURAHS -> { at -> Surahs.list().getOrNull(at)?.let { host.getString(R.string.surah_named, it.called(res)) }.orEmpty() }
         JUZ -> { at -> juzNamed(at + 1, res) }
         HIZB -> { at -> host.getString(R.string.head_hizb, figures(at + 1, res)) }
         else -> { at ->

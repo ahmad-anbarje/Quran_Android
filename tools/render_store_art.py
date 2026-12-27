@@ -142,18 +142,18 @@ def side_by_side(first, second, width, height, max_w, max_h, gap_ratio=0.35):
 
 
 def trailer_cover(polys):
-    """Play lays the trailer's cover behind the app's name, fading its sides and lower half: the words sit high in the middle."""
-    W, H, middle = 1280, 720, 300
-    minx, maxx, miny, maxy = bounds(polys)
-    scale = 500 / (maxy - miny)
-    alpha = coverage(transformed(polys, scale, W / 2 - (minx + maxx) / 2 * scale, middle - (miny + maxy) / 2 * scale), W, H)
-    glow = np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(26)), dtype=np.float64)[..., None] / 255
-    y, x = np.mgrid[0:H, 0:W]
-    far = np.clip(np.hypot((x - W / 2) / 820, (y - middle) / 560), 0, 1)
-    ground = np.stack([np.interp(far, (0, 0.5, 1), stops) for stops in zip((0x2F, 0x9B, 0xD8), GROUND, (0x0B, 0x2C, 0x43))], axis=-1)
-    ground += (255 - ground) * glow * 0.35
-    alpha = alpha[..., None]
-    return Image.fromarray((ground * (1 - alpha) + np.array(INK) * alpha).round().astype(np.uint8), 'RGB')
+    """Play's website stretches a 480px copy of this behind the app's name, fading its sides and lower half:
+    one line of heavier strokes in the upper middle stays clean at that size, and a wide light behind it outlasts the fade."""
+    W, H, middle = 1280, 720, 240
+    first, second = word_lines(polys)
+    alpha = coverage(side_by_side(first, second, W, middle * 2, max_w=800, max_h=400, gap_ratio=0.12), W, H)
+    heavy = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
+    # As wide as the picture, since Play darkens the sides itself; only the lower half falls back to the ground
+    low = np.clip((np.mgrid[0:H, 0:W][0] - middle - 100) / 380, 0, 1)[..., None]
+    light = np.array((0x1F, 0x93, 0xE0)) * (1 - low) + np.array(GROUND) * low
+    art = Image.fromarray(light.round().astype(np.uint8), 'RGB')
+    art.paste((255, 255, 255), mask=heavy)
+    return art
 
 
 def main():
